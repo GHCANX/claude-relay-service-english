@@ -14,7 +14,8 @@ export const TARGETS = [
   'scripts/setup.js',
   'scripts/manage.js',
   'scripts/manage.sh',
-  'tests'
+  'tests',
+  'docker-entrypoint.sh'
 ]
 
 const EXTS = new Set(['.js', '.mjs', '.cjs', '.vue', '.html', '.sh', '.ts'])

@@ -103,7 +103,7 @@ describe('unified POST /v1/responses', () => {
   // /v1/responses 在 main 上是 Codex 的端点，用 claude-console / 自定义
   // openai-responses 中转 grok-* 是既有用法。没有配置 Grok 账户时必须交回给
   // 后面的 openaiRoutes，而不是抢走流量报 402/403。
-  it('没有配置 Grok 账户时，grok 模型也要交回 Codex', async () => {
+  it('when no Grok accounts are configured, grok models are also handed back to Codex', async () => {
     mockHasAnyAccount.mockResolvedValue(false)
 
     const res = await request(buildApp()).post('/openai/v1/responses').send({ model: 'grok-4.5' })
@@ -140,7 +140,7 @@ describe('unified POST /v1/responses', () => {
 
 // grok-* 在本平台支持 Grok 之前落到 claude 分支（claude-console / CCR 中转 grok
 // 模型是既有用法）。只有确实配置了 Grok 账户时才接管，否则按老路走 claude。
-describe('unified POST /v1/chat/completions - Grok 接管的前提', () => {
+describe('unified POST /v1/chat/completions - preconditions for Grok takeover', () => {
   beforeEach(() => {
     jest.clearAllMocks()
     mockHasPermission.mockReturnValue(true)
@@ -153,7 +153,7 @@ describe('unified POST /v1/chat/completions - Grok 接管的前提', () => {
       .post('/openai/v1/chat/completions')
       .send({ model: 'grok-4.5', messages: [{ role: 'user', content: 'hi' }] })
 
-  it('没有配置任何 Grok 账户时回落到 Claude', async () => {
+  it('falls back to Claude when no Grok accounts are configured', async () => {
     mockHasAnyAccount.mockResolvedValue(false)
 
     const res = await postGrok()
@@ -167,7 +167,7 @@ describe('unified POST /v1/chat/completions - Grok 接管的前提', () => {
 
   // 这条钉住「探测必须在权限校验之前」：需要回落的正是那些 Key 只有 claude 权限的
   // 老部署。若把探测挪到权限校验之后，它们会先撞上 grok 的 403，回落永远轮不到。
-  it('Key 没有 grok 权限 且 零 Grok 账户时，仍然回落到 Claude 而不是 403', async () => {
+  it('When the Key lacks grok permission and there are zero Grok accounts, still falls back to Claude instead of 403', async () => {
     mockHasAnyAccount.mockResolvedValue(false)
     mockHasPermission.mockImplementation((_perms, service) => service !== 'grok')
 
@@ -178,7 +178,7 @@ describe('unified POST /v1/chat/completions - Grok 接管的前提', () => {
     expect(mockHandleChatCompletion).toHaveBeenCalledTimes(1)
   })
 
-  it('回落时仍然按 claude 权限判定，不会绕过鉴权', async () => {
+  it('fallback still checks claude permission and does not bypass auth', async () => {
     mockHasAnyAccount.mockResolvedValue(false)
     mockHasPermission.mockImplementation((_perms, service) => service !== 'claude')
 
@@ -188,7 +188,7 @@ describe('unified POST /v1/chat/completions - Grok 接管的前提', () => {
     expect(mockHandleChatCompletion).not.toHaveBeenCalled()
   })
 
-  it('配置了 Grok 账户就正常接管', async () => {
+  it('takes over normally when Grok accounts are configured', async () => {
     const res = await postGrok()
 
     expect(res.body).toEqual({ via: 'grok' })
@@ -198,7 +198,7 @@ describe('unified POST /v1/chat/completions - Grok 接管的前提', () => {
 
   // 权限校验必须在 selectAccount 之前：后者会写 sticky session 映射并 touch
   // lastUsedAt，让一个最终要被 403 的请求先产生这些副作用是错的。
-  it('有账户但 Key 没有 grok 权限时返回 403，且不产生选号副作用', async () => {
+  it('returns 403 when accounts exist but the Key lacks grok permission, with no account-selection side effects', async () => {
     mockHasPermission.mockImplementation((_perms, service) => service !== 'grok')
 
     const res = await postGrok()
@@ -210,7 +210,7 @@ describe('unified POST /v1/chat/completions - Grok 接管的前提', () => {
   })
 
   // 账户存在但此刻全被限流：必须照常报错，不能让 Grok 请求被 Claude 静默应答。
-  it('账户全部不可用时返回 402 而不是改道 Claude', async () => {
+  it('returns 402 instead of rerouting to Claude when all accounts are unavailable', async () => {
     const err = new Error('No available Grok accounts')
     err.statusCode = 402
     mockSelectAccount.mockRejectedValue(err)

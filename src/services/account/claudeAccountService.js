@@ -1941,7 +1941,7 @@ class ClaudeAccountService {
             platform: 'claude',
             status: 'resumed',
             errorCode: 'CLAUDE_5H_LIMIT_RESUMED',
-            reason: '进入新的5小时窗口，已自动恢复调度',
+            reason: 'Entered a new 5-hour window, scheduling resumed automatically',
             timestamp: getISOStringWithTimezone(new Date())
           })
         } catch (webhookError) {
@@ -3101,7 +3101,8 @@ class ClaudeAccountService {
           accountData.fiveHourAutoStopped = 'true'
           accountData.fiveHourStoppedAt = nowIso
           // 设置停止原因，供前端显示
-          accountData.stoppedReason = '5小时使用量接近限制，已自动停止调度'
+          accountData.stoppedReason =
+            '5-hour usage near the limit, scheduling stopped automatically'
 
           const canSendWarning = warningCount < maxWarningsPerWindow
           let updatedWarningCount = warningCount
@@ -3123,7 +3124,7 @@ class ClaudeAccountService {
                 platform: 'claude',
                 status: 'warning',
                 errorCode: 'CLAUDE_5H_LIMIT_WARNING',
-                reason: '5小时使用量接近限制，已自动停止调度',
+                reason: '5-hour usage near the limit, scheduling stopped automatically',
                 timestamp: getISOStringWithTimezone(now)
               })
             } catch (webhookError) {
@@ -3202,7 +3203,7 @@ class ClaudeAccountService {
       // 在账号上记录最后一次529错误
       const updates = {
         lastOverloadAt: new Date().toISOString(),
-        errorMessage: `529错误 - 过载${overloadMinutes}分钟`
+        errorMessage: `529 error - overloaded ${overloadMinutes} minutes`
       }
 
       const updatedAccountData = { ...accountData, ...updates }
@@ -3255,7 +3256,12 @@ class ClaudeAccountService {
       logger.info(`✅ Account ${accountData.name} (${accountId}) overload status removed`)
 
       // 清理账号上的错误信息
-      if (accountData.errorMessage && accountData.errorMessage.includes('529错误')) {
+      if (
+        accountData.errorMessage &&
+        (accountData.errorMessage.includes('529 error') ||
+          // Messages stored before the English translation
+          accountData.errorMessage.includes('529\u9519\u8bef'))
+      ) {
         const updatedAccountData = { ...accountData }
         delete updatedAccountData.errorMessage
         delete updatedAccountData.lastOverloadAt
@@ -3529,7 +3535,7 @@ class ClaudeAccountService {
       const parsed = JSON.parse(value)
       return parsed && typeof parsed === 'object' ? parsed : null
     } catch (error) {
-      logger.warn('⚠️ 解析扩展信息失败，已忽略：', error.message)
+      logger.warn('⚠️ Failed to parse extension info, ignored:', error.message)
       return null
     }
   }
@@ -3571,11 +3577,11 @@ class ClaudeAccountService {
     try {
       await redis.client.hdel(accountKey, ...filteredFields)
       logger.debug(
-        `🧹 已在 ${context} 阶段为账号 ${accountId} 删除字段 [${filteredFields.join(', ')}]`
+        `🧹 Already in ${context} phase for account ${accountId} Delete field [${filteredFields.join(', ')}]`
       )
     } catch (error) {
       logger.error(
-        `❌ 无法在 ${context} 阶段为账号 ${accountId} 删除字段 [${filteredFields.join(', ')}]:`,
+        `❌ Unable to ${context} phase for account ${accountId} Delete field [${filteredFields.join(', ')}]:`,
         error
       )
     }

@@ -710,21 +710,21 @@ function applyProxyToAxiosConfig(axiosConfig, proxy) {
 function describeTokenError(error, action) {
   if (error.response) {
     const errorData = error.response.data || {}
-    let message = `xAI 服务器返回错误 (${error.response.status})`
+    let message = `xAI server returned an error (${error.response.status})`
     if (error.response.status === 400) {
       if (errorData.error === 'invalid_grant') {
-        message = '授权码或 Refresh Token 无效或已过期，请重新授权'
+        message = 'Authorization code or Refresh Token invalid or expired, please re-authorize'
       } else {
-        message = `请求错误：${errorData.error_description || errorData.error || '未知错误'}`
+        message = `Request error: ${errorData.error_description || errorData.error || 'Unknown error'}`
       }
     } else if (error.response.status === 401) {
-      message = '认证失败：凭证无效'
+      message = 'Authentication failed: invalid credentials'
     } else if (error.response.status === 403) {
-      message = '访问被拒绝：可能是 IP 被封或账户被禁用'
+      message = 'Access denied: the IP may be blocked or the account disabled'
     } else if (error.response.status === 429) {
-      message = '请求过于频繁，请稍后重试'
+      message = 'Too many requests, please retry later'
     } else if (error.response.status >= 500) {
-      message = 'xAI 服务器内部错误，请稍后重试'
+      message = 'xAI server internal error, please retry later'
     } else if (errorData.error_description) {
       message = errorData.error_description
     }
@@ -736,7 +736,7 @@ function describeTokenError(error, action) {
 
   if (error.request) {
     const wrapped = new Error(
-      `无法连接到 xAI ${action} 端点${error.message ? ` - ${error.message}` : ''}`
+      `Unable to connect to xAI ${action} Endpoint ${error.message ? ` - ${error.message}` : ''}`
     )
     wrapped.code = error.code
     return wrapped

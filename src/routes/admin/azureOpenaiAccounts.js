@@ -260,9 +260,9 @@ router.delete('/azure-openai-accounts/:id', authenticateAdmin, async (req, res) 
 
     await azureOpenaiAccountService.deleteAccount(id)
 
-    let message = 'Azure OpenAI账号已成功删除'
+    let message = 'Azure OpenAI account deleted successfully'
     if (unboundCount > 0) {
-      message += `,${unboundCount} 个 API Key 已切换为共享池模式`
+      message += `,${unboundCount} API Keys switched to shared pool mode`
     }
 
     logger.success(`🗑️ Admin deleted Azure OpenAI account: ${id}, unbound ${unboundCount} keys`)
@@ -334,7 +334,7 @@ router.put(
             platform: 'azure-openai',
             status: 'disabled',
             errorCode: 'AZURE_OPENAI_MANUALLY_DISABLED',
-            reason: '账号已被管理员手动禁用调度',
+            reason: 'Account scheduling manually disabled by administrator',
             timestamp: new Date().toISOString()
           })
         }
@@ -343,13 +343,13 @@ router.put(
       return res.json({
         success: true,
         schedulable: result.schedulable,
-        message: result.schedulable ? '已启用调度' : '已禁用调度'
+        message: result.schedulable ? 'Scheduling enabled' : 'Scheduling disabled'
       })
     } catch (error) {
-      logger.error('切换 Azure OpenAI 账户调度状态失败:', error)
+      logger.error('Failed to toggle Azure OpenAI account scheduling:', error)
       return res.status(500).json({
         success: false,
-        message: '切换调度状态失败',
+        message: 'Failed to toggle scheduling status',
         error: error.message
       })
     }

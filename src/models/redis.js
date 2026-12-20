@@ -896,7 +896,7 @@ class RedisClient {
           excludeDeleted
         })
       } catch (error) {
-        logger.warn('⚠️ 索引查询失败，降级到全量扫描:', error.message)
+        logger.warn('⚠️ Index query failed, falling back to full scan:', error.message)
       }
     }
 
@@ -1643,7 +1643,9 @@ class RedisClient {
 
       if (!hasAnyAlltimeData) {
         // alltime 数据不存在，回退到旧扫描逻辑
-        logger.warn('⚠️ alltime 模型数据不存在，回退到 SCAN 模式（建议运行迁移脚本）')
+        logger.warn(
+          '⚠️ alltime model data not found, falling back to SCAN mode (running the migration script is recommended)'
+        )
         for (const keyId of keyIds) {
           for (const model of models) {
             const pattern = `usage:${keyId}:model:*:${model}:*`
@@ -4115,10 +4117,10 @@ redisClient.acquireUserMessageLock = async function (accountId, requestId, lockT
     local lockTtl = tonumber(ARGV[2])
     local delayMs = tonumber(ARGV[3])
 
-    -- 检查锁是否空闲
+    -- check whether lock is free
     local currentLock = redis.call('GET', lockKey)
     if currentLock == false then
-      -- 检查是否需要延迟
+      -- check whether a delay is needed
       local lastTime = redis.call('GET', lastTimeKey)
       local now = redis.call('TIME')
       local nowMs = tonumber(now[1]) * 1000 + math.floor(tonumber(now[2]) / 1000)
@@ -4126,17 +4128,17 @@ redisClient.acquireUserMessageLock = async function (accountId, requestId, lockT
       if lastTime then
         local elapsed = nowMs - tonumber(lastTime)
         if elapsed < delayMs then
-          -- 需要等待的毫秒数
+          -- milliseconds to wait
           return {0, delayMs - elapsed}
         end
       end
 
-      -- 获取锁
+      -- acquire lock
       redis.call('SET', lockKey, requestId, 'PX', lockTtl)
       return {1, 0}
     end
 
-    -- 锁被占用，返回等待
+    -- lock is held, return wait
     return {0, -1}
   `
 
@@ -4176,15 +4178,15 @@ redisClient.releaseUserMessageLock = async function (accountId, requestId) {
     local lastTimeKey = KEYS[2]
     local requestId = ARGV[1]
 
-    -- 验证锁持有者
+    -- verify lock owner
     local currentLock = redis.call('GET', lockKey)
     if currentLock == requestId then
-      -- 记录完成时间
+      -- record completion time
       local now = redis.call('TIME')
       local nowMs = tonumber(now[1]) * 1000 + math.floor(tonumber(now[2]) / 1000)
-      redis.call('SET', lastTimeKey, nowMs, 'EX', 60)  -- 60秒后过期
+      redis.call('SET', lastTimeKey, nowMs, 'EX', 60)  -- expires after 60 seconds
 
-      -- 删除锁
+      -- delete lock
       redis.call('DEL', lockKey)
       return 1
     end
@@ -5300,11 +5302,11 @@ redisClient.removeFromIndex = async function (indexKey, id) {
 
 // 迁移全局统计数据（从 API Key 数据聚合）
 redisClient.migrateGlobalStats = async function () {
-  logger.info('🔄 开始迁移全局统计数据...')
+  logger.info('🔄 Starting global stats migration...')
 
   const keyIds = await this.scanApiKeyIds()
   if (!keyIds || keyIds.length === 0) {
-    logger.info('📊 没有 API Key 数据需要迁移')
+    logger.info('📊 No API Key data to migrate')
     return { success: true, migrated: 0 }
   }
 
@@ -5350,11 +5352,13 @@ redisClient.migrateGlobalStats = async function () {
   }
   if (months.size > 0) {
     await this.client.sadd('usage:model:monthly:months', ...months)
-    logger.info(`📅 迁移月份索引: ${months.size} 个月份 (${[...months].sort().join(', ')})`)
+    logger.info(
+      `📅 Migrating month index: ${months.size} months (${[...months].sort().join(', ')})`
+    )
   }
 
   logger.success(
-    `✅ 迁移完成: ${keyIds.length} 个 API Key, ${total.requests} 请求, ${total.allTokens} tokens`
+    `✅ Migration complete: ${keyIds.length} API Keys, ${total.requests} requests, ${total.allTokens} tokens`
   )
   return { success: true, migrated: keyIds.length, total }
 }
@@ -5385,7 +5389,7 @@ redisClient.ensureMonthlyMonthsIndex = async function () {
   if (missingMonths.length > 0) {
     await this.client.sadd('usage:model:monthly:months', ...missingMonths)
     logger.info(
-      `📅 补充月份索引: ${missingMonths.length} 个月份 (${missingMonths.sort().join(', ')})`
+      `📅 Adding month index: ${missingMonths.length} months (${missingMonths.sort().join(', ')})`
     )
   }
 }
@@ -5445,11 +5449,11 @@ redisClient.getApiKeyCount = async function () {
 
 // 清理过期的系统分钟统计数据（启动时调用）
 redisClient.cleanupSystemMetrics = async function () {
-  logger.info('🧹 清理过期的系统分钟统计数据...')
+  logger.info('🧹 Cleaning up expired system per-minute stats...')
 
   const keys = await this.scanKeys('system:metrics:minute:*')
   if (!keys || keys.length === 0) {
-    logger.info('📊 没有需要清理的系统分钟统计数据')
+    logger.info('📊 No system per-minute stats need cleanup')
     return { cleaned: 0 }
   }
 
@@ -5469,7 +5473,7 @@ redisClient.cleanupSystemMetrics = async function () {
   })
 
   if (toDelete.length === 0) {
-    logger.info('📊 没有过期的系统分钟统计数据')
+    logger.info('📊 No expired system per-minute stats')
     return { cleaned: 0 }
   }
 
@@ -5480,7 +5484,9 @@ redisClient.cleanupSystemMetrics = async function () {
     await this.client.del(...batch)
   }
 
-  logger.success(`✅ 清理完成: 删除 ${toDelete.length} 个过期的系统分钟统计 key`)
+  logger.success(
+    `✅ Cleanup complete: deleted ${toDelete.length} expired system per-minute stats keys`
+  )
   return { cleaned: toDelete.length }
 }
 

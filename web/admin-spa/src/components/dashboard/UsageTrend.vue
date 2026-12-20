@@ -3,13 +3,13 @@
     <div class="mb-6 flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
       <h2 class="flex items-center text-xl font-bold text-gray-800">
         <i class="fas fa-chart-area mr-2 text-blue-500" />
-        使用趋势
+        Usage trend
       </h2>
 
       <div class="flex items-center gap-3">
         <el-radio-group v-model="granularity" size="small" @change="handleGranularityChange">
-          <el-radio-button label="day"> 按天 </el-radio-button>
-          <el-radio-button label="hour"> 按小时 </el-radio-button>
+          <el-radio-button label="day"> By day </el-radio-button>
+          <el-radio-button label="hour"> By hour </el-radio-button>
         </el-radio-group>
 
         <el-select
@@ -21,7 +21,7 @@
           <el-option
             v-for="period in periodOptions"
             :key="period.days"
-            :label="`最近${period.days}天`"
+            :label="`Last ${period.days} days`"
             :value="period.days"
           />
         </el-select>
@@ -50,9 +50,9 @@ const trendPeriod = ref(7)
 const granularity = ref('day')
 
 const periodOptions = [
-  { days: 1, label: '24小时' },
-  { days: 7, label: '7天' },
-  { days: 30, label: '30天' }
+  { days: 1, label: '24 hours' },
+  { days: 7, label: '7 days' },
+  { days: 30, label: '30 days' }
 ]
 
 const createChart = () => {
@@ -83,7 +83,7 @@ const createChart = () => {
       labels,
       datasets: [
         {
-          label: '请求次数',
+          label: 'Request count',
           data: dashboardStore.trendData.map((item) => item.requests),
           borderColor: themeStore.currentColorScheme.primary,
           backgroundColor: getGradient(ctx, themeStore.currentColorScheme.primary, 0.1),
@@ -91,7 +91,7 @@ const createChart = () => {
           tension: 0.4
         },
         {
-          label: 'Token使用量',
+          label: 'Token usage',
           data: dashboardStore.trendData.map((item) => item.tokens),
           borderColor: themeStore.currentColorScheme.accent,
           backgroundColor: getGradient(ctx, themeStore.currentColorScheme.accent, 0.1),
@@ -129,7 +129,7 @@ const createChart = () => {
           position: 'left',
           title: {
             display: true,
-            text: '请求次数'
+            text: 'Request count'
           }
         },
         y1: {
@@ -138,7 +138,7 @@ const createChart = () => {
           position: 'right',
           title: {
             display: true,
-            text: 'Token使用量'
+            text: 'Token usage'
           },
           grid: {
             drawOnChartArea: false

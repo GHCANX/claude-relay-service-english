@@ -135,7 +135,7 @@ describe('requestDetails admin routes', () => {
 
     expect(res.status).not.toHaveBeenCalled()
     expect(res.body.success).toBe(true)
-    expect(res.body.message).toBe('清理完毕')
+    expect(res.body.message).toBe('Cleanup finished')
     expect(res.body.data.updatedRecords).toBe(7)
   })
 })

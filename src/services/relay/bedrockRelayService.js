@@ -60,14 +60,16 @@ class BedrockRelayService {
         accessKeyId: 'BEDROCK_API_KEY_PLACEHOLDER',
         secretAccessKey: 'BEDROCK_API_KEY_PLACEHOLDER'
       }
-      logger.debug(`🔑 使用 Bearer Token 认证 - 账户: ${bedrockAccount.name || 'unknown'}`)
+      logger.debug(
+        `🔑 Using Bearer Token authentication - account: ${bedrockAccount.name || 'unknown'}`
+      )
     } else {
       // 检查是否有环境变量凭证
       if (process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY) {
         clientConfig.credentials = fromEnv()
       } else {
         throw new Error(
-          'AWS凭证未配置。请在Bedrock账户中配置AWS访问密钥或Bearer Token，或设置环境变量AWS_ACCESS_KEY_ID、AWS_SECRET_ACCESS_KEY 或 AWS_BEARER_TOKEN_BEDROCK'
+          'AWS credentials not configured. Configure an AWS access key or Bearer Token in the Bedrock account, or set the environment variables AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY or AWS_BEARER_TOKEN_BEDROCK'
         )
       }
     }
@@ -93,7 +95,9 @@ class BedrockRelayService {
         },
         { step: 'finalizeRequest', name: 'bedrockBearerTokenAuth', override: true, priority: 'low' }
       )
-      logger.debug(`🔑 Bearer Token middleware 已注入 - 账户: ${bedrockAccount.name || 'unknown'}`)
+      logger.debug(
+        `🔑 Bearer Token middleware injected - account: ${bedrockAccount.name || 'unknown'}`
+      )
     }
 
     this.clients.set(clientKey, client)
@@ -182,7 +186,7 @@ class BedrockRelayService {
         accept: 'application/json'
       })
 
-      logger.debug(`🚀 Bedrock非流式请求 - 模型: ${modelId}, 区域: ${region}`)
+      logger.debug(`🚀 Bedrock non-streaming request - model: ${modelId}, region: ${region}`)
 
       const startTime = Date.now()
       const response = await client.send(command)
@@ -209,7 +213,7 @@ class BedrockRelayService {
       const responseBody = JSON.parse(new TextDecoder().decode(response.body))
       const claudeResponse = this._convertFromBedrockFormat(responseBody)
 
-      logger.info(`✅ Bedrock请求完成 - 模型: ${modelId}, 耗时: ${duration}ms`)
+      logger.info(`✅ Bedrock request completed - model: ${modelId}, duration: ${duration}ms`)
 
       return {
         success: true,
@@ -219,7 +223,7 @@ class BedrockRelayService {
         duration
       }
     } catch (error) {
-      logger.error('❌ Bedrock非流式请求失败:', error)
+      logger.error('❌ Bedrock non-streaming request failed:', error)
       throw this._handleBedrockError(error, accountId, bedrockAccount)
     } finally {
       // 📬 释放用户消息队列锁（兜底，正常情况下已在请求发送后提前释放）
@@ -324,14 +328,16 @@ class BedrockRelayService {
         accept: 'application/json'
       })
 
-      logger.debug(`🌊 Bedrock流式请求 - 模型: ${modelId}, 区域: ${region}`)
+      logger.debug(`🌊 Bedrock streaming request - model: ${modelId}, region: ${region}`)
 
       // 创建 AbortController 用于客户端断开时取消上游请求
       abortController = new AbortController()
       if (req) {
         req.on('close', () => {
           if (abortController && !abortController.signal.aborted) {
-            logger.info(`🔌 客户端断开，取消 Bedrock 上游请求 - 账户: ${accountId}`)
+            logger.info(
+              `🔌 Client disconnected, cancelling Bedrock upstream request - account: ${accountId}`
+            )
             abortController.abort()
           }
         })
@@ -381,7 +387,7 @@ class BedrockRelayService {
       for await (const chunk of response.body) {
         // 客户端已断开，停止处理
         if (abortController.signal.aborted) {
-          logger.debug(`🔌 Bedrock 流处理中止 - 客户端已断开`)
+          logger.debug(`🔌 Bedrock stream aborted - client disconnected`)
           break
         }
 
@@ -407,7 +413,9 @@ class BedrockRelayService {
       }
 
       const duration = Date.now() - startTime
-      logger.info(`✅ Bedrock流式请求完成 - 模型: ${modelId}, 耗时: ${duration}ms`)
+      logger.info(
+        `✅ Bedrock streaming request completed - model: ${modelId}, duration: ${duration}ms`
+      )
 
       // 发送结束事件
       res.write('event: done\n')
@@ -423,14 +431,16 @@ class BedrockRelayService {
     } catch (error) {
       // 客户端主动断开，不算错误
       if (abortController?.signal?.aborted) {
-        logger.info(`🔌 Bedrock 流请求因客户端断开而中止 - 账户: ${accountId}`)
+        logger.info(
+          `🔌 Bedrock stream request aborted because the client disconnected - account: ${accountId}`
+        )
         if (!res.writableEnded) {
           res.end()
         }
         return { success: false, aborted: true }
       }
 
-      logger.error('❌ Bedrock流式请求失败:', error)
+      logger.error('❌ Bedrock streaming request failed:', error)
 
       const bedrockError = this._handleBedrockError(error, accountId, bedrockAccount)
       const statusCode = this._getErrorStatusCode(error)
@@ -478,25 +488,29 @@ class BedrockRelayService {
     // 优先使用账户配置的模型
     if (bedrockAccount?.defaultModel) {
       selectedModel = bedrockAccount.defaultModel
-      logger.info(`🎯 使用账户配置的模型: ${selectedModel}`, {
+      logger.info(`🎯 Using model configured on the account: ${selectedModel}`, {
         metadata: { source: 'account', accountId: bedrockAccount.id }
       })
     }
     // 检查请求中指定的模型
     else if (requestBody.model) {
       selectedModel = requestBody.model
-      logger.info(`🎯 使用请求指定的模型: ${selectedModel}`, { metadata: { source: 'request' } })
+      logger.info(`🎯 Using model specified by the request: ${selectedModel}`, {
+        metadata: { source: 'request' }
+      })
     }
     // 使用默认模型
     else {
       selectedModel = this.defaultModel
-      logger.info(`🎯 使用系统默认模型: ${selectedModel}`, { metadata: { source: 'default' } })
+      logger.info(`🎯 Using system default model: ${selectedModel}`, {
+        metadata: { source: 'default' }
+      })
     }
 
     // 如果是标准Claude模型名，需要映射为Bedrock格式
     const bedrockModel = this._mapToBedrockModel(selectedModel)
     if (bedrockModel !== selectedModel) {
-      logger.info(`🔄 模型映射: ${selectedModel} → ${bedrockModel}`, {
+      logger.info(`🔄 Model mapping: ${selectedModel} → ${bedrockModel}`, {
         metadata: { originalModel: selectedModel, bedrockModel }
       })
     }
@@ -603,7 +617,7 @@ class BedrockRelayService {
     }
 
     // 如果没有找到映射，返回原始模型名（可能会导致错误，但保持向后兼容）
-    logger.warn(`⚠️ 未找到模型映射: ${cleanModelName}，使用原始模型名`, {
+    logger.warn(`⚠️ Model mapping not found: ${cleanModelName}, using original model name`, {
       metadata: { originalModel: modelName }
     })
     return cleanModelName
@@ -781,22 +795,22 @@ class BedrockRelayService {
     const errorMessage = error.message || 'Unknown Bedrock error'
 
     if (error.name === 'ValidationException') {
-      return new Error(`Bedrock参数验证失败: ${errorMessage}`)
+      return new Error(`Bedrock parameter validation failed: ${errorMessage}`)
     }
 
     if (error.name === 'ThrottlingException') {
-      return new Error('Bedrock请求限流，请稍后重试')
+      return new Error('Bedrock request rate limited, please retry later')
     }
 
     if (error.name === 'AccessDeniedException') {
-      return new Error('Bedrock访问被拒绝，请检查IAM权限')
+      return new Error('Bedrock access denied, check IAM permissions')
     }
 
     if (error.name === 'ModelNotReadyException') {
-      return new Error('Bedrock模型未就绪，请稍后重试')
+      return new Error('Bedrock model not ready, please retry later')
     }
 
-    return new Error(`Bedrock服务错误: ${errorMessage}`)
+    return new Error(`Bedrock service error: ${errorMessage}`)
   }
 
   // 获取可用模型列表
@@ -838,10 +852,10 @@ class BedrockRelayService {
         }
       ]
 
-      logger.debug(`📋 返回Bedrock可用模型 ${models.length} 个, 区域: ${region}`)
+      logger.debug(`📋 Return available Bedrock models ${models.length} , region: ${region}`)
       return models
     } catch (error) {
-      logger.error('❌ 获取Bedrock模型列表失败:', error)
+      logger.error('❌ Failed to get Bedrock model list:', error)
       return []
     }
   }

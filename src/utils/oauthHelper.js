@@ -322,7 +322,7 @@ async function exchangeCodeForTokens(authorizationCode, codeVerifier, state, pro
  */
 function parseCallbackUrl(input) {
   if (!input || typeof input !== 'string') {
-    throw new Error('请提供有效的授权码或回调 URL')
+    throw new Error('Please provide a valid authorization code or callback URL')
   }
 
   const trimmedInput = input.trim()
@@ -334,15 +334,15 @@ function parseCallbackUrl(input) {
       const authorizationCode = urlObj.searchParams.get('code')
 
       if (!authorizationCode) {
-        throw new Error('回调 URL 中未找到授权码 (code 参数)')
+        throw new Error('Authorization code not found in callback URL (code parameter)')
       }
 
       return authorizationCode
     } catch (error) {
-      if (error.message.includes('回调 URL 中未找到授权码')) {
+      if (error.message.includes('Authorization code not found in callback URL')) {
         throw error
       }
-      throw new Error('无效的 URL 格式，请检查回调 URL 是否正确')
+      throw new Error('Invalid URL format, check that the callback URL is correct')
     }
   }
 
@@ -352,13 +352,17 @@ function parseCallbackUrl(input) {
 
   // 验证授权码格式（Claude的授权码通常是base64url格式）
   if (!cleanedCode || cleanedCode.length < 10) {
-    throw new Error('授权码格式无效，请确保复制了完整的 Authorization Code')
+    throw new Error(
+      'Invalid authorization code format, make sure you copied the full Authorization Code'
+    )
   }
 
   // 基本格式验证：授权码应该只包含字母、数字、下划线、连字符
   const validCodePattern = /^[A-Za-z0-9_-]+$/
   if (!validCodePattern.test(cleanedCode)) {
-    throw new Error('授权码包含无效字符，请检查是否复制了正确的 Authorization Code')
+    throw new Error(
+      'Authorization code contains invalid characters, check that you copied the correct Authorization Code'
+    )
   }
 
   return cleanedCode
@@ -640,7 +644,7 @@ async function getOrganizationInfo(sessionKey, proxyConfig = null) {
     const response = await axios.get(COOKIE_OAUTH_CONFIG.ORGANIZATIONS_URL, axiosConfig)
 
     if (!response.data || !Array.isArray(response.data)) {
-      throw new Error('获取组织信息失败：响应格式无效')
+      throw new Error('Failed to get organization info: invalid response format')
     }
 
     // 找到具有chat能力且能力最多的组织
@@ -663,7 +667,7 @@ async function getOrganizationInfo(sessionKey, proxyConfig = null) {
     }
 
     if (!bestOrg || !bestOrg.uuid) {
-      throw new Error('未找到具有chat能力的组织')
+      throw new Error('No organization with chat capability found')
     }
 
     logger.success('Found organization', {
@@ -680,16 +684,16 @@ async function getOrganizationInfo(sessionKey, proxyConfig = null) {
       const { status } = error.response
 
       if (status === 403 || status === 401) {
-        throw new Error('Cookie授权失败：无效的sessionKey或已过期')
+        throw new Error('Cookie authorization failed: sessionKey invalid or expired')
       }
 
       if (status === 302) {
-        throw new Error('请求被Cloudflare拦截，请稍后重试')
+        throw new Error('Request blocked by Cloudflare, please retry later')
       }
 
-      throw new Error(`获取组织信息失败：HTTP ${status}`)
+      throw new Error(`Failed to get organization info: HTTP ${status}`)
     } else if (error.request) {
-      throw new Error('获取组织信息失败：网络错误或超时')
+      throw new Error('Failed to get organization info: network error or timeout')
     }
 
     throw error
@@ -766,7 +770,7 @@ async function authorizeWithCookie(sessionKey, organizationUuid, scope, proxyCon
     const redirectUri = response.data?.redirect_uri
 
     if (!redirectUri) {
-      throw new Error('授权响应中未找到redirect_uri')
+      throw new Error('redirect_uri not found in authorization response')
     }
 
     logger.debug('📎 Got redirect URI', { redirectUri: `${redirectUri.substring(0, 80)}...` })
@@ -777,7 +781,7 @@ async function authorizeWithCookie(sessionKey, organizationUuid, scope, proxyCon
     const responseState = url.searchParams.get('state')
 
     if (!authorizationCode) {
-      throw new Error('redirect_uri中未找到授权码')
+      throw new Error('Authorization code not found in redirect_uri')
     }
 
     // 构建完整的授权码（包含state，如果有的话）
@@ -798,11 +802,11 @@ async function authorizeWithCookie(sessionKey, organizationUuid, scope, proxyCon
       const { status } = error.response
 
       if (status === 403 || status === 401) {
-        throw new Error('Cookie授权失败：无效的sessionKey或已过期')
+        throw new Error('Cookie authorization failed: sessionKey invalid or expired')
       }
 
       if (status === 302) {
-        throw new Error('请求被Cloudflare拦截，请稍后重试')
+        throw new Error('Request blocked by Cloudflare, please retry later')
       }
 
       const errorData = error.response.data
@@ -816,9 +820,9 @@ async function authorizeWithCookie(sessionKey, organizationUuid, scope, proxyCon
         }
       }
 
-      throw new Error(`授权请求失败：${errorMessage}`)
+      throw new Error(`Authorization request failed: ${errorMessage}`)
     } else if (error.request) {
-      throw new Error('授权请求失败：网络错误或超时')
+      throw new Error('Authorization request failed: network error or timeout')
     }
 
     throw error

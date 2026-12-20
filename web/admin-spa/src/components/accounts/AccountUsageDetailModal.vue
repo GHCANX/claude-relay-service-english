@@ -21,7 +21,7 @@
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
                 <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 sm:text-xl">
-                  {{ account?.name || account?.email || '账号使用详情' }}
+                  {{ account?.name || account?.email || 'Account usage details' }}
                 </h3>
                 <span
                   v-if="account?.platform"
@@ -37,9 +37,9 @@
                 </span>
               </div>
               <p class="text-xs text-gray-500 dark:text-gray-400 sm:text-sm">
-                近 {{ summary?.days || 30 }} 天内的费用与请求趋势
+                Last {{ summary?.days || 30 }} -day cost and request trend
                 <span v-if="summary?.actualDaysUsed && summary?.actualDaysUsed < summary?.days">
-                  (日均基于实际使用 {{ summary.actualDaysUsed }} 天)
+                  (daily average based on actual usage {{ summary.actualDaysUsed }} days)
                 </span>
               </p>
             </div>
@@ -49,7 +49,7 @@
               class="flex items-center gap-2 rounded-full bg-purple-100 px-3 py-2 text-xs font-semibold text-purple-700 transition hover:bg-purple-200 dark:bg-purple-500/10 dark:text-purple-200 dark:hover:bg-purple-500/20"
               @click="goTimeline"
             >
-              <i class="fas fa-clock" /> 请求时间线
+              <i class="fas fa-clock" /> Request timeline
             </button>
             <button
               class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-gray-500 transition hover:bg-gray-200 hover:text-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-200"
@@ -72,13 +72,13 @@
             >
               <div class="mb-3 flex items-center justify-between">
                 <p class="text-sm font-semibold text-gray-800 dark:text-gray-100">
-                  {{ account.grokUsage.planLabel || 'Grok OAuth' }} 配额
+                  {{ account.grokUsage.planLabel || 'Grok OAuth' }} Quota
                 </p>
                 <span class="text-xs text-gray-400">
                   {{
                     account.grokUsage.headersObserved
-                      ? '来自 xAI 响应头'
-                      : '尚未观察到上游配额头，可先点测试'
+                      ? 'From xAI response headers'
+                      : 'No upstream quota headers observed yet, try clicking Test first'
                   }}
                 </span>
               </div>
@@ -100,14 +100,14 @@
               <p
                 class="mb-3 text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400"
               >
-                滚动用量
+                Rolling usage
               </p>
               <div class="space-y-2">
                 <div
                   v-for="window in rollingWindows"
                   :key="window.key"
                   class="flex items-center gap-2"
-                  :title="`${window.cost} · ${window.tokens} tokens · ${window.requests} 次`"
+                  :title="`${window.cost} · ${window.tokens} tokens · ${window.requests} times`"
                 >
                   <span
                     class="w-7 shrink-0 text-xs font-semibold text-zinc-500 dark:text-zinc-300"
@@ -168,19 +168,19 @@
                   class="flex items-center gap-2 text-sm font-semibold text-blue-700 dark:text-blue-300"
                 >
                   <i class="fas fa-sun" />
-                  今日概览
+                  Today overview
                 </div>
                 <div
                   class="rounded-xl bg-white/80 p-3 text-sm text-gray-600 shadow-sm ring-1 ring-blue-100 dark:bg-gray-900/80 dark:text-gray-300 dark:ring-blue-500/20"
                 >
                   <div class="flex items-center justify-between">
-                    <span>费用</span>
+                    <span>Cost</span>
                     <span class="font-semibold text-gray-900 dark:text-gray-100">{{
                       summary?.today?.costFormatted || '$0.000000'
                     }}</span>
                   </div>
                   <div class="mt-2 flex items-center justify-between">
-                    <span>请求</span>
+                    <span>Requests</span>
                     <span class="font-semibold text-gray-900 dark:text-gray-100">{{
                       formatNumber(summary?.today?.requests || 0)
                     }}</span>
@@ -201,19 +201,19 @@
                   class="flex items-center gap-2 text-sm font-semibold text-amber-700 dark:text-amber-300"
                 >
                   <i class="fas fa-crown" />
-                  最高费用日
+                  Peak cost day
                 </div>
                 <div
                   class="rounded-xl bg-white/80 p-3 text-sm text-gray-600 shadow-sm ring-1 ring-amber-100 dark:bg-gray-900/80 dark:text-gray-300 dark:ring-amber-500/20"
                 >
                   <div class="flex items-center justify-between">
-                    <span>日期</span>
+                    <span>Date</span>
                     <span class="font-semibold text-gray-900 dark:text-gray-100">{{
                       formatDate(summary?.highestCostDay?.date)
                     }}</span>
                   </div>
                   <div class="mt-2 flex items-center justify-between">
-                    <span>费用</span>
+                    <span>Cost</span>
                     <span class="font-semibold text-gray-900 dark:text-gray-100">{{
                       summary?.highestCostDay?.formattedCost || '$0.000000'
                     }}</span>
@@ -221,7 +221,7 @@
                   <div
                     class="mt-2 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400"
                   >
-                    <span>请求</span>
+                    <span>Requests</span>
                     <span>{{
                       formatNumber(findHistoryValue(summary?.highestCostDay?.date, 'requests'))
                     }}</span>
@@ -236,19 +236,19 @@
                   class="flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-300"
                 >
                   <i class="fas fa-chart-bar" />
-                  最高请求日
+                  Peak request day
                 </div>
                 <div
                   class="rounded-xl bg-white/80 p-3 text-sm text-gray-600 shadow-sm ring-1 ring-emerald-100 dark:bg-gray-900/80 dark:text-gray-300 dark:ring-emerald-500/20"
                 >
                   <div class="flex items-center justify-between">
-                    <span>日期</span>
+                    <span>Date</span>
                     <span class="font-semibold text-gray-900 dark:text-gray-100">{{
                       formatDate(summary?.highestRequestDay?.date)
                     }}</span>
                   </div>
                   <div class="mt-2 flex items-center justify-between">
-                    <span>请求</span>
+                    <span>Requests</span>
                     <span class="font-semibold text-gray-900 dark:text-gray-100">{{
                       formatNumber(summary?.highestRequestDay?.requests || 0)
                     }}</span>
@@ -256,7 +256,7 @@
                   <div
                     class="mt-2 flex items-center justify-between text-xs text-gray-500 dark:text-gray-400"
                   >
-                    <span>费用</span>
+                    <span>Cost</span>
                     <span>{{
                       formatCost(findHistoryValue(summary?.highestRequestDay?.date, 'cost'))
                     }}</span>
@@ -273,17 +273,17 @@
                 <h4
                   class="mb-3 flex items-center text-sm font-semibold text-gray-700 dark:text-gray-300"
                 >
-                  <i class="fas fa-database mr-2 text-indigo-500" /> 累计 Token
+                  <i class="fas fa-database mr-2 text-indigo-500" /> Cumulative tokens
                 </h4>
                 <div class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
                   <div class="flex items-center justify-between">
-                    <span>30天总计</span>
+                    <span>30-day total</span>
                     <span class="font-semibold text-gray-900 dark:text-gray-100">{{
                       formatNumber(totalTokens)
                     }}</span>
                   </div>
                   <div class="flex items-center justify-between">
-                    <span>日均 Token</span>
+                    <span>Daily avg tokens</span>
                     <span class="font-semibold text-gray-900 dark:text-gray-100">{{
                       formatNumber(Math.round(summary?.avgDailyTokens || 0))
                     }}</span>
@@ -291,7 +291,7 @@
                   <div
                     class="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400"
                   >
-                    <span>输入 / 输出</span>
+                    <span>Input / Output</span>
                     <span
                       >{{ formatNumber(overviewInputTokens) }} /
                       {{ formatNumber(overviewOutputTokens) }}</span
@@ -305,7 +305,7 @@
                 <h4
                   class="mb-3 flex items-center text-sm font-semibold text-gray-700 dark:text-gray-300"
                 >
-                  <i class="fas fa-tachometer-alt mr-2 text-purple-500" /> 平均速率
+                  <i class="fas fa-tachometer-alt mr-2 text-purple-500" /> Average rate
                 </h4>
                 <div class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
                   <div class="flex items-center justify-between">
@@ -323,7 +323,7 @@
                   <div
                     class="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400"
                   >
-                    <span>日均请求 / Token</span>
+                    <span>Daily avg requests / tokens</span>
                     <span
                       >{{
                         formatNumber(
@@ -344,17 +344,17 @@
                 <h4
                   class="mb-3 flex items-center text-sm font-semibold text-gray-700 dark:text-gray-300"
                 >
-                  <i class="fas fa-layer-group mr-2 text-teal-500" /> 最近统计
+                  <i class="fas fa-layer-group mr-2 text-teal-500" /> Recent stats
                 </h4>
                 <div class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
                   <div class="flex items-center justify-between">
-                    <span>今日请求</span>
+                    <span>Today requests</span>
                     <span class="font-semibold text-gray-900 dark:text-gray-100">{{
                       formatNumber(overview?.daily?.requests || 0)
                     }}</span>
                   </div>
                   <div class="flex items-center justify-between">
-                    <span>今日 Token</span>
+                    <span>Today tokens</span>
                     <span class="font-semibold text-gray-900 dark:text-gray-100">{{
                       formatNumber(overview?.daily?.allTokens || 0)
                     }}</span>
@@ -362,7 +362,7 @@
                   <div
                     class="flex items-center justify-between text-xs text-gray-500 dark:text-gray-400"
                   >
-                    <span>今日费用</span>
+                    <span>Today cost</span>
                     <span>{{ formatCost(overview?.daily?.cost || 0) }}</span>
                   </div>
                 </div>
@@ -377,10 +377,10 @@
                 <h4
                   class="flex items-center text-sm font-semibold text-gray-700 dark:text-gray-300"
                 >
-                  <i class="fas fa-chart-line mr-2 text-blue-500" /> 30天费用与请求趋势
+                  <i class="fas fa-chart-line mr-2 text-blue-500" /> 30-day cost and request trend
                 </h4>
                 <span class="text-xs text-gray-400 dark:text-gray-500">
-                  最新更新时间：{{ formatDateTime(generatedAtDisplay) }}
+                  Last updated: {{ formatDateTime(generatedAtDisplay) }}
                 </span>
               </div>
               <div class="h-[260px] sm:h-[300px]">
@@ -434,13 +434,15 @@ const platformLabelMap = {
   bedrock: 'Claude AWS Bedrock'
 }
 
-const platformLabel = computed(() => platformLabelMap[props.account?.platform] || '未知平台')
+const platformLabel = computed(
+  () => platformLabelMap[props.account?.platform] || 'Unknown platform'
+)
 
 const accountTypeLabel = computed(() => {
-  if (!props.account?.accountType) return '共享'
-  if (props.account.accountType === 'dedicated') return '专属'
-  if (props.account.accountType === 'group') return '分组'
-  return '共享'
+  if (!props.account?.accountType) return 'Shared'
+  if (props.account.accountType === 'dedicated') return 'Dedicated'
+  if (props.account.accountType === 'group') return 'Group'
+  return 'Shared'
 })
 
 const chartColors = computed(() => ({
@@ -466,18 +468,18 @@ const grokQuotaCards = computed(() => {
   }
   const formatWindow = (window, suffix) => {
     if (!window || window.used === null || window.used === undefined || !window.limit) {
-      return { value: '-', subtitle: '等待上游配额头' }
+      return { value: '-', subtitle: 'Waiting for upstream quota headers' }
     }
     return {
       value: `${formatNumber(window.used)} / ${formatNumber(window.limit)}`,
-      subtitle: window.utilization !== null ? `已用 ${window.utilization}% ${suffix}` : suffix
+      subtitle: window.utilization !== null ? `Used ${window.utilization}% ${suffix}` : suffix
     }
   }
   const tokens = formatWindow(usage.tokens, 'tokens')
   const requests = formatWindow(usage.requests, 'requests')
   return [
-    { key: 'tokens', label: 'Token 窗口', ...tokens },
-    { key: 'requests', label: '请求窗口', ...requests }
+    { key: 'tokens', label: 'Token window', ...tokens },
+    { key: 'requests', label: 'Request window', ...requests }
   ]
 })
 
@@ -531,7 +533,7 @@ const formatDate = (value) => {
 }
 
 const formatDateTime = (value) => {
-  if (!value) return '暂无'
+  if (!value) return 'None'
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return value
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')} ${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
@@ -550,36 +552,36 @@ const generatedAtDisplay = computed(
 const primaryMetrics = computed(() => [
   {
     key: 'totalCost',
-    label: '30天总费用',
+    label: '30-day total cost',
     value: props.summary?.totalCostFormatted || '$0.000000',
-    subtitle: '累计成本',
+    subtitle: 'Cumulative cost',
     icon: 'fa-file-invoice-dollar',
     iconClass: 'text-emerald-500'
   },
   {
     key: 'totalRequests',
-    label: '30天总请求',
+    label: '30-day total requests',
     value: formatNumber(props.summary?.totalRequests || 0),
-    subtitle: '调用次数',
+    subtitle: 'Call count',
     icon: 'fa-paper-plane',
     iconClass: 'text-blue-500'
   },
   {
     key: 'avgCost',
-    label: '日均费用',
+    label: 'Daily avg cost',
     value: props.summary?.avgDailyCostFormatted || formatCost(props.summary?.avgDailyCost || 0),
     subtitle:
       props.summary?.actualDaysUsed && props.summary?.actualDaysUsed < props.summary?.days
-        ? `基于 ${props.summary.actualDaysUsed} 天实际使用`
-        : '平均每日成本',
+        ? `Based on ${props.summary.actualDaysUsed} days of actual usage`
+        : 'Average daily cost',
     icon: 'fa-wave-square',
     iconClass: 'text-purple-500'
   },
   {
     key: 'avgRequests',
-    label: '日均请求',
+    label: 'Daily avg requests',
     value: formatNumber(roundToTwo(props.summary?.avgDailyRequests || 0)),
-    subtitle: '平均每日调用',
+    subtitle: 'Average daily calls',
     icon: 'fa-chart-line',
     iconClass: 'text-orange-500'
   }
@@ -611,7 +613,7 @@ const renderChart = async () => {
       labels,
       datasets: [
         {
-          label: '费用 (USD)',
+          label: 'Cost (USD)',
           data: costs,
           borderColor: chartColors.value.cost,
           backgroundColor: chartColors.value.costFill,
@@ -620,7 +622,7 @@ const renderChart = async () => {
           yAxisID: 'y'
         },
         {
-          label: '请求次数',
+          label: 'Request count',
           data: requests,
           borderColor: chartColors.value.requests,
           backgroundColor: 'transparent',
@@ -645,10 +647,10 @@ const renderChart = async () => {
         tooltip: {
           callbacks: {
             label(context) {
-              if (context.dataset.label === '费用 (USD)') {
+              if (context.dataset.label === 'Cost (USD)') {
                 return `${context.dataset.label}: ${formatCost(context.parsed.y)}`
               }
-              return `${context.dataset.label}: ${formatNumber(context.parsed.y)} 次`
+              return `${context.dataset.label}: ${formatNumber(context.parsed.y)} times`
             }
           }
         }

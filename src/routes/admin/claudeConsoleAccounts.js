@@ -323,9 +323,9 @@ router.delete('/claude-console-accounts/:accountId', authenticateAdmin, async (r
 
     await claudeConsoleAccountService.deleteAccount(accountId)
 
-    let message = 'Claude Console账号已成功删除'
+    let message = 'Claude Console account deleted successfully'
     if (unboundCount > 0) {
-      message += `，${unboundCount} 个 API Key 已切换为共享池模式`
+      message += `, ${unboundCount} API Keys switched to shared pool mode`
     }
 
     logger.success(
@@ -395,7 +395,7 @@ router.put(
           platform: 'claude-console',
           status: 'disabled',
           errorCode: 'CLAUDE_CONSOLE_MANUALLY_DISABLED',
-          reason: '账号已被管理员手动禁用调度',
+          reason: 'Account scheduling manually disabled by administrator',
           timestamp: new Date().toISOString()
         })
       }

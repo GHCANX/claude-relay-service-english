@@ -55,12 +55,12 @@ const OAUTH_PROVIDERS = {
 
 if (!process.env.GEMINI_OAUTH_CLIENT_SECRET) {
   logger.warn(
-    '⚠️ GEMINI_OAUTH_CLIENT_SECRET 未设置，使用内置默认值（建议在生产环境通过环境变量覆盖）'
+    '⚠️ GEMINI_OAUTH_CLIENT_SECRET is not set, using the built-in default (override via environment variable in production)'
   )
 }
 if (!process.env.ANTIGRAVITY_OAUTH_CLIENT_SECRET) {
   logger.warn(
-    '⚠️ ANTIGRAVITY_OAUTH_CLIENT_SECRET 未设置，使用内置默认值（建议在生产环境通过环境变量覆盖）'
+    '⚠️ ANTIGRAVITY_OAUTH_CLIENT_SECRET is not set, using the built-in default (override via environment variable in production)'
   )
 }
 
@@ -1213,7 +1213,7 @@ async function getOauthClient(accessToken, refreshToken, proxyConfig = null, oau
   // 验证服务器端token状态（检查是否被撤销）
   await client.getTokenInfo(token)
 
-  logger.info('✅ OAuth客户端已创建')
+  logger.info('✅ OAuth client created')
   return client
 }
 
@@ -1227,7 +1227,7 @@ async function forwardToCodeAssist(client, apiMethod, requestBody, proxyConfig =
   const { token } = await client.getAccessToken()
   const proxyAgent = ProxyHelper.createProxyAgent(proxyConfig)
 
-  logger.info(`📡 ${apiMethod} API调用开始`)
+  logger.info(`📡 ${apiMethod} API call started`)
 
   const axiosConfig = {
     url: `${CODE_ASSIST_ENDPOINT}/${CODE_ASSIST_API_VERSION}:${apiMethod}`,
@@ -1252,7 +1252,7 @@ async function forwardToCodeAssist(client, apiMethod, requestBody, proxyConfig =
 
   const response = await axios(axiosConfig)
 
-  logger.info(`✅ ${apiMethod} API调用成功`)
+  logger.info(`✅ ${apiMethod} API call succeeded`)
   return response.data
 }
 
@@ -1286,9 +1286,9 @@ async function loadCodeAssist(client, projectId = null, proxyConfig = null) {
 
     try {
       await axios(tokenInfoConfig)
-      logger.info('📋 tokeninfo 接口验证成功')
+      logger.info('📋 tokeninfo endpoint validation succeeded')
     } catch (error) {
-      logger.warn('⚠️ tokeninfo 接口调用失败:', error.message)
+      logger.warn('⚠️ tokeninfo endpoint call failed:', error.message)
     }
 
     const userInfoConfig = {
@@ -1309,9 +1309,9 @@ async function loadCodeAssist(client, projectId = null, proxyConfig = null) {
 
     try {
       await axios(userInfoConfig)
-      logger.info('📋 userinfo 接口获取成功')
+      logger.info('📋 userinfo endpoint fetched successfully')
     } catch (error) {
-      logger.warn('⚠️ userinfo 接口调用失败:', error.message)
+      logger.warn('⚠️ userinfo endpoint call failed:', error.message)
     }
   }
 
@@ -1361,7 +1361,7 @@ async function loadCodeAssist(client, projectId = null, proxyConfig = null) {
 
   const response = await axios(axiosConfig)
 
-  logger.info('📋 loadCodeAssist API调用成功')
+  logger.info('📋 loadCodeAssist API call succeeded')
   return response.data
 }
 
@@ -1435,7 +1435,7 @@ async function onboardUser(client, tierId, projectId, clientMetadata, proxyConfi
     logger.debug('🌐 No proxy configured for Gemini onboardUser')
   }
 
-  logger.info('📋 开始onboardUser API调用', {
+  logger.info('📋 Starting onboardUser API call', {
     tierId,
     projectId,
     hasProjectId: !!projectId,
@@ -1449,7 +1449,7 @@ async function onboardUser(client, tierId, projectId, clientMetadata, proxyConfi
   const maxAttempts = 12 // 最多等待1分钟（5秒 * 12次）
 
   while (!lroRes.data.done && attempts < maxAttempts) {
-    logger.info(`⏳ 等待onboardUser完成... (${attempts + 1}/${maxAttempts})`)
+    logger.info(`⏳ Waiting for onboardUser to complete... (${attempts + 1}/${maxAttempts})`)
     await new Promise((resolve) => setTimeout(resolve, 5000))
 
     lroRes = await axios(baseAxiosConfig)
@@ -1457,10 +1457,10 @@ async function onboardUser(client, tierId, projectId, clientMetadata, proxyConfi
   }
 
   if (!lroRes.data.done) {
-    throw new Error('onboardUser操作超时')
+    throw new Error('onboardUser operation timed out')
   }
 
-  logger.info('✅ onboardUser API调用完成')
+  logger.info('✅ onboardUser API call complete')
   return lroRes.data
 }
 
@@ -1471,10 +1471,10 @@ async function setupUser(
   clientMetadata = null,
   proxyConfig = null
 ) {
-  logger.info('🚀 setupUser 开始', { initialProjectId, hasClientMetadata: !!clientMetadata })
+  logger.info('🚀 setupUser started', { initialProjectId, hasClientMetadata: !!clientMetadata })
 
   let projectId = initialProjectId || process.env.GOOGLE_CLOUD_PROJECT || null
-  logger.info('📋 初始项目ID', { projectId, fromEnv: !!process.env.GOOGLE_CLOUD_PROJECT })
+  logger.info('📋 Initial project ID', { projectId, fromEnv: !!process.env.GOOGLE_CLOUD_PROJECT })
 
   // 默认的ClientMetadata
   if (!clientMetadata) {
@@ -1484,36 +1484,38 @@ async function setupUser(
       pluginType: 'GEMINI',
       duetProject: projectId
     }
-    logger.info('🔧 使用默认 ClientMetadata')
+    logger.info('🔧 Using default ClientMetadata')
   }
 
   // 调用loadCodeAssist
-  logger.info('📞 调用 loadCodeAssist...')
+  logger.info('📞 Calling loadCodeAssist...')
   const loadRes = await loadCodeAssist(client, projectId, proxyConfig)
-  logger.info('✅ loadCodeAssist 完成', {
+  logger.info('✅ loadCodeAssist complete', {
     hasCloudaicompanionProject: !!loadRes.cloudaicompanionProject
   })
 
   // 如果没有projectId，尝试从loadRes获取
   if (!projectId && loadRes.cloudaicompanionProject) {
     projectId = loadRes.cloudaicompanionProject
-    logger.info('📋 从 loadCodeAssist 获取项目ID', { projectId })
+    logger.info('📋 Get project ID from loadCodeAssist', { projectId })
   }
 
   const tier = getOnboardTier(loadRes)
-  logger.info('🎯 获取用户层级', {
+  logger.info('🎯 Get user tier', {
     tierId: tier.id,
     userDefinedProject: tier.userDefinedCloudaicompanionProject
   })
 
   if (tier.userDefinedCloudaiCompanionProject && !projectId) {
-    throw new Error('此账号需要设置GOOGLE_CLOUD_PROJECT环境变量或提供projectId')
+    throw new Error(
+      'This account requires the GOOGLE_CLOUD_PROJECT environment variable or a projectId'
+    )
   }
 
   // 调用onboardUser
-  logger.info('📞 调用 onboardUser...', { tierId: tier.id, projectId })
+  logger.info('📞 Calling onboardUser...', { tierId: tier.id, projectId })
   const lroRes = await onboardUser(client, tier.id, projectId, clientMetadata, proxyConfig)
-  logger.info('✅ onboardUser 完成', { hasDone: !!lroRes.done, hasResponse: !!lroRes.response })
+  logger.info('✅ onboardUser complete', { hasDone: !!lroRes.done, hasResponse: !!lroRes.response })
 
   const result = {
     projectId: lroRes.response?.cloudaicompanionProject?.id || projectId || '',
@@ -1522,7 +1524,10 @@ async function setupUser(
     onboardRes: lroRes.response || {}
   }
 
-  logger.info('🎯 setupUser 完成', { resultProjectId: result.projectId, userTier: result.userTier })
+  logger.info('🎯 setupUser complete', {
+    resultProjectId: result.projectId,
+    userTier: result.userTier
+  })
   return result
 }
 
@@ -1542,7 +1547,7 @@ async function countTokens(client, contents, model = 'gemini-2.0-flash-exp', pro
     }
   }
 
-  logger.info('📊 countTokens API调用开始', { model, contentsLength: contents.length })
+  logger.info('📊 countTokens API call started', { model, contentsLength: contents.length })
 
   const axiosConfig = {
     url: `${CODE_ASSIST_ENDPOINT}/${CODE_ASSIST_API_VERSION}:countTokens`,
@@ -1570,7 +1575,7 @@ async function countTokens(client, contents, model = 'gemini-2.0-flash-exp', pro
 
   const response = await axios(axiosConfig)
 
-  logger.info('✅ countTokens API调用成功', { totalTokens: response.data.totalTokens })
+  logger.info('✅ countTokens API call succeeded', { totalTokens: response.data.totalTokens })
   return response.data
 }
 
@@ -1608,7 +1613,7 @@ async function generateContent(
     request.project = projectId
   }
 
-  logger.info('🤖 generateContent API调用开始', {
+  logger.info('🤖 generateContent API call started', {
     model: requestData.model,
     userPromptId,
     projectId,
@@ -1616,7 +1621,7 @@ async function generateContent(
   })
 
   // 添加详细的请求日志
-  logger.info('📦 generateContent 请求详情', {
+  logger.info('📦 generateContent request details', {
     url: `${CODE_ASSIST_ENDPOINT}/${CODE_ASSIST_API_VERSION}:generateContent`,
     requestBody: JSON.stringify(request, null, 2)
   })
@@ -1649,7 +1654,7 @@ async function generateContent(
 
   const response = await axios(axiosConfig)
 
-  logger.info('✅ generateContent API调用成功')
+  logger.info('✅ generateContent API call succeeded')
   return response.data
 }
 
@@ -1670,7 +1675,7 @@ async function generateContentAntigravity(
     userPromptId
   })
 
-  logger.info('🪐 Antigravity generateContent API调用开始', {
+  logger.info('🪐 Antigravity generateContent API call started', {
     model,
     userPromptId,
     projectId,
@@ -1686,7 +1691,7 @@ async function generateContentAntigravity(
     userPromptId,
     stream: false
   })
-  logger.info('✅ Antigravity generateContent API调用成功')
+  logger.info('✅ Antigravity generateContent API call succeeded')
   return response.data
 }
 
@@ -1725,7 +1730,7 @@ async function generateContentStream(
     request.project = projectId
   }
 
-  logger.info('🌊 streamGenerateContent API调用开始', {
+  logger.info('🌊 streamGenerateContent API call started', {
     model: requestData.model,
     userPromptId,
     projectId,
@@ -1770,7 +1775,7 @@ async function generateContentStream(
 
   const response = await axios(axiosConfig)
 
-  logger.info('✅ streamGenerateContent API调用成功，开始流式传输')
+  logger.info('✅ streamGenerateContent API call succeeded, streaming started')
   return response.data // 返回流对象
 }
 
@@ -1792,7 +1797,7 @@ async function generateContentStreamAntigravity(
     userPromptId
   })
 
-  logger.info('🌊 Antigravity streamGenerateContent API调用开始', {
+  logger.info('🌊 Antigravity streamGenerateContent API call started', {
     model,
     userPromptId,
     projectId,
@@ -1810,7 +1815,7 @@ async function generateContentStreamAntigravity(
     signal,
     params: { alt: 'sse' }
   })
-  logger.info('✅ Antigravity streamGenerateContent API调用成功，开始流式传输')
+  logger.info('✅ Antigravity streamGenerateContent API call succeeded, streaming started')
   return response.data
 }
 

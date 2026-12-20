@@ -28,12 +28,12 @@ const styles = {
 
 // 🔧 初始化
 async function initialize() {
-  const spinner = ora('正在连接 Redis...').start()
+  const spinner = ora('Connecting to Redis...').start()
   try {
     await redis.connect()
-    spinner.succeed('Redis 连接成功')
+    spinner.succeed('Redis connected successfully')
   } catch (error) {
-    spinner.fail('Redis 连接失败')
+    spinner.fail('Redis connection failed')
     console.error(styles.error(error.message))
     process.exit(1)
   }
@@ -42,7 +42,7 @@ async function initialize() {
 // 🔐 管理员账户管理
 program
   .command('admin')
-  .description('管理员账户操作')
+  .description('Admin account operations')
   .action(async () => {
     await initialize()
 
@@ -55,7 +55,7 @@ program
 // 🔑 API Key 管理
 program
   .command('keys')
-  .description('API Key 管理操作')
+  .description('API Key management operations')
   .action(async () => {
     await initialize()
 
@@ -63,12 +63,12 @@ program
       {
         type: 'list',
         name: 'action',
-        message: '请选择操作:',
+        message: 'Select an action:',
         choices: [
-          { name: '📋 查看所有 API Keys', value: 'list' },
-          { name: '🔧 修改 API Key 过期时间', value: 'update-expiry' },
-          { name: '🔄 续期即将过期的 API Key', value: 'renew' },
-          { name: '🗑️  删除 API Key', value: 'delete' }
+          { name: '📋 View all API Keys', value: 'list' },
+          { name: '🔧 Change API Key expiry', value: 'update-expiry' },
+          { name: '🔄 Renew API Keys expiring soon', value: 'renew' },
+          { name: '🗑️  Delete API Key', value: 'delete' }
         ]
       }
     ])
@@ -94,11 +94,11 @@ program
 // 📊 系统状态
 program
   .command('status')
-  .description('查看系统状态')
+  .description('View system status')
   .action(async () => {
     await initialize()
 
-    const spinner = ora('正在获取系统状态...').start()
+    const spinner = ora('Fetching system status...').start()
 
     try {
       const [, apiKeys, accounts] = await Promise.all([
@@ -107,16 +107,20 @@ program
         claudeAccountService.getAllAccounts()
       ])
 
-      spinner.succeed('系统状态获取成功')
+      spinner.succeed('System status fetched successfully')
 
-      console.log(styles.title('\n📊 系统状态概览\n'))
+      console.log(styles.title('\n📊 System status overview\n'))
 
       const statusData = [
-        ['项目', '数量', '状态'],
-        ['API Keys', apiKeys.length, `${apiKeys.filter((k) => k.isActive).length} 活跃`],
-        ['Claude 账户', accounts.length, `${accounts.filter((a) => a.isActive).length} 活跃`],
-        ['Redis 连接', redis.isConnected ? '已连接' : '未连接', redis.isConnected ? '🟢' : '🔴'],
-        ['运行时间', `${Math.floor(process.uptime() / 60)} 分钟`, '🕐']
+        ['Project', 'Quantity', 'Status'],
+        ['API Keys', apiKeys.length, `${apiKeys.filter((k) => k.isActive).length} Active`],
+        ['Claude account', accounts.length, `${accounts.filter((a) => a.isActive).length} Active`],
+        [
+          'Redis connection',
+          redis.isConnected ? 'Connected' : 'Not connected',
+          redis.isConnected ? '🟢' : '🔴'
+        ],
+        ['Uptime', `${Math.floor(process.uptime() / 60)} minutes`, '🕐']
       ]
 
       console.log(table(statusData))
@@ -125,11 +129,11 @@ program
       const totalTokens = apiKeys.reduce((sum, key) => sum + (key.usage?.total?.tokens || 0), 0)
       const totalRequests = apiKeys.reduce((sum, key) => sum + (key.usage?.total?.requests || 0), 0)
 
-      console.log(styles.title('\n📈 使用统计\n'))
-      console.log(`总 Token 使用量: ${styles.success(totalTokens.toLocaleString())}`)
-      console.log(`总请求数: ${styles.success(totalRequests.toLocaleString())}`)
+      console.log(styles.title('\n📈 Usage stats\n'))
+      console.log(`Total token usage: ${styles.success(totalTokens.toLocaleString())}`)
+      console.log(`Total requests: ${styles.success(totalRequests.toLocaleString())}`)
     } catch (error) {
-      spinner.fail('获取系统状态失败')
+      spinner.fail('Failed to get system status')
       console.error(styles.error(error.message))
     }
 
@@ -139,7 +143,7 @@ program
 // ☁️ Bedrock 账户管理
 program
   .command('bedrock')
-  .description('Bedrock 账户管理操作')
+  .description('Bedrock account management operations')
   .action(async () => {
     await initialize()
 
@@ -147,14 +151,14 @@ program
       {
         type: 'list',
         name: 'action',
-        message: '请选择操作:',
+        message: 'Select an action:',
         choices: [
-          { name: '📋 查看所有 Bedrock 账户', value: 'list' },
-          { name: '➕ 创建 Bedrock 账户', value: 'create' },
-          { name: '✏️  编辑 Bedrock 账户', value: 'edit' },
-          { name: '🔄 切换账户状态', value: 'toggle' },
-          { name: '🧪 测试账户连接', value: 'test' },
-          { name: '🗑️  删除账户', value: 'delete' }
+          { name: '📋 View all Bedrock accounts', value: 'list' },
+          { name: '➕ Create Bedrock account', value: 'create' },
+          { name: '✏️  Edit Bedrock account', value: 'edit' },
+          { name: '🔄 Toggle account status', value: 'toggle' },
+          { name: '🧪 Test account connection', value: 'test' },
+          { name: '🗑️  Delete account', value: 'delete' }
         ]
       }
     ])
@@ -186,27 +190,27 @@ program
 // 实现具体功能函数
 
 async function createInitialAdmin() {
-  console.log(styles.title('\n🔐 创建初始管理员账户\n'))
+  console.log(styles.title('\n🔐 Create initial admin account\n'))
 
   // 检查是否已存在 init.json
   const initFilePath = path.join(__dirname, '..', 'data', 'init.json')
   if (fs.existsSync(initFilePath)) {
     const existingData = JSON.parse(fs.readFileSync(initFilePath, 'utf8'))
-    console.log(styles.warning('⚠️  检测到已存在管理员账户！'))
-    console.log(`   用户名: ${existingData.adminUsername}`)
-    console.log(`   创建时间: ${new Date(existingData.initializedAt).toLocaleString()}`)
+    console.log(styles.warning('⚠️  Existing admin account detected!'))
+    console.log(`   Username: ${existingData.adminUsername}`)
+    console.log(`   Created at: ${new Date(existingData.initializedAt).toLocaleString()}`)
 
     const { overwrite } = await inquirer.prompt([
       {
         type: 'confirm',
         name: 'overwrite',
-        message: '是否覆盖现有管理员账户？',
+        message: 'Overwrite the existing admin account?',
         default: false
       }
     ])
 
     if (!overwrite) {
-      console.log(styles.info('ℹ️  已取消创建'))
+      console.log(styles.info('ℹ️  Creation cancelled'))
       return
     }
   }
@@ -215,25 +219,25 @@ async function createInitialAdmin() {
     {
       type: 'input',
       name: 'username',
-      message: '用户名:',
+      message: 'Username:',
       default: 'admin',
-      validate: (input) => input.length >= 3 || '用户名至少3个字符'
+      validate: (input) => input.length >= 3 || 'Username must be at least 3 characters'
     },
     {
       type: 'password',
       name: 'password',
-      message: '密码:',
-      validate: (input) => input.length >= 8 || '密码至少8个字符'
+      message: 'Password:',
+      validate: (input) => input.length >= 8 || 'Password must be at least 8 characters'
     },
     {
       type: 'password',
       name: 'confirmPassword',
-      message: '确认密码:',
-      validate: (input, answers) => input === answers.password || '密码不匹配'
+      message: 'Confirm password:',
+      validate: (input, answers) => input === answers.password || 'Passwords do not match'
     }
   ])
 
-  const spinner = ora('正在创建管理员账户...').start()
+  const spinner = ora('Creating admin account...').start()
 
   try {
     // 1. 先更新 init.json（唯一真实数据源）
@@ -267,45 +271,49 @@ async function createInitialAdmin() {
 
     await redis.setSession('admin_credentials', credentials, 0) // 永不过期
 
-    spinner.succeed('管理员账户创建成功')
-    console.log(`${styles.success('✅')} 用户名: ${adminData.username}`)
-    console.log(`${styles.success('✅')} 密码: ${adminData.password}`)
-    console.log(`${styles.info('ℹ️')} 请妥善保管登录凭据`)
-    console.log(`${styles.info('ℹ️')} 凭据已保存到: ${initFilePath}`)
-    console.log(`${styles.warning('⚠️')} 如果服务正在运行，请重启服务以加载新凭据`)
+    spinner.succeed('Admin account created successfully')
+    console.log(`${styles.success('✅')} Username: ${adminData.username}`)
+    console.log(`${styles.success('✅')} Password: ${adminData.password}`)
+    console.log(`${styles.info('ℹ️')} Keep your login credentials safe`)
+    console.log(`${styles.info('ℹ️')} Credentials saved to: ${initFilePath}`)
+    console.log(
+      `${styles.warning('⚠️')} If the service is running, restart it to load the new credentials`
+    )
   } catch (error) {
-    spinner.fail('创建管理员账户失败')
+    spinner.fail('Failed to create admin account')
     console.error(styles.error(error.message))
   }
 }
 
 // API Key 管理功能
 async function listApiKeys() {
-  const spinner = ora('正在获取 API Keys...').start()
+  const spinner = ora('Fetching API Keys...').start()
 
   try {
     const apiKeys = await apiKeyService.getAllApiKeysFast()
-    spinner.succeed(`找到 ${apiKeys.length} 个 API Keys`)
+    spinner.succeed(`Found ${apiKeys.length} API Keys`)
 
     if (apiKeys.length === 0) {
-      console.log(styles.warning('没有找到任何 API Keys'))
+      console.log(styles.warning('No API Keys found'))
       return
     }
 
-    const tableData = [['名称', 'API Key', '状态', '过期时间', '使用量', 'Token限制']]
+    const tableData = [['Name', 'API Key', 'Status', 'Expiry time', 'Usage', 'Token limit']]
 
     apiKeys.forEach((key) => {
       const now = new Date()
       const expiresAt = key.expiresAt ? new Date(key.expiresAt) : null
-      let expiryStatus = '永不过期'
+      let expiryStatus = 'Never expires'
 
       if (expiresAt) {
         if (expiresAt < now) {
-          expiryStatus = styles.error(`已过期 (${expiresAt.toLocaleDateString()})`)
+          expiryStatus = styles.error(`Expired (${expiresAt.toLocaleDateString()})`)
         } else {
           const daysLeft = Math.ceil((expiresAt - now) / (1000 * 60 * 60 * 24))
           if (daysLeft <= 7) {
-            expiryStatus = styles.warning(`${daysLeft}天后过期 (${expiresAt.toLocaleDateString()})`)
+            expiryStatus = styles.warning(
+              `${daysLeft} days until expiry (${expiresAt.toLocaleDateString()})`
+            )
           } else {
             expiryStatus = styles.success(`${expiresAt.toLocaleDateString()}`)
           }
@@ -315,17 +323,17 @@ async function listApiKeys() {
       tableData.push([
         key.name,
         key.maskedKey || '-',
-        key.isActive ? '🟢 活跃' : '🔴 停用',
+        key.isActive ? '🟢 Active' : '🔴 Deactivate',
         expiryStatus,
         `${(key.usage?.total?.tokens || 0).toLocaleString()}`,
-        key.tokenLimit ? key.tokenLimit.toLocaleString() : '无限制'
+        key.tokenLimit ? key.tokenLimit.toLocaleString() : 'Unlimited'
       ])
     })
 
-    console.log(styles.title('\n🔑 API Keys 列表:\n'))
+    console.log(styles.title('\n🔑 API Keys list:\n'))
     console.log(table(tableData))
   } catch (error) {
-    spinner.fail('获取 API Keys 失败')
+    spinner.fail('Failed to get API Keys')
     console.error(styles.error(error.message))
   }
 }
@@ -336,7 +344,7 @@ async function updateApiKeyExpiry() {
     const apiKeys = await apiKeyService.getAllApiKeysFast()
 
     if (apiKeys.length === 0) {
-      console.log(styles.warning('没有找到任何 API Keys'))
+      console.log(styles.warning('No API Keys found'))
       return
     }
 
@@ -345,17 +353,17 @@ async function updateApiKeyExpiry() {
       {
         type: 'list',
         name: 'selectedKey',
-        message: '选择要修改的 API Key:',
+        message: 'Select the API Key to modify:',
         choices: apiKeys.map((key) => ({
-          name: `${key.name} (${key.maskedKey || key.id.substring(0, 8)}) - ${key.expiresAt ? new Date(key.expiresAt).toLocaleDateString() : '永不过期'}`,
+          name: `${key.name} (${key.maskedKey || key.id.substring(0, 8)}) - ${key.expiresAt ? new Date(key.expiresAt).toLocaleDateString() : 'Never expires'}`,
           value: key
         }))
       }
     ])
 
-    console.log(`\n当前 API Key: ${selectedKey.name}`)
+    console.log(`\n Current API Key: ${selectedKey.name}`)
     console.log(
-      `当前过期时间: ${selectedKey.expiresAt ? new Date(selectedKey.expiresAt).toLocaleString() : '永不过期'}`
+      `Current expiry time: ${selectedKey.expiresAt ? new Date(selectedKey.expiresAt).toLocaleString() : 'Never expires'}`
     )
 
     // 选择新的过期时间
@@ -363,17 +371,17 @@ async function updateApiKeyExpiry() {
       {
         type: 'list',
         name: 'expiryOption',
-        message: '选择新的过期时间:',
+        message: 'Choose a new expiry time:',
         choices: [
-          { name: '⏰ 1分后（测试用）', value: '1m' },
-          { name: '⏰ 1小时后（测试用）', value: '1h' },
-          { name: '📅 1天后', value: '1d' },
-          { name: '📅 7天后', value: '7d' },
-          { name: '📅 30天后', value: '30d' },
-          { name: '📅 90天后', value: '90d' },
-          { name: '📅 365天后', value: '365d' },
-          { name: '♾️  永不过期', value: 'never' },
-          { name: '🎯 自定义日期时间', value: 'custom' }
+          { name: '⏰ In 1 minute (for testing)', value: '1m' },
+          { name: '⏰ In 1 hour (for testing)', value: '1h' },
+          { name: '📅 In 1 day', value: '1d' },
+          { name: '📅 In 7 days', value: '7d' },
+          { name: '📅 In 30 days', value: '30d' },
+          { name: '📅 In 90 days', value: '90d' },
+          { name: '📅 In 365 days', value: '365d' },
+          { name: '♾️  Never expires', value: 'never' },
+          { name: '🎯 Custom date and time', value: 'custom' }
         ]
       }
     ])
@@ -387,19 +395,19 @@ async function updateApiKeyExpiry() {
         {
           type: 'input',
           name: 'customDate',
-          message: '输入日期 (YYYY-MM-DD):',
+          message: 'Enter date (YYYY-MM-DD):',
           default: new Date().toISOString().split('T')[0],
           validate: (input) => {
             const date = new Date(input)
-            return !isNaN(date.getTime()) || '请输入有效的日期格式'
+            return !isNaN(date.getTime()) || 'Enter a valid date format'
           }
         },
         {
           type: 'input',
           name: 'customTime',
-          message: '输入时间 (HH:MM):',
+          message: 'Enter time (HH:MM):',
           default: '00:00',
-          validate: (input) => /^\d{2}:\d{2}$/.test(input) || '请输入有效的时间格式 (HH:MM)'
+          validate: (input) => /^\d{2}:\d{2}$/.test(input) || 'Enter a valid time format (HH:MM)'
         }
       ])
 
@@ -422,8 +430,8 @@ async function updateApiKeyExpiry() {
 
     // 确认修改
     const confirmMsg = newExpiresAt
-      ? `确认将过期时间修改为: ${new Date(newExpiresAt).toLocaleString()}?`
-      : '确认设置为永不过期?'
+      ? `Confirm changing the expiry time to: ${new Date(newExpiresAt).toLocaleString()}?`
+      : 'Confirm setting to never expire?'
 
     const { confirmed } = await inquirer.prompt([
       {
@@ -435,32 +443,32 @@ async function updateApiKeyExpiry() {
     ])
 
     if (!confirmed) {
-      console.log(styles.info('已取消修改'))
+      console.log(styles.info('Edit cancelled'))
       return
     }
 
     // 执行修改
-    const spinner = ora('正在修改过期时间...').start()
+    const spinner = ora('Changing expiry time...').start()
 
     try {
       await apiKeyService.updateApiKey(selectedKey.id, { expiresAt: newExpiresAt })
-      spinner.succeed('过期时间修改成功')
+      spinner.succeed('Expiry time changed successfully')
 
-      console.log(styles.success(`\n✅ API Key "${selectedKey.name}" 的过期时间已更新`))
+      console.log(styles.success(`\n✅ API Key "${selectedKey.name}" expiry time updated`))
       console.log(
-        `新的过期时间: ${newExpiresAt ? new Date(newExpiresAt).toLocaleString() : '永不过期'}`
+        `New expiry time: ${newExpiresAt ? new Date(newExpiresAt).toLocaleString() : 'Never expires'}`
       )
     } catch (error) {
-      spinner.fail('修改失败')
+      spinner.fail('Change failed')
       console.error(styles.error(error.message))
     }
   } catch (error) {
-    console.error(styles.error('操作失败:', error.message))
+    console.error(styles.error('Operation failed:', error.message))
   }
 }
 
 async function renewApiKeys() {
-  const spinner = ora('正在查找即将过期的 API Keys...').start()
+  const spinner = ora('Looking for API Keys expiring soon...').start()
 
   try {
     const apiKeys = await apiKeyService.getAllApiKeysFast()
@@ -479,16 +487,16 @@ async function renewApiKeys() {
     spinner.stop()
 
     if (expiringKeys.length === 0) {
-      console.log(styles.info('没有即将过期的 API Keys（7天内）'))
+      console.log(styles.info('No API Keys expiring soon (within 7 days)'))
       return
     }
 
-    console.log(styles.warning(`\n找到 ${expiringKeys.length} 个即将过期的 API Keys:\n`))
+    console.log(styles.warning(`\n Found ${expiringKeys.length} API Keys expiring soon:\n`))
 
     expiringKeys.forEach((key, index) => {
       const daysLeft = Math.ceil((new Date(key.expiresAt) - now) / (1000 * 60 * 60 * 24))
       console.log(
-        `${index + 1}. ${key.name} - ${daysLeft}天后过期 (${new Date(key.expiresAt).toLocaleDateString()})`
+        `${index + 1}. ${key.name} - ${daysLeft} days until expiry (${new Date(key.expiresAt).toLocaleDateString()})`
       )
     })
 
@@ -496,18 +504,18 @@ async function renewApiKeys() {
       {
         type: 'list',
         name: 'renewOption',
-        message: '选择续期方式:',
+        message: 'Choose renewal method:',
         choices: [
-          { name: '📅 全部续期30天', value: 'all30' },
-          { name: '📅 全部续期90天', value: 'all90' },
-          { name: '🎯 逐个选择续期', value: 'individual' }
+          { name: '📅 Renew all by 30 days', value: 'all30' },
+          { name: '📅 Renew all by 90 days', value: 'all90' },
+          { name: '🎯 Renew one by one', value: 'individual' }
         ]
       }
     ])
 
     if (renewOption.startsWith('all')) {
       const days = renewOption === 'all30' ? 30 : 90
-      const renewSpinner = ora(`正在为所有 API Keys 续期 ${days} 天...`).start()
+      const renewSpinner = ora(`Renewing all API Keys ${days} days...`).start()
 
       for (const key of expiringKeys) {
         try {
@@ -516,25 +524,25 @@ async function renewApiKeys() {
           ).toISOString()
           await apiKeyService.updateApiKey(key.id, { expiresAt: newExpiresAt })
         } catch (error) {
-          renewSpinner.fail(`续期 ${key.name} 失败: ${error.message}`)
+          renewSpinner.fail(`Renew ${key.name} Failed: ${error.message}`)
         }
       }
 
-      renewSpinner.succeed(`成功续期 ${expiringKeys.length} 个 API Keys`)
+      renewSpinner.succeed(`Renewed successfully ${expiringKeys.length} API Keys`)
     } else {
       // 逐个选择续期
       for (const key of expiringKeys) {
-        console.log(`\n处理: ${key.name}`)
+        console.log(`\n Handling: ${key.name}`)
 
         const { action } = await inquirer.prompt([
           {
             type: 'list',
             name: 'action',
-            message: '选择操作:',
+            message: 'Select an action:',
             choices: [
-              { name: '续期30天', value: '30' },
-              { name: '续期90天', value: '90' },
-              { name: '跳过', value: 'skip' }
+              { name: 'Renew 30 days', value: '30' },
+              { name: 'Renew 90 days', value: '90' },
+              { name: 'Skip', value: 'skip' }
             ]
           }
         ])
@@ -547,15 +555,15 @@ async function renewApiKeys() {
 
           try {
             await apiKeyService.updateApiKey(key.id, { expiresAt: newExpiresAt })
-            console.log(styles.success(`✅ 已续期 ${days} 天`))
+            console.log(styles.success(`✅ Renewed ${days} days`))
           } catch (error) {
-            console.log(styles.error(`❌ 续期失败: ${error.message}`))
+            console.log(styles.error(`❌ Renewal failed: ${error.message}`))
           }
         }
       }
     }
   } catch (error) {
-    spinner.fail('操作失败')
+    spinner.fail('Operation failed')
     console.error(styles.error(error.message))
   }
 }
@@ -565,7 +573,7 @@ async function deleteApiKey() {
     const apiKeys = await apiKeyService.getAllApiKeysFast()
 
     if (apiKeys.length === 0) {
-      console.log(styles.warning('没有找到任何 API Keys'))
+      console.log(styles.warning('No API Keys found'))
       return
     }
 
@@ -573,7 +581,7 @@ async function deleteApiKey() {
       {
         type: 'checkbox',
         name: 'selectedKeys',
-        message: '选择要删除的 API Keys (空格选择，回车确认):',
+        message: 'Select the API Keys to delete (space to select, Enter to confirm):',
         choices: apiKeys.map((key) => ({
           name: `${key.name} (${key.maskedKey || key.id.substring(0, 8)})`,
           value: key.id
@@ -582,7 +590,7 @@ async function deleteApiKey() {
     ])
 
     if (selectedKeys.length === 0) {
-      console.log(styles.info('未选择任何 API Key'))
+      console.log(styles.info('No API Key selected'))
       return
     }
 
@@ -590,17 +598,17 @@ async function deleteApiKey() {
       {
         type: 'confirm',
         name: 'confirmed',
-        message: styles.warning(`确认删除 ${selectedKeys.length} 个 API Keys?`),
+        message: styles.warning(`Confirm delete ${selectedKeys.length} API Keys?`),
         default: false
       }
     ])
 
     if (!confirmed) {
-      console.log(styles.info('已取消删除'))
+      console.log(styles.info('Deletion cancelled'))
       return
     }
 
-    const spinner = ora('正在删除 API Keys...').start()
+    const spinner = ora('Deleting API Keys...').start()
     let successCount = 0
 
     for (const keyId of selectedKeys) {
@@ -608,13 +616,13 @@ async function deleteApiKey() {
         await apiKeyService.deleteApiKey(keyId)
         successCount++
       } catch (error) {
-        spinner.fail(`删除失败: ${error.message}`)
+        spinner.fail(`Delete failed: ${error.message}`)
       }
     }
 
-    spinner.succeed(`成功删除 ${successCount}/${selectedKeys.length} 个 API Keys`)
+    spinner.succeed(`Deleted successfully ${successCount}/${selectedKeys.length} API Keys`)
   } catch (error) {
-    console.error(styles.error('删除失败:', error.message))
+    console.error(styles.error('Delete failed:', error.message))
   }
 }
 
@@ -657,7 +665,7 @@ async function deleteApiKey() {
 // ☁️ Bedrock 账户管理函数
 
 async function listBedrockAccounts() {
-  const spinner = ora('正在获取 Bedrock 账户...').start()
+  const spinner = ora('Fetching Bedrock accounts...').start()
 
   try {
     const result = await bedrockAccountService.getAllAccounts()
@@ -666,14 +674,14 @@ async function listBedrockAccounts() {
     }
 
     const accounts = result.data
-    spinner.succeed(`找到 ${accounts.length} 个 Bedrock 账户`)
+    spinner.succeed(`Found ${accounts.length} Bedrock accounts`)
 
     if (accounts.length === 0) {
-      console.log(styles.warning('没有找到任何 Bedrock 账户'))
+      console.log(styles.warning('No Bedrock accounts found'))
       return
     }
 
-    const tableData = [['ID', '名称', '区域', '模型', '状态', '凭证类型', '创建时间']]
+    const tableData = [['ID', 'Name', 'Region', 'Model', 'Status', 'Credential type', 'Created at']]
 
     accounts.forEach((account) => {
       tableData.push([
@@ -681,53 +689,57 @@ async function listBedrockAccounts() {
         account.name,
         account.region,
         account.defaultModel?.split('.').pop() || 'default',
-        account.isActive ? (account.schedulable ? '🟢 活跃' : '🟡 不可调度') : '🔴 停用',
+        account.isActive
+          ? account.schedulable
+            ? '🟢 Active'
+            : '🟡 Not schedulable'
+          : '🔴 Deactivate',
         account.credentialType,
         account.createdAt ? new Date(account.createdAt).toLocaleDateString() : '-'
       ])
     })
 
-    console.log('\n☁️ Bedrock 账户列表:\n')
+    console.log('\n☁️ Bedrock accounts:\n')
     console.log(table(tableData))
   } catch (error) {
-    spinner.fail('获取 Bedrock 账户失败')
+    spinner.fail('Failed to get Bedrock accounts')
     console.error(styles.error(error.message))
   }
 }
 
 async function createBedrockAccount() {
-  console.log(styles.title('\n➕ 创建 Bedrock 账户\n'))
+  console.log(styles.title('\n➕ Create Bedrock account\n'))
 
   const questions = [
     {
       type: 'input',
       name: 'name',
-      message: '账户名称:',
+      message: 'Account name:',
       validate: (input) => input.trim() !== ''
     },
     {
       type: 'input',
       name: 'description',
-      message: '描述 (可选):'
+      message: 'Description (optional):'
     },
     {
       type: 'list',
       name: 'region',
-      message: '选择 AWS 区域:',
+      message: 'Select AWS region:',
       choices: [
-        { name: 'us-east-1 (北弗吉尼亚)', value: 'us-east-1' },
-        { name: 'us-west-2 (俄勒冈)', value: 'us-west-2' },
-        { name: 'eu-west-1 (爱尔兰)', value: 'eu-west-1' },
-        { name: 'ap-southeast-1 (新加坡)', value: 'ap-southeast-1' }
+        { name: 'us-east-1 (N. Virginia)', value: 'us-east-1' },
+        { name: 'us-west-2 (Oregon)', value: 'us-west-2' },
+        { name: 'eu-west-1 (Ireland)', value: 'eu-west-1' },
+        { name: 'ap-southeast-1 (Singapore)', value: 'ap-southeast-1' }
       ]
     },
     {
       type: 'list',
       name: 'credentialType',
-      message: '凭证类型:',
+      message: 'Credential type:',
       choices: [
-        { name: '默认凭证链 (环境变量/AWS配置)', value: 'default' },
-        { name: '访问密钥 (Access Key)', value: 'access_key' },
+        { name: 'Default credential chain (environment variables/AWS config)', value: 'default' },
+        { name: 'Access Key', value: 'access_key' },
         { name: 'Bearer Token (API Key)', value: 'bearer_token' }
       ]
     }
@@ -753,7 +765,7 @@ async function createBedrockAccount() {
       {
         type: 'input',
         name: 'sessionToken',
-        message: 'Session Token (可选，用于临时凭证):'
+        message: 'Session Token (optional, for temporary credentials):'
       }
     ])
 
@@ -767,7 +779,7 @@ async function createBedrockAccount() {
     }
   }
 
-  const spinner = ora('正在创建 Bedrock 账户...').start()
+  const spinner = ora('Creating Bedrock account...').start()
 
   try {
     const result = await bedrockAccountService.createAccount(answers)
@@ -776,27 +788,27 @@ async function createBedrockAccount() {
       throw new Error(result.error)
     }
 
-    spinner.succeed('Bedrock 账户创建成功')
-    console.log(styles.success(`账户 ID: ${result.data.id}`))
-    console.log(styles.info(`名称: ${result.data.name}`))
-    console.log(styles.info(`区域: ${result.data.region}`))
+    spinner.succeed('Bedrock account created successfully')
+    console.log(styles.success(`Account ID: ${result.data.id}`))
+    console.log(styles.info(`Name: ${result.data.name}`))
+    console.log(styles.info(`Region: ${result.data.region}`))
   } catch (error) {
-    spinner.fail('创建 Bedrock 账户失败')
+    spinner.fail('Failed to create Bedrock account')
     console.error(styles.error(error.message))
   }
 }
 
 async function testBedrockAccount() {
-  const spinner = ora('正在获取 Bedrock 账户...').start()
+  const spinner = ora('Fetching Bedrock accounts...').start()
 
   try {
     const result = await bedrockAccountService.getAllAccounts()
     if (!result.success || result.data.length === 0) {
-      spinner.fail('没有可测试的 Bedrock 账户')
+      spinner.fail('No Bedrock accounts to test')
       return
     }
 
-    spinner.succeed('账户列表获取成功')
+    spinner.succeed('Account list fetched successfully')
 
     const choices = result.data.map((account) => ({
       name: `${account.name} (${account.region})`,
@@ -807,44 +819,44 @@ async function testBedrockAccount() {
       {
         type: 'list',
         name: 'accountId',
-        message: '选择要测试的账户:',
+        message: 'Select the account to test:',
         choices
       }
     ])
 
-    const testSpinner = ora('正在测试账户连接...').start()
+    const testSpinner = ora('Testing account connection...').start()
 
     const testResult = await bedrockAccountService.testAccount(accountId)
 
     if (testResult.success) {
-      testSpinner.succeed('账户连接测试成功')
-      console.log(styles.success(`状态: ${testResult.data.status}`))
-      console.log(styles.info(`区域: ${testResult.data.region}`))
-      console.log(styles.info(`可用模型数量: ${testResult.data.modelsCount || 'N/A'}`))
+      testSpinner.succeed('Account connection test succeeded')
+      console.log(styles.success(`Status: ${testResult.data.status}`))
+      console.log(styles.info(`Region: ${testResult.data.region}`))
+      console.log(styles.info(`Available model count: ${testResult.data.modelsCount || 'N/A'}`))
     } else {
-      testSpinner.fail('账户连接测试失败')
+      testSpinner.fail('Account connection test failed')
       console.error(styles.error(testResult.error))
     }
   } catch (error) {
-    spinner.fail('测试过程中发生错误')
+    spinner.fail('An error occurred during the test')
     console.error(styles.error(error.message))
   }
 }
 
 async function toggleBedrockAccount() {
-  const spinner = ora('正在获取 Bedrock 账户...').start()
+  const spinner = ora('Fetching Bedrock accounts...').start()
 
   try {
     const result = await bedrockAccountService.getAllAccounts()
     if (!result.success || result.data.length === 0) {
-      spinner.fail('没有可操作的 Bedrock 账户')
+      spinner.fail('No Bedrock accounts to operate on')
       return
     }
 
-    spinner.succeed('账户列表获取成功')
+    spinner.succeed('Account list fetched successfully')
 
     const choices = result.data.map((account) => ({
-      name: `${account.name} (${account.isActive ? '🟢 活跃' : '🔴 停用'})`,
+      name: `${account.name} (${account.isActive ? '🟢 Active' : '🔴 Deactivate'})`,
       value: account.id
     }))
 
@@ -852,17 +864,17 @@ async function toggleBedrockAccount() {
       {
         type: 'list',
         name: 'accountId',
-        message: '选择要切换状态的账户:',
+        message: 'Select the account to toggle:',
         choices
       }
     ])
 
-    const toggleSpinner = ora('正在切换账户状态...').start()
+    const toggleSpinner = ora('Toggling account status...').start()
 
     // 获取当前状态
     const accountResult = await bedrockAccountService.getAccount(accountId)
     if (!accountResult.success) {
-      throw new Error('无法获取账户信息')
+      throw new Error('Unable to get account info')
     }
 
     const newStatus = !accountResult.data.isActive
@@ -871,28 +883,28 @@ async function toggleBedrockAccount() {
     })
 
     if (updateResult.success) {
-      toggleSpinner.succeed('账户状态切换成功')
-      console.log(styles.success(`新状态: ${newStatus ? '🟢 活跃' : '🔴 停用'}`))
+      toggleSpinner.succeed('Account status toggled successfully')
+      console.log(styles.success(`New status: ${newStatus ? '🟢 Active' : '🔴 Deactivate'}`))
     } else {
       throw new Error(updateResult.error)
     }
   } catch (error) {
-    spinner.fail('切换账户状态失败')
+    spinner.fail('Failed to toggle account status')
     console.error(styles.error(error.message))
   }
 }
 
 async function editBedrockAccount() {
-  const spinner = ora('正在获取 Bedrock 账户...').start()
+  const spinner = ora('Fetching Bedrock accounts...').start()
 
   try {
     const result = await bedrockAccountService.getAllAccounts()
     if (!result.success || result.data.length === 0) {
-      spinner.fail('没有可编辑的 Bedrock 账户')
+      spinner.fail('No Bedrock accounts to edit')
       return
     }
 
-    spinner.succeed('账户列表获取成功')
+    spinner.succeed('Account list fetched successfully')
 
     const choices = result.data.map((account) => ({
       name: `${account.name} (${account.region})`,
@@ -903,14 +915,14 @@ async function editBedrockAccount() {
       {
         type: 'list',
         name: 'accountId',
-        message: '选择要编辑的账户:',
+        message: 'Select the account to edit:',
         choices
       }
     ])
 
     const accountResult = await bedrockAccountService.getAccount(accountId)
     if (!accountResult.success) {
-      throw new Error('无法获取账户信息')
+      throw new Error('Unable to get account info')
     }
 
     const account = accountResult.data
@@ -919,50 +931,50 @@ async function editBedrockAccount() {
       {
         type: 'input',
         name: 'name',
-        message: '账户名称:',
+        message: 'Account name:',
         default: account.name
       },
       {
         type: 'input',
         name: 'description',
-        message: '描述:',
+        message: 'Description:',
         default: account.description
       },
       {
         type: 'number',
         name: 'priority',
-        message: '优先级 (1-100):',
+        message: 'Priority (1-100):',
         default: account.priority,
         validate: (input) => input >= 1 && input <= 100
       }
     ])
 
-    const updateSpinner = ora('正在更新账户...').start()
+    const updateSpinner = ora('Updating account...').start()
 
     const updateResult = await bedrockAccountService.updateAccount(accountId, updates)
 
     if (updateResult.success) {
-      updateSpinner.succeed('账户更新成功')
+      updateSpinner.succeed('Account updated successfully')
     } else {
       throw new Error(updateResult.error)
     }
   } catch (error) {
-    spinner.fail('编辑账户失败')
+    spinner.fail('Failed to edit account')
     console.error(styles.error(error.message))
   }
 }
 
 async function deleteBedrockAccount() {
-  const spinner = ora('正在获取 Bedrock 账户...').start()
+  const spinner = ora('Fetching Bedrock accounts...').start()
 
   try {
     const result = await bedrockAccountService.getAllAccounts()
     if (!result.success || result.data.length === 0) {
-      spinner.fail('没有可删除的 Bedrock 账户')
+      spinner.fail('No Bedrock accounts to delete')
       return
     }
 
-    spinner.succeed('账户列表获取成功')
+    spinner.succeed('Account list fetched successfully')
 
     const choices = result.data.map((account) => ({
       name: `${account.name} (${account.region})`,
@@ -973,7 +985,7 @@ async function deleteBedrockAccount() {
       {
         type: 'list',
         name: 'account',
-        message: '选择要删除的账户:',
+        message: 'Select the account to delete:',
         choices
       }
     ])
@@ -982,33 +994,36 @@ async function deleteBedrockAccount() {
       {
         type: 'confirm',
         name: 'confirm',
-        message: `确定要删除账户 "${account.name}" 吗？此操作无法撤销！`,
+        message: `Are you sure you want to delete account "${account.name}" ? This action cannot be undone!`,
         default: false
       }
     ])
 
     if (!confirm) {
-      console.log(styles.info('已取消删除'))
+      console.log(styles.info('Deletion cancelled'))
       return
     }
 
-    const deleteSpinner = ora('正在删除账户...').start()
+    const deleteSpinner = ora('Deleting account...').start()
 
     const deleteResult = await bedrockAccountService.deleteAccount(account.id)
 
     if (deleteResult.success) {
-      deleteSpinner.succeed('账户删除成功')
+      deleteSpinner.succeed('Account deleted successfully')
     } else {
       throw new Error(deleteResult.error)
     }
   } catch (error) {
-    spinner.fail('删除账户失败')
+    spinner.fail('Failed to delete account')
     console.error(styles.error(error.message))
   }
 }
 
 // 程序信息
-program.name('claude-relay-cli').description('Claude Relay Service 命令行管理工具').version('1.0.0')
+program
+  .name('claude-relay-cli')
+  .description('Claude Relay Service command-line management tool')
+  .version('1.0.0')
 
 // 解析命令行参数
 program.parse()
@@ -1016,10 +1031,14 @@ program.parse()
 // 如果没有提供命令，显示帮助
 if (!process.argv.slice(2).length) {
   console.log(styles.title('🚀 Claude Relay Service CLI\n'))
-  console.log('使用以下命令管理服务:\n')
-  console.log('  claude-relay-cli admin         - 创建初始管理员账户')
-  console.log('  claude-relay-cli keys          - API Key 管理（查看/修改过期时间/续期/删除）')
-  console.log('  claude-relay-cli bedrock       - Bedrock 账户管理（创建/查看/编辑/测试/删除）')
-  console.log('  claude-relay-cli status        - 查看系统状态')
-  console.log('\n使用 --help 查看详细帮助信息')
+  console.log('Manage the service with the following commands:\n')
+  console.log('  claude-relay-cli admin         - Create the initial admin account')
+  console.log(
+    '  claude-relay-cli keys          - API Key management (view/change expiry/renew/delete)'
+  )
+  console.log(
+    '  claude-relay-cli bedrock       - Bedrock account management (create/view/edit/test/delete)'
+  )
+  console.log('  claude-relay-cli status        - View system status')
+  console.log('\n Use --help for detailed help')
 }

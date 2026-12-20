@@ -40,10 +40,10 @@ export const useAuthStore = defineStore('auth', () => {
 
         await router.push('/dashboard')
       } else {
-        loginError.value = result.message || '登录失败'
+        loginError.value = result.message || 'Sign-in failed'
       }
     } catch (error) {
-      loginError.value = error.message || '登录失败，请检查用户名和密码'
+      loginError.value = error.message || 'Sign-in failed, check your username and password'
     } finally {
       loginLoading.value = false
     }
@@ -94,11 +94,11 @@ export const useAuthStore = defineStore('auth', () => {
         }
 
         if (result.data.siteName) {
-          document.title = `${result.data.siteName} - 管理后台`
+          document.title = `${result.data.siteName} - Admin Panel`
         }
       }
     } catch (error) {
-      console.error('加载OEM设置失败:', error)
+      console.error('Failed to load OEM settings:', error)
     } finally {
       oemLoading.value = false
     }

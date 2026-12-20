@@ -6,7 +6,7 @@ class GenericBalanceProvider extends BaseBalanceProvider {
   }
 
   async queryBalance(account) {
-    this.logger.debug(`${this.platform} 暂无专用余额 API，实现降级策略`)
+    this.logger.debug(`${this.platform} No dedicated balance API yet, using fallback strategy`)
 
     if (account && Object.prototype.hasOwnProperty.call(account, 'dailyQuota')) {
       return this.readQuotaFromFields(account)

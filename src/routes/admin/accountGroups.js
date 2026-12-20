@@ -50,7 +50,7 @@ router.get('/:groupId', authenticateAdmin, async (req, res) => {
     const group = await accountGroupService.getGroup(groupId)
 
     if (!group) {
-      return res.status(404).json({ error: '分组不存在' })
+      return res.status(404).json({ error: 'Group not found' })
     }
 
     return res.json({ success: true, data: group })
@@ -79,7 +79,7 @@ router.delete('/:groupId', authenticateAdmin, async (req, res) => {
   try {
     const { groupId } = req.params
     await accountGroupService.deleteGroup(groupId)
-    return res.json({ success: true, message: '分组删除成功' })
+    return res.json({ success: true, message: 'Group deleted successfully' })
   } catch (error) {
     logger.error('❌ Failed to delete account group:', error)
     return res.status(400).json({ error: error.message })
@@ -93,7 +93,7 @@ router.get('/:groupId/members', authenticateAdmin, async (req, res) => {
     const group = await accountGroupService.getGroup(groupId)
 
     if (!group) {
-      return res.status(404).json({ error: '分组不存在' })
+      return res.status(404).json({ error: 'Group not found' })
     }
 
     const memberIds = await accountGroupService.getGroupMembers(groupId)

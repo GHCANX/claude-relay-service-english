@@ -84,7 +84,7 @@ class BedrockAccountService {
     await client.set(`bedrock_account:${accountId}`, JSON.stringify(accountData))
     await redis.addToIndex('bedrock_account:index', accountId)
 
-    logger.info(`✅ 创建Bedrock账户成功 - ID: ${accountId}, 名称: ${name}, 区域: ${region}`)
+    logger.info(`✅ Bedrock account created - ID: ${accountId}, name: ${name}, region: ${region}`)
 
     return {
       success: true,
@@ -128,7 +128,7 @@ class BedrockAccountService {
           account.awsCredentials = this._decryptAwsCredentials(account.awsCredentials)
           accessKeyDecrypted = true
           logger.debug(
-            `🔓 解密 Access Key 成功 - ID: ${accountId}, 类型: ${account.credentialType}`
+            `🔓 Decrypted Access Key - ID: ${accountId}, type: ${account.credentialType}`
           )
         } else if (account.credentialType === 'bearer_token' && account.bearerToken) {
           // Bearer Token 模式：解密 Bearer Token
@@ -136,7 +136,7 @@ class BedrockAccountService {
           account.bearerToken = decrypted.token
           bearerTokenDecrypted = true
           logger.debug(
-            `🔓 解密 Bearer Token 成功 - ID: ${accountId}, 类型: ${account.credentialType}`
+            `🔓 Decrypted Bearer Token - ID: ${accountId}, type: ${account.credentialType}`
           )
         } else if (!account.credentialType || account.credentialType === 'default') {
           // 向后兼容：旧版本账号可能没有 credentialType 字段，尝试解密所有存在的凭证
@@ -150,20 +150,20 @@ class BedrockAccountService {
             bearerTokenDecrypted = true
           }
           logger.debug(
-            `🔓 兼容模式解密 - ID: ${accountId}, Access Key: ${accessKeyDecrypted}, Bearer Token: ${bearerTokenDecrypted}`
+            `🔓 Compatibility-mode decryption - ID: ${accountId}, Access Key: ${accessKeyDecrypted}, Bearer Token: ${bearerTokenDecrypted}`
           )
         }
 
         // 第二步：兜底逻辑 - 如果按照 credentialType 没有解密到任何凭证，尝试解密实际存在的字段
         if (!accessKeyDecrypted && !bearerTokenDecrypted) {
           logger.warn(
-            `⚠️ credentialType="${account.credentialType}" 与实际字段不匹配，尝试兜底解密 - ID: ${accountId}`
+            `⚠️ credentialType="${account.credentialType}" does not match the actual field, trying fallback decryption - ID: ${accountId}`
           )
           if (account.awsCredentials) {
             account.awsCredentials = this._decryptAwsCredentials(account.awsCredentials)
             accessKeyDecrypted = true
             logger.warn(
-              `🔓 兜底解密 Access Key 成功 - ID: ${accountId}, credentialType 应为 'access_key'`
+              `🔓 Fallback decryption of Access Key succeeded - ID: ${accountId}, credentialType should be 'access_key'`
             )
           }
           if (account.bearerToken) {
@@ -171,7 +171,7 @@ class BedrockAccountService {
             account.bearerToken = decrypted.token
             bearerTokenDecrypted = true
             logger.warn(
-              `🔓 兜底解密 Bearer Token 成功 - ID: ${accountId}, credentialType 应为 'bearer_token'`
+              `🔓 Fallback decryption of Bearer Token succeeded - ID: ${accountId}, credentialType should be 'bearer_token'`
             )
           }
         }
@@ -179,7 +179,7 @@ class BedrockAccountService {
         // 验证至少解密了一种凭证
         if (!accessKeyDecrypted && !bearerTokenDecrypted) {
           logger.error(
-            `❌ 未找到任何凭证可解密 - ID: ${accountId}, credentialType: ${account.credentialType}, hasAwsCredentials: ${!!account.awsCredentials}, hasBearerToken: ${!!account.bearerToken}`
+            `❌ No credentials found to decrypt - ID: ${accountId}, credentialType: ${account.credentialType}, hasAwsCredentials: ${!!account.awsCredentials}, hasBearerToken: ${!!account.bearerToken}`
           )
           return {
             success: false,
@@ -188,7 +188,7 @@ class BedrockAccountService {
         }
       } catch (decryptError) {
         logger.error(
-          `❌ 解密Bedrock凭证失败 - ID: ${accountId}, 类型: ${account.credentialType}`,
+          `❌ Failed to decrypt Bedrock credentials - ID: ${accountId}, type: ${account.credentialType}`,
           decryptError
         )
         return {
@@ -197,14 +197,14 @@ class BedrockAccountService {
         }
       }
 
-      logger.debug(`🔍 获取Bedrock账户 - ID: ${accountId}, 名称: ${account.name}`)
+      logger.debug(`🔍 Getting Bedrock account - ID: ${accountId}, name: ${account.name}`)
 
       return {
         success: true,
         data: account
       }
     } catch (error) {
-      logger.error(`❌ 获取Bedrock账户失败 - ID: ${accountId}`, error)
+      logger.error(`❌ Failed to get Bedrock account - ID: ${accountId}`, error)
       return { success: false, error: error.message }
     }
   }
@@ -264,14 +264,14 @@ class BedrockAccountService {
         return a.name.localeCompare(b.name)
       })
 
-      logger.debug(`📋 获取所有Bedrock账户 - 共 ${accounts.length} 个`)
+      logger.debug(`📋 Getting all Bedrock accounts - total ${accounts.length} `)
 
       return {
         success: true,
         data: accounts
       }
     } catch (error) {
-      logger.error('❌ 获取Bedrock账户列表失败', error)
+      logger.error('❌ Failed to get Bedrock account list', error)
       return { success: false, error: error.message }
     }
   }
@@ -328,7 +328,7 @@ class BedrockAccountService {
         // 如果没有提供新凭证但现有凭证是明文格式，重新加密
         const plainCredentials = account.awsCredentials
         account.awsCredentials = this._encryptAwsCredentials(plainCredentials)
-        logger.info(`🔐 重新加密Bedrock账户凭证 - ID: ${accountId}`)
+        logger.info(`🔐 Re-encrypting Bedrock account credentials - ID: ${accountId}`)
       }
 
       // 更新 Bearer Token
@@ -355,7 +355,7 @@ class BedrockAccountService {
 
       await client.set(`bedrock_account:${accountId}`, JSON.stringify(account))
 
-      logger.info(`✅ 更新Bedrock账户成功 - ID: ${accountId}, 名称: ${account.name}`)
+      logger.info(`✅ Bedrock account updated - ID: ${accountId}, name: ${account.name}`)
 
       return {
         success: true,
@@ -375,7 +375,7 @@ class BedrockAccountService {
         }
       }
     } catch (error) {
-      logger.error(`❌ 更新Bedrock账户失败 - ID: ${accountId}`, error)
+      logger.error(`❌ Failed to update Bedrock account - ID: ${accountId}`, error)
       return { success: false, error: error.message }
     }
   }
@@ -392,11 +392,11 @@ class BedrockAccountService {
       await client.del(`bedrock_account:${accountId}`)
       await redis.removeFromIndex('bedrock_account:index', accountId)
 
-      logger.info(`✅ 删除Bedrock账户成功 - ID: ${accountId}`)
+      logger.info(`✅ Bedrock account deleted - ID: ${accountId}`)
 
       return { success: true }
     } catch (error) {
-      logger.error(`❌ 删除Bedrock账户失败 - ID: ${accountId}`, error)
+      logger.error(`❌ Failed to delete Bedrock account - ID: ${accountId}`, error)
       return { success: false, error: error.message }
     }
   }
@@ -434,14 +434,16 @@ class BedrockAccountService {
         return { success: false, error: 'Failed to get selected account details' }
       }
 
-      logger.debug(`🎯 选择Bedrock账户 - ID: ${selectedAccount.id}, 名称: ${selectedAccount.name}`)
+      logger.debug(
+        `🎯 Selected Bedrock account - ID: ${selectedAccount.id}, name: ${selectedAccount.name}`
+      )
 
       return {
         success: true,
         data: fullAccountResult.data
       }
     } catch (error) {
-      logger.error('❌ 选择Bedrock账户失败', error)
+      logger.error('❌ Failed to select Bedrock account', error)
       return { success: false, error: error.message }
     }
   }
@@ -457,7 +459,7 @@ class BedrockAccountService {
       const account = accountResult.data
 
       logger.info(
-        `🧪 测试Bedrock账户连接 - ID: ${accountId}, 名称: ${account.name}, 凭证类型: ${account.credentialType}`
+        `🧪 Testing Bedrock account connection - ID: ${accountId}, name: ${account.name}, credential type: ${account.credentialType}`
       )
 
       // 验证凭证是否已解密
@@ -468,7 +470,7 @@ class BedrockAccountService {
 
       if (!hasValidCredentials) {
         logger.error(
-          `❌ 测试失败：账户没有有效凭证 - ID: ${accountId}, credentialType: ${account.credentialType}`
+          `❌ Test failed: account has no valid credentials - ID: ${accountId}, credentialType: ${account.credentialType}`
         )
         return {
           success: false,
@@ -479,9 +481,9 @@ class BedrockAccountService {
       // 尝试创建 Bedrock 客户端来验证凭证格式
       try {
         bedrockRelayService._getBedrockClient(account.region, account)
-        logger.debug(`✅ Bedrock客户端创建成功 - ID: ${accountId}`)
+        logger.debug(`✅ Bedrock client created - ID: ${accountId}`)
       } catch (clientError) {
-        logger.error(`❌ 创建Bedrock客户端失败 - ID: ${accountId}`, clientError)
+        logger.error(`❌ Failed to create Bedrock client - ID: ${accountId}`, clientError)
         return {
           success: false,
           error: `Failed to create Bedrock client: ${clientError.message}`
@@ -493,7 +495,7 @@ class BedrockAccountService {
 
       if (models && models.length > 0) {
         logger.info(
-          `✅ Bedrock账户测试成功 - ID: ${accountId}, 发现 ${models.length} 个模型, 凭证类型: ${account.credentialType}`
+          `✅ Bedrock account test succeeded - ID: ${accountId}, found ${models.length} models, credential type: ${account.credentialType}`
         )
         return {
           success: true,
@@ -511,7 +513,7 @@ class BedrockAccountService {
         }
       }
     } catch (error) {
-      logger.error(`❌ 测试Bedrock账户失败 - ID: ${accountId}`, error)
+      logger.error(`❌ Failed to test Bedrock account - ID: ${accountId}`, error)
       return {
         success: false,
         error: error.message
@@ -635,7 +637,7 @@ class BedrockAccountService {
             res.setHeader('Connection', 'keep-alive')
             res.status(200)
           }
-          const errorMsg = error.message || '测试失败'
+          const errorMsg = error.message || 'Test failed'
           res.write(`data: ${JSON.stringify({ type: 'error', error: errorMsg })}\n\n`)
           res.end()
         }
@@ -689,7 +691,7 @@ class BedrockAccountService {
         iv: iv.toString('hex')
       }
     } catch (error) {
-      logger.error('❌ AWS凭证加密失败', error)
+      logger.error('❌ Failed to encrypt AWS credentials', error)
       throw new Error('Credentials encryption failed')
     }
   }
@@ -699,7 +701,7 @@ class BedrockAccountService {
     try {
       // 检查数据格式
       if (!encryptedData || typeof encryptedData !== 'object') {
-        logger.error('❌ 无效的加密数据格式:', encryptedData)
+        logger.error('❌ Invalid encrypted data format:', encryptedData)
         throw new Error('Invalid encrypted data format')
       }
 
@@ -736,11 +738,11 @@ class BedrockAccountService {
         return result
       } else if (encryptedData.accessKeyId) {
         // 纯文本数据 - 直接返回 (向后兼容)
-        logger.warn('⚠️ 发现未加密的AWS凭证，建议更新账户以启用加密')
+        logger.warn('⚠️ Found unencrypted AWS credentials, update the account to enable encryption')
         return encryptedData
       } else {
         // 既不是加密格式也不是有效的凭证格式
-        logger.error('❌ 缺少加密数据字段:', {
+        logger.error('❌ Missing encrypted data field:', {
           hasEncrypted: !!encryptedData.encrypted,
           hasIv: !!encryptedData.iv,
           hasAccessKeyId: !!encryptedData.accessKeyId
@@ -748,7 +750,7 @@ class BedrockAccountService {
         throw new Error('Missing encrypted data fields or valid credentials')
       }
     } catch (error) {
-      logger.error('❌ AWS凭证解密失败', error)
+      logger.error('❌ Failed to decrypt AWS credentials', error)
       throw new Error('Credentials decryption failed')
     }
   }
@@ -780,7 +782,7 @@ class BedrockAccountService {
 
       return { success: true, data: stats }
     } catch (error) {
-      logger.error('❌ 获取Bedrock账户统计失败', error)
+      logger.error('❌ Failed to get Bedrock account stats', error)
       return { success: false, error: error.message }
     }
   }

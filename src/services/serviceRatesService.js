@@ -65,7 +65,7 @@ class ServiceRatesService {
       this.cacheExpiry = Date.now() + this.CACHE_TTL
       return storedConfig
     } catch (error) {
-      logger.error('获取服务倍率配置失败:', error)
+      logger.error('Failed to get service multiplier configuration:', error)
       return this.getDefaultRates()
     }
   }
@@ -96,10 +96,10 @@ class ServiceRatesService {
       this.cachedRates = null
       this.cacheExpiry = 0
 
-      logger.info(`✅ 服务倍率配置已更新 by ${updatedBy}`)
+      logger.info(`✅ Service multiplier configuration updated by ${updatedBy}`)
       return newConfig
     } catch (error) {
-      logger.error('保存服务倍率配置失败:', error)
+      logger.error('Failed to save service multiplier configuration:', error)
       throw error
     }
   }
@@ -109,13 +109,13 @@ class ServiceRatesService {
    */
   validateRates(config) {
     if (!config || typeof config !== 'object') {
-      throw new Error('无效的配置格式')
+      throw new Error('Invalid configuration format')
     }
 
     if (config.rates) {
       for (const [service, rate] of Object.entries(config.rates)) {
         if (typeof rate !== 'number' || rate <= 0) {
-          throw new Error(`服务 ${service} 的倍率必须是正数`)
+          throw new Error(`Service ${service} multiplier must be a positive number`)
         }
       }
     }

@@ -163,17 +163,17 @@ const JSON_USERID = JSON.stringify({
 // 测试
 // ========================================================
 
-describe('旧格式等价性验证', () => {
+describe('Legacy format equivalence verification', () => {
   // ---- rewriteUserId ----
-  describe('rewriteUserId: 旧格式 → 新旧代码产出完全一致', () => {
+  describe('rewriteUserId: legacy format → old and new code produce identical output', () => {
     const cases = [
-      ['空 accountUuid, 有 accountId', 'acct-1', undefined],
-      ['空 accountUuid, 无 accountId', undefined, undefined],
-      ['提供 accountUuid', 'acct-1', 'real-uuid-123'],
-      ['accountUuid 为空白字符串', 'acct-1', '   '],
-      ['accountUuid 带空格', 'acct-1', '  real-uuid  '],
-      ['accountUuid 为 null', 'acct-1', null],
-      ['accountUuid 为空字符串', 'acct-1', '']
+      ['empty accountUuid, with accountId', 'acct-1', undefined],
+      ['empty accountUuid, no accountId', undefined, undefined],
+      ['accountUuid provided', 'acct-1', 'real-uuid-123'],
+      ['accountUuid is a blank string', 'acct-1', '   '],
+      ['accountUuid with spaces', 'acct-1', '  real-uuid  '],
+      ['accountUuid is null', 'acct-1', null],
+      ['accountUuid is an empty string', 'acct-1', '']
     ]
 
     test.each(cases)('%s', (_label, accountId, accountUuid) => {
@@ -187,7 +187,7 @@ describe('旧格式等价性验证', () => {
       expect(newResult.changed).toBe(oldResult.changed)
     })
 
-    it('旧格式已有 accountUuid 时覆盖新 uuid', () => {
+    it('legacy format with existing accountUuid overwrites with the new uuid', () => {
       const bodyOld = { metadata: { user_id: OLD_USERID_WITH_UUID }, model: 'claude-3' }
       const bodyNew = { metadata: { user_id: OLD_USERID_WITH_UUID }, model: 'claude-3' }
 
@@ -199,8 +199,8 @@ describe('旧格式等价性验证', () => {
   })
 
   // ---- _replaceClientId ----
-  describe('_replaceClientId: 旧格式 → 新旧代码产出完全一致', () => {
-    it('标准替换', () => {
+  describe('_replaceClientId: legacy format → old and new code produce identical output', () => {
+    it('standard replacement', () => {
       const unified = 'a'.repeat(64)
       const bodyOld = { metadata: { user_id: OLD_USERID } }
       const bodyNew = { metadata: { user_id: OLD_USERID } }
@@ -213,16 +213,16 @@ describe('旧格式等价性验证', () => {
   })
 
   // ---- extractSessionId ----
-  describe('extractSessionId: 旧格式 → 新旧代码产出完全一致', () => {
-    it('sessionHelper 路径', () => {
+  describe('extractSessionId: legacy format → old and new code produce identical output', () => {
+    it('sessionHelper path', () => {
       expect(extractSessionId(OLD_USERID)).toBe(oldExtractSessionFromMetadata(OLD_USERID))
     })
 
-    it('claudeRelayConfigService 路径', () => {
+    it('claudeRelayConfigService path', () => {
       expect(extractSessionId(OLD_USERID)).toBe(oldExtractOriginalSessionId(OLD_USERID))
     })
 
-    it('带 accountUuid 的旧格式', () => {
+    it('legacy format with accountUuid', () => {
       expect(extractSessionId(OLD_USERID_WITH_UUID)).toBe(SESSION_UUID)
       // 旧代码也能匹配（非锚定正则）
       expect(oldExtractSessionFromMetadata(OLD_USERID_WITH_UUID)).toBe(SESSION_UUID)
@@ -230,31 +230,31 @@ describe('旧格式等价性验证', () => {
   })
 
   // ---- claudeCodeValidator ----
-  describe('claudeCodeValidator isValid: 旧格式 → 新代码不弱于旧代码', () => {
-    it('标准旧格式两者都通过', () => {
+  describe('claudeCodeValidator isValid: legacy format → new code is no weaker than old code', () => {
+    it('standard legacy format passes in both', () => {
       expect(oldIsValidUserId(OLD_USERID)).toBe(true)
       expect(isValid(OLD_USERID)).toBe(true)
     })
   })
 })
 
-describe('JSON 格式正确性验证', () => {
-  describe('旧代码在 JSON 格式下全部失败（验证 bug 存在）', () => {
-    it('旧 validator 拒绝 JSON', () => {
+describe('JSON format correctness verification', () => {
+  describe('old code fails entirely with JSON format (verifies the bug exists)', () => {
+    it('old validator rejects JSON', () => {
       expect(oldIsValidUserId(JSON_USERID)).toBe(false)
     })
 
-    it('旧 sessionHelper 提取失败', () => {
+    it('old sessionHelper fails to extract', () => {
       // 旧正则 /session_([a-f0-9-]{36})/ 在 JSON 中匹配 "session_id" 但 capture 不到
       // 因为 'i' 不在 [a-f0-9-] 中
       expect(oldExtractSessionFromMetadata(JSON_USERID)).toBeNull()
     })
 
-    it('旧 extractOriginalSessionId 提取失败', () => {
+    it('old extractOriginalSessionId fails to extract', () => {
       expect(oldExtractOriginalSessionId(JSON_USERID)).toBeNull()
     })
 
-    it('旧 rewriteUserId 产出垃圾数据', () => {
+    it('old rewriteUserId produces garbage data', () => {
       const body = { metadata: { user_id: JSON_USERID } }
       const result = oldRewriteUserId(body, 'acct-1', null)
       // 旧代码 lastIndexOf('session_') 匹配到 JSON key "session_id" 中的 session_
@@ -264,7 +264,7 @@ describe('JSON 格式正确性验证', () => {
       }
     })
 
-    it('旧 _replaceClientId 静默不生效', () => {
+    it('old _replaceClientId silently has no effect', () => {
       const body = { metadata: { user_id: JSON_USERID } }
       const original = body.metadata.user_id
       oldReplaceClientId(body, 'a'.repeat(64))
@@ -272,16 +272,16 @@ describe('JSON 格式正确性验证', () => {
     })
   })
 
-  describe('新代码在 JSON 格式下全部正确', () => {
-    it('新 validator 接受 JSON', () => {
+  describe('new code is fully correct with JSON format', () => {
+    it('new validator accepts JSON', () => {
       expect(isValid(JSON_USERID)).toBe(true)
     })
 
-    it('新 extractSessionId 正确提取', () => {
+    it('new extractSessionId extracts correctly', () => {
       expect(extractSessionId(JSON_USERID)).toBe(JSON_SESSION)
     })
 
-    it('新 rewriteUserId 保留 JSON 格式并正确改写', () => {
+    it('new rewriteUserId keeps JSON format and rewrites correctly', () => {
       const body = { metadata: { user_id: JSON_USERID }, model: 'claude-3' }
       const result = newRewriteUserId(body, 'acct-1', 'real-uuid')
 
@@ -297,7 +297,7 @@ describe('JSON 格式正确性验证', () => {
       )
     })
 
-    it('新 rewriteUserId JSON 格式无 accountUuid 时保留空', () => {
+    it('new rewriteUserId keeps empty when JSON format has no accountUuid', () => {
       const body = { metadata: { user_id: JSON_USERID }, model: 'claude-3' }
       const result = newRewriteUserId(body, 'acct-1', null)
 
@@ -306,7 +306,7 @@ describe('JSON 格式正确性验证', () => {
       expect(output.account_uuid).toBe('')
     })
 
-    it('新 _replaceClientId 正确替换 deviceId 并保留 JSON 格式', () => {
+    it('new _replaceClientId correctly replaces deviceId and keeps JSON format', () => {
       const newDeviceId = 'b'.repeat(64)
       const body = { metadata: { user_id: JSON_USERID } }
       newReplaceClientId(body, newDeviceId)
@@ -319,8 +319,8 @@ describe('JSON 格式正确性验证', () => {
   })
 })
 
-describe('rewriteUserId 哈希 seed 一致性', () => {
-  it('旧格式：新旧代码使用完全相同的 seed 做哈希', () => {
+describe('rewriteUserId hash seed consistency', () => {
+  it('Legacy format: old and new code hash the exact same seed', () => {
     // 旧代码 seed: `${effectiveScheduler}::${sessionTail}`
     //   sessionTail = userId.slice(pivot + 'session_'.length)
     //              = SESSION_UUID
@@ -334,7 +334,7 @@ describe('rewriteUserId 哈希 seed 一致性', () => {
     expect(neo.nextBody.metadata.user_id).toBe(old.nextBody.metadata.user_id)
   })
 
-  it('JSON 格式：seed 是正确的 sessionId 而非旧代码的垃圾截断', () => {
+  it('JSON format: seed is the correct sessionId, not the old code garbage truncation', () => {
     const body = { metadata: { user_id: JSON_USERID } }
     const result = newRewriteUserId(body, 'acct-1', null)
     const expected = formatUuidFromSeed(`acct-1::${JSON_SESSION}`)
@@ -343,37 +343,37 @@ describe('rewriteUserId 哈希 seed 一致性', () => {
   })
 })
 
-describe('边界条件', () => {
-  it('非字符串 user_id → 新旧代码都不处理', () => {
+describe('Edge cases', () => {
+  it('non-string user_id → neither old nor new code handles', () => {
     const body = { metadata: { user_id: 12345 } }
     const result = newRewriteUserId(body, 'acct-1', null)
     expect(result.changed).toBe(false)
   })
 
-  it('无 metadata → 新旧代码都不处理', () => {
+  it('no metadata → neither old nor new code handles', () => {
     const result = newRewriteUserId({ model: 'claude-3' }, 'acct-1', null)
     expect(result.changed).toBe(false)
   })
 
-  it('无法解析的字符串 → 新代码不处理', () => {
+  it('unparseable string → new code does not handle', () => {
     const body = { metadata: { user_id: 'random-garbage' } }
     const result = newRewriteUserId(body, 'acct-1', null)
     expect(result.changed).toBe(false)
   })
 
-  it('空 body → 新代码不处理', () => {
+  it('empty body → new code does not handle', () => {
     const result = newRewriteUserId(null, 'acct-1', null)
     expect(result.changed).toBe(false)
   })
 
-  it('_replaceClientId 无 unifiedClientId → 不处理', () => {
+  it('_replaceClientId without unifiedClientId → not handled', () => {
     const body = { metadata: { user_id: OLD_USERID } }
     const original = body.metadata.user_id
     newReplaceClientId(body, null)
     expect(body.metadata.user_id).toBe(original)
   })
 
-  it('_replaceClientId 无 user_id → 不处理', () => {
+  it('_replaceClientId without user_id → not handled', () => {
     const body = { metadata: {} }
     newReplaceClientId(body, 'abc')
     expect(body.metadata.user_id).toBeUndefined()

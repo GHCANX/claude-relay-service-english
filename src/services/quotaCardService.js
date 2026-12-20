@@ -295,27 +295,27 @@ class QuotaCardService {
       // 获取卡信息
       const card = await this.getCardByCode(code)
       if (!card) {
-        throw new Error('卡号不存在')
+        throw new Error('Card number not found')
       }
 
       // 检查卡状态
       if (card.status !== 'unused') {
-        const statusMap = { used: '已使用', expired: '已过期', revoked: '已撤销' }
-        throw new Error(`卡片${statusMap[card.status] || card.status}，无法兑换`)
+        const statusMap = { used: 'Used', expired: 'Expired', revoked: 'Revoked' }
+        throw new Error(`Card ${statusMap[card.status] || card.status}, cannot redeem`)
       }
 
       // 检查卡是否过期
       if (card.expiresAt && new Date(card.expiresAt) < new Date()) {
         // 更新卡状态为过期
         await this._updateCardStatus(card.id, 'expired')
-        throw new Error('卡片已过期')
+        throw new Error('Card expired')
       }
 
       // 获取 API Key 信息
       const apiKeyService = require('./apiKeyService')
       const keyData = await redis.getApiKey(apiKeyId)
       if (!keyData || Object.keys(keyData).length === 0) {
-        throw new Error('API Key 不存在')
+        throw new Error('API Key not found')
       }
 
       // 获取上限配置
@@ -346,9 +346,11 @@ class QuotaCardService {
           if (amountToAdd > maxAllowed) {
             amountToAdd = Math.max(0, maxAllowed)
             warnings.push(
-              `额度已达上限，本次仅增加 ${amountToAdd} CC（原卡面 ${card.quotaAmount} CC）`
+              `Quota reached the cap, only added this time ${amountToAdd} CC (formerly card ${card.quotaAmount} CC)`
             )
-            logger.warn(`额度卡兑换超出上限，已截断：原 ${card.quotaAmount} -> 实际 ${amountToAdd}`)
+            logger.warn(
+              `Quota card redemption exceeds the cap, capped: original ${card.quotaAmount} -> Actual ${amountToAdd}`
+            )
           }
         }
 
@@ -385,8 +387,12 @@ class QuotaCardService {
           maxExpiry.setDate(maxExpiry.getDate() + limits.maxExpiryDays)
           if (newExpiry > maxExpiry) {
             newExpiry = maxExpiry
-            warnings.push(`有效期已达上限（${limits.maxExpiryDays}天），时间已截断`)
-            logger.warn(`时间卡兑换超出上限，已截断至 ${maxExpiry.toISOString()}`)
+            warnings.push(
+              `Validity reached the cap (${limits.maxExpiryDays} days), time was capped`
+            )
+            logger.warn(
+              `Time card redemption exceeds the cap, capped at ${maxExpiry.toISOString()}`
+            )
           }
         }
 

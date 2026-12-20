@@ -23,7 +23,7 @@ async function updateRateLimitCounters(
 
   const client = redis.getClient()
   if (!client) {
-    throw new Error('Redis 未连接，无法更新限流计数')
+    throw new Error('Redis not connected, cannot update rate limit counters')
   }
 
   const inputTokens = toNumber(usageSummary.inputTokens)

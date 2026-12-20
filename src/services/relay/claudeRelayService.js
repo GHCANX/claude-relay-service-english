@@ -82,18 +82,18 @@ class ClaudeRelayService {
 
   _buildStandardRateLimitMessage(resetTime) {
     if (!resetTime) {
-      return '此专属账号已触发 Anthropic 限流控制。'
+      return 'This dedicated account has triggered Anthropic rate limiting.'
     }
     const formattedReset = formatDateWithTimezone(resetTime)
-    return `此专属账号已触发 Anthropic 限流控制，将于 ${formattedReset} 自动恢复。`
+    return `This dedicated account has triggered Anthropic rate limiting and will be available on ${formattedReset} recovers automatically.`
   }
 
   _buildOpusLimitMessage(resetTime) {
     if (!resetTime) {
-      return '此专属账号的Opus模型已达到周使用限制，请尝试切换其他模型后再试。'
+      return 'The Opus model on this dedicated account has reached its weekly usage limit, please switch to another model and try again.'
     }
     const formattedReset = formatDateWithTimezone(resetTime)
-    return `此专属账号的Opus模型已达到周使用限制，将于 ${formattedReset} 自动恢复，请尝试切换其他模型后再试。`
+    return `The Opus model on this dedicated account has reached its weekly usage limit and will be available on ${formattedReset} recovers automatically; please switch to another model and try again.`
   }
 
   // 🧾 提取错误消息文本
@@ -540,7 +540,7 @@ class ClaudeRelayService {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               error: 'dedicated_account_unavailable',
-              message: `该 API Key 绑定的专属账号当前不可用（${error.reason}），请稍后重试。`
+              message: `The dedicated account bound to this API Key is currently unavailable (${error.reason}), please retry later.`
             }),
             accountId: error.accountId
           }
@@ -1718,7 +1718,7 @@ class ClaudeRelayService {
 
       return { body: nextBody, headers: nextHeaders, abortResponse }
     } catch (error) {
-      logger.warn('⚠️ 应用请求身份转换失败:', error)
+      logger.warn('⚠️ Failed to apply request identity transformation:', error)
       return { body, headers: normalizedHeaders }
     }
   }
@@ -1943,7 +1943,7 @@ class ClaudeRelayService {
           responseStream.write(
             JSON.stringify({
               error: 'dedicated_account_unavailable',
-              message: `该 API Key 绑定的专属账号当前不可用（${error.reason}），请稍后重试。`
+              message: `The dedicated account bound to this API Key is currently unavailable (${error.reason}), please retry later.`
             })
           )
           responseStream.end()
@@ -3422,7 +3422,7 @@ class ClaudeRelayService {
 
           // 处理错误事件
           if (data.type === 'error') {
-            const errorMsg = data.error?.message || data.message || '未知错误'
+            const errorMsg = data.error?.message || data.message || 'Unknown error'
             outputLines.push(`data: ${JSON.stringify({ type: 'error', error: errorMsg })}`)
             outputLines.push('')
           }
@@ -3502,7 +3502,7 @@ class ClaudeRelayService {
       // 发送错误事件给前端
       if (isStreamWritable(responseStream)) {
         try {
-          const errorMsg = error.message || '测试失败'
+          const errorMsg = error.message || 'Test failed'
           responseStream.write(`data: ${JSON.stringify({ type: 'error', error: errorMsg })}\n\n`)
         } catch {
           // 忽略写入错误

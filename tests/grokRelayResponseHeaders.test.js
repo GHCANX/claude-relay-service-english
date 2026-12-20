@@ -48,10 +48,10 @@ const makeRes = () => {
   }
 }
 
-describe('grokRelayService._handleNormalResponse 响应头透传', () => {
+describe('grokRelayService._handleNormalResponse response header passthrough', () => {
   beforeEach(() => jest.clearAllMocks())
 
-  it('剥掉 set-cookie 与传输相关头，保留诊断头', async () => {
+  it('strips set-cookie and transport headers, keeps diagnostic headers', async () => {
     const res = makeRes()
     const upstream = {
       status: 200,
@@ -83,12 +83,12 @@ describe('grokRelayService._handleNormalResponse 响应头透传', () => {
   })
 })
 
-describe('grokRelayService._recordUsage 计费可见性', () => {
+describe('grokRelayService._recordUsage billing visibility', () => {
   beforeEach(() => jest.clearAllMocks())
 
   // images / videos 的响应里没有 usage 字段。直接 return 会让这些请求在
   // 账号用量与调用记录里完全消失。
-  it('上游没有回传 usage 时仍然记一条请求', async () => {
+  it('still records a request when upstream returns no usage', async () => {
     await grokRelayService._recordUsage({ id: 'a1' }, { id: 'k1' }, null, 'grok-2-image', {
       body: {},
       path: '/v1/images/generations'
@@ -101,7 +101,7 @@ describe('grokRelayService._recordUsage 计费可见性', () => {
     expect(outputTokens).toBe(0)
   })
 
-  it('没有 apiKey 时不记录', async () => {
+  it('does not record without apiKey', async () => {
     await grokRelayService._recordUsage({ id: 'a1' }, null, { prompt_tokens: 5 }, 'grok-4.5', {
       body: {}
     })
@@ -109,7 +109,7 @@ describe('grokRelayService._recordUsage 计费可见性', () => {
     expect(mockRecordUsage).not.toHaveBeenCalled()
   })
 
-  it('有 usage 时按实际 token 记录', async () => {
+  it('records actual tokens when usage is present', async () => {
     await grokRelayService._recordUsage(
       { id: 'a1' },
       { id: 'k1' },

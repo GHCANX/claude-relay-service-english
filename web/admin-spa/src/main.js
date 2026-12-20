@@ -1,7 +1,7 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import ElementPlus from 'element-plus'
-import zhCn from 'element-plus/dist/locale/zh-cn.mjs'
+import en from 'element-plus/dist/locale/en.mjs'
 import 'element-plus/dist/index.css'
 import 'element-plus/theme-chalk/dark/css-vars.css'
 import './assets/fonts/inter/inter.css'
@@ -23,7 +23,7 @@ app.use(router)
 
 // 使用Element Plus
 app.use(ElementPlus, {
-  locale: zhCn
+  locale: en
 })
 
 // 设置axios拦截器

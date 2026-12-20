@@ -5,10 +5,10 @@
         class="mb-3 flex items-center text-xl font-bold text-gray-900 dark:text-gray-100 sm:mb-4 sm:text-2xl"
       >
         <i class="fas fa-graduation-cap mr-2 text-blue-600 sm:mr-3" />
-        {{ currentToolTitle }} 使用教程
+        {{ currentToolTitle }} Tutorial
       </h3>
       <p class="text-sm text-gray-600 dark:text-gray-400 sm:text-lg">
-        跟着这个教程，你可以轻松在自己的电脑上安装并使用 {{ currentToolTitle }}。
+        Follow this tutorial to easily install and use on your own computer {{ currentToolTitle }}.
       </p>
     </div>
 
@@ -88,7 +88,7 @@ const cliTools = [
 // 当前工具标题
 const currentToolTitle = computed(() => {
   const tool = cliTools.find((t) => t.key === activeCliTool.value)
-  return tool ? tool.name : 'CLI 工具'
+  return tool ? tool.name : 'CLI tools'
 })
 
 // 当前教程组件

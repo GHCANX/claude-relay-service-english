@@ -152,10 +152,10 @@ class AccountNameCacheService {
       this.lastRefresh = Date.now()
 
       logger.debug(
-        `账户名称缓存已刷新: ${newAccountCache.size} 个账户, ${newGroupCache.size} 个分组`
+        `Account name cache refreshed: ${newAccountCache.size} accounts, ${newGroupCache.size} groups`
       )
     } catch (error) {
-      logger.error('刷新账户名称缓存失败:', error)
+      logger.error('Failed to refresh account name cache:', error)
     } finally {
       this.isRefreshing = false
     }
@@ -177,9 +177,9 @@ class AccountNameCacheService {
       const groupId = accountId.substring(6)
       const group = this.groupCache.get(groupId)
       if (group) {
-        return `分组-${group.name}`
+        return `Group-${group.name}`
       }
-      return `分组-${groupId.substring(0, 8)}`
+      return `Group-${groupId.substring(0, 8)}`
     }
 
     // 直接查找（包括带前缀的 api:xxx, responses:xxx）
@@ -255,7 +255,7 @@ class AccountNameCacheService {
 
       // 无绑定时，匹配"共享池"
       if (bindings.length === 0) {
-        return '共享池'.includes(lowerKeyword) || 'shared'.includes(lowerKeyword)
+        return 'shared pool'.includes(lowerKeyword) || 'shared'.includes(lowerKeyword)
       }
 
       // 匹配任一绑定账户

@@ -294,9 +294,9 @@ router.delete('/openai-responses-accounts/:id', authenticateAdmin, async (req, r
 
     const result = await openaiResponsesAccountService.deleteAccount(id)
 
-    let message = 'OpenAI-Responses账号已成功删除'
+    let message = 'OpenAI-Responses account deleted successfully'
     if (unboundCount > 0) {
-      message += `，${unboundCount} 个 API Key 已切换为共享池模式`
+      message += `, ${unboundCount} API Keys switched to shared pool mode`
     }
 
     logger.success(`🗑️ Admin deleted OpenAI-Responses account: ${id}, unbound ${unboundCount} keys`)

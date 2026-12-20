@@ -138,7 +138,7 @@ class PricingService {
       this.syncWithRemoteHash()
     }, this.hashCheckInterval)
 
-    logger.info('🕒 已启用价格文件哈希轮询（每10分钟校验一次）')
+    logger.info('🕒 Price file hash polling enabled (checked every 10 minutes)')
   }
 
   // 与远端哈希对比
@@ -158,17 +158,17 @@ class PricingService {
       const localHash = this.computeLocalHash()
 
       if (!localHash) {
-        logger.info('📄 本地价格文件缺失，尝试下载最新版本')
+        logger.info('📄 Local price file missing, trying to download the latest version')
         await this.downloadPricingData()
         return
       }
 
       if (remoteHash !== localHash) {
-        logger.info('🔁 检测到远端价格文件更新，开始下载最新数据')
+        logger.info('🔁 Remote price file update detected, downloading the latest data')
         await this.downloadPricingData()
       }
     } catch (error) {
-      logger.warn(`⚠️  哈希校验失败：${error.message}`)
+      logger.warn(`⚠️  Hash verification failed: ${error.message}`)
     } finally {
       this.hashSyncInProgress = false
     }
@@ -179,7 +179,7 @@ class PricingService {
     return new Promise((resolve, reject) => {
       const request = https.get(this.hashUrl, (response) => {
         if (response.statusCode !== 200) {
-          reject(new Error(`哈希文件获取失败：HTTP ${response.statusCode}`))
+          reject(new Error(`Failed to fetch hash file: HTTP ${response.statusCode}`))
           return
         }
 
@@ -192,7 +192,7 @@ class PricingService {
           const hash = data.trim().split(/\s+/)[0]
 
           if (!hash) {
-            reject(new Error('哈希文件内容为空'))
+            reject(new Error('Hash file is empty'))
             return
           }
 
@@ -201,12 +201,12 @@ class PricingService {
       })
 
       request.on('error', (error) => {
-        reject(new Error(`网络错误：${error.message}`))
+        reject(new Error(`Network error: ${error.message}`))
       })
 
       request.setTimeout(30000, () => {
         request.destroy()
-        reject(new Error('获取哈希超时（30秒）'))
+        reject(new Error('Fetching hash timed out (30 seconds)'))
       })
     })
   }

@@ -78,11 +78,11 @@ defineProps({
   },
   confirmText: {
     type: String,
-    default: '继续'
+    default: 'Continue'
   },
   cancelText: {
     type: String,
-    default: '取消'
+    default: 'Cancel'
   },
   type: {
     type: String,

@@ -575,7 +575,7 @@ class ApiKeyService {
       // 检查是否激活
       if (keyData.isActive !== 'true') {
         const keyName = keyData.name || 'Unknown'
-        return { valid: false, error: `API Key "${keyName}" 已被禁用`, keyName }
+        return { valid: false, error: `API Key "${keyName}" has been disabled`, keyName }
       }
 
       // 注意：这里不处理激活逻辑，保持 API Key 的未激活状态
@@ -587,7 +587,7 @@ class ApiKeyService {
         new Date() > new Date(keyData.expiresAt)
       ) {
         const keyName = keyData.name || 'Unknown'
-        return { valid: false, error: `API Key "${keyName}" 已过期`, keyName }
+        return { valid: false, error: `API Key "${keyName}" Expired`, keyName }
       }
 
       // 如果API Key属于某个用户，检查用户是否被禁用
@@ -719,7 +719,7 @@ class ApiKeyService {
   async createTag(tagName) {
     const existingTags = await this.getAllTags()
     if (existingTags.includes(tagName)) {
-      return { success: false, error: '标签已存在' }
+      return { success: false, error: 'Tag already exists' }
     }
     await redis.addTag(tagName)
     return { success: true }
@@ -807,14 +807,14 @@ class ApiKeyService {
   // 🏷️ 重命名标签
   async renameTag(oldName, newName) {
     if (!newName || !newName.trim()) {
-      return { affectedCount: 0, error: '新标签名不能为空' }
+      return { affectedCount: 0, error: 'New tag name cannot be empty' }
     }
 
     const normalizedOld = (oldName || '').trim()
     const normalizedNew = newName.trim()
 
     if (!normalizedOld) {
-      return { affectedCount: 0, error: '旧标签名不能为空' }
+      return { affectedCount: 0, error: 'Old tag name cannot be empty' }
     }
 
     const apiKeys = await redis.getAllApiKeys()
@@ -852,7 +852,7 @@ class ApiKeyService {
     )
 
     if (!foundInKeys && !foundInGlobal) {
-      return { affectedCount: 0, error: '标签不存在' }
+      return { affectedCount: 0, error: 'Tag not found' }
     }
 
     // 同时更新全局标签集合（删旧加新）
@@ -999,7 +999,7 @@ class ApiKeyService {
             lastUsageRecord = usageRecords[0]
           }
         } catch (error) {
-          logger.debug(`加载 API Key ${key.id} 的使用记录失败:`, error)
+          logger.debug(`Load API Key ${key.id} usage record failed:`, error)
         }
 
         if (lastUsageRecord && (lastUsageRecord.accountId || lastUsageRecord.accountType)) {
@@ -1025,7 +1025,7 @@ class ApiKeyService {
               rawAccountId: lastUsageRecord.accountId || null,
               accountType: 'deleted',
               accountCategory: 'deleted',
-              accountName: '已删除',
+              accountName: 'Deleted',
               recordedAt: lastUsageRecord.timestamp || key.lastUsedAt || null
             }
           }
@@ -1582,7 +1582,7 @@ class ApiKeyService {
 
       // 确保只能彻底删除已经软删除的key
       if (keyData.isDeleted !== 'true') {
-        throw new Error('只能彻底删除已经删除的API Key')
+        throw new Error('Only deleted API Keys can be permanently deleted')
       }
 
       // 删除所有相关的使用统计数据
@@ -2198,7 +2198,7 @@ class ApiKeyService {
     try {
       accountData = await client.hgetall(redisKey)
     } catch (error) {
-      logger.debug(`加载账号信息失败 ${redisKey}:`, error)
+      logger.debug(`Failed to load account info ${redisKey}:`, error)
     }
 
     if (accountData && Object.keys(accountData).length > 0) {
@@ -2633,7 +2633,7 @@ class ApiKeyService {
 
       const field = fieldMap[accountType]
       if (!field) {
-        logger.info(`账号类型 ${accountType} 不需要解绑 API Key`)
+        logger.info(`Account type ${accountType} No API Keys need to be unbound`)
         return 0
       }
 
@@ -2668,19 +2668,19 @@ class ApiKeyService {
 
         await this.updateApiKey(key.id, updates)
         logger.info(
-          `✅ 自动解绑 API Key ${key.id} (${key.name}) 从 ${accountType} 账号 ${accountId}`
+          `✅ Auto-unbind API Keys ${key.id} (${key.name}) from ${accountType} Account ${accountId}`
         )
       }
 
       if (boundKeys.length > 0) {
         logger.success(
-          `🔓 成功解绑 ${boundKeys.length} 个 API Key 从 ${accountType} 账号 ${accountId}`
+          `🔓 Unbound successfully ${boundKeys.length} API Keys from ${accountType} Account ${accountId}`
         )
       }
 
       return boundKeys.length
     } catch (error) {
-      logger.error(`❌ 解绑 API Keys 失败 (${accountType} 账号 ${accountId}):`, error)
+      logger.error(`❌ Failed to unbind API Keys (${accountType} Account ${accountId}):`, error)
       return 0
     }
   }

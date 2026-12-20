@@ -326,7 +326,10 @@ class OpenAIResponsesAccountService {
   }
 
   // 🚫 标记账户为未授权状态（401错误）
-  async markAccountUnauthorized(accountId, reason = 'OpenAI Responses账号认证失败（401错误）') {
+  async markAccountUnauthorized(
+    accountId,
+    reason = 'OpenAI Responses account authentication failed (401 error)'
+  ) {
     const account = await this.getAccount(accountId)
     if (!account) {
       return

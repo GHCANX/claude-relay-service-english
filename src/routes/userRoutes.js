@@ -41,7 +41,7 @@ function initRateLimiters() {
         blockDuration: 3600 // 超限后封禁1小时
       })
     } catch (error) {
-      logger.error('❌ 初始化速率限制器失败:', error)
+      logger.error('❌ Failed to initialize rate limiter:', error)
       // 速率限制器初始化失败时继续运行，但记录错误
     }
   }

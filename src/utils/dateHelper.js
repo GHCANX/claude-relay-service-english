@@ -78,18 +78,18 @@ function getISOStringWithTimezone(date) {
  */
 function formatDuration(seconds) {
   if (seconds < 60) {
-    return `${seconds}秒`
+    return `${seconds} seconds`
   } else if (seconds < 3600) {
     const minutes = Math.floor(seconds / 60)
-    return `${minutes}分钟`
+    return `${minutes} minutes`
   } else if (seconds < 86400) {
     const hours = Math.floor(seconds / 3600)
     const minutes = Math.floor((seconds % 3600) / 60)
-    return minutes > 0 ? `${hours}小时${minutes}分钟` : `${hours}小时`
+    return minutes > 0 ? `${hours} hours ${minutes} minutes` : `${hours} hours`
   } else {
     const days = Math.floor(seconds / 86400)
     const hours = Math.floor((seconds % 86400) / 3600)
-    return hours > 0 ? `${days}天${hours}小时` : `${days}天`
+    return hours > 0 ? `${days} days ${hours} hours` : `${days} days`
   }
 }
 

@@ -2,7 +2,7 @@
   <div class="min-w-[200px] space-y-1">
     <div v-if="loading" class="flex items-center gap-2">
       <i class="fas fa-spinner fa-spin text-gray-400 dark:text-gray-500"></i>
-      <span class="text-xs text-gray-500 dark:text-gray-400">加载中...</span>
+      <span class="text-xs text-gray-500 dark:text-gray-400">Loading...</span>
     </div>
 
     <div v-else-if="requestError" class="flex items-center gap-2">
@@ -13,7 +13,7 @@
         :disabled="refreshing"
         @click="reload"
       >
-        重试
+        Retry
       </button>
     </div>
 
@@ -54,7 +54,7 @@
       <!-- 配额（如适用） -->
       <div v-if="quotaInfo && isAntigravityQuota" class="space-y-2">
         <div class="flex items-center justify-between text-xs text-gray-600 dark:text-gray-400">
-          <span>剩余</span>
+          <span>Remaining</span>
           <span>{{ formatQuotaNumber(quotaInfo.remaining) }}</span>
         </div>
 
@@ -95,8 +95,8 @@
 
       <div v-else-if="quotaInfo" class="space-y-1">
         <div class="flex items-center justify-between text-xs text-gray-600 dark:text-gray-400">
-          <span>已用: {{ formatQuotaNumber(quotaInfo.used) }}</span>
-          <span>剩余: {{ formatQuotaNumber(quotaInfo.remaining) }}</span>
+          <span>Used: {{ formatQuotaNumber(quotaInfo.used) }}</span>
+          <span>Remaining: {{ formatQuotaNumber(quotaInfo.remaining) }}</span>
         </div>
         <div class="h-1.5 w-full rounded-full bg-gray-200 dark:bg-gray-700">
           <div
@@ -107,28 +107,28 @@
         </div>
         <div class="flex items-center justify-between text-xs">
           <span class="text-gray-500 dark:text-gray-400">
-            {{ quotaInfo.percentage.toFixed(1) }}% 已使用
+            {{ quotaInfo.percentage.toFixed(1) }}% used
           </span>
           <span v-if="quotaInfo.resetAt" class="text-gray-400 dark:text-gray-500">
-            重置: {{ formatResetTime(quotaInfo.resetAt) }}
+            Reset: {{ formatResetTime(quotaInfo.resetAt) }}
           </span>
         </div>
       </div>
 
       <div v-else-if="balanceData.quota?.unlimited" class="flex items-center gap-2">
         <i class="fas fa-infinity text-blue-500 dark:text-blue-400"></i>
-        <span class="text-xs text-gray-600 dark:text-gray-400">无限制</span>
+        <span class="text-xs text-gray-600 dark:text-gray-400">Unlimited</span>
       </div>
 
       <div
         v-if="balanceData.cacheExpiresAt && balanceData.source === 'cache'"
         class="text-xs text-gray-400 dark:text-gray-500"
       >
-        缓存至: {{ formatCacheExpiry(balanceData.cacheExpiresAt) }}
+        Cached until: {{ formatCacheExpiry(balanceData.cacheExpiresAt) }}
       </div>
     </div>
 
-    <div v-else class="text-xs text-gray-400 dark:text-gray-500">暂无余额数据</div>
+    <div v-else class="text-xs text-gray-400 dark:text-gray-500">No balance data</div>
   </div>
 </template>
 
@@ -165,7 +165,7 @@ const sourceClass = computed(() => {
 
 const sourceLabel = computed(() => {
   const source = balanceData.value?.source
-  return { api: 'API', cache: '缓存', local: '本地' }[source] || '未知'
+  return { api: 'API', cache: 'Cache', local: 'Local' }[source] || 'Unknown'
 })
 
 const quotaInfo = computed(() => {
@@ -238,17 +238,17 @@ const canRefresh = computed(() => {
 })
 
 const refreshTitle = computed(() => {
-  if (refreshing.value) return '刷新中...'
+  if (refreshing.value) return 'Refreshing...'
   if (!canRefresh.value) {
     if (balanceData.value?.scriptEnabled === false) {
-      return '余额脚本功能已禁用'
+      return 'Balance script feature is disabled'
     }
-    return '请先配置余额脚本'
+    return 'Configure a balance script first'
   }
   if (isAntigravityQuota.value) {
-    return '刷新配额（调用 Antigravity API）'
+    return 'Refresh quota (calls the Antigravity API)'
   }
-  return '刷新余额（调用脚本配置的余额 API）'
+  return 'Refresh balance (calls the balance API configured in the script)'
 })
 
 const primaryText = computed(() => {
@@ -256,7 +256,7 @@ const primaryText = computed(() => {
     return balanceData.value.balance.formattedAmount
   }
   const dailyCost = Number(balanceData.value?.statistics?.dailyCost || 0)
-  return `今日成本 ${formatCurrency(dailyCost)}`
+  return `Today cost ${formatCurrency(dailyCost)}`
 })
 
 const load = async () => {
@@ -274,7 +274,7 @@ const load = async () => {
   if (response?.success) {
     balanceData.value = response.data
   } else {
-    requestError.value = response?.error || '加载失败'
+    requestError.value = response?.error || 'Load failed'
   }
   loading.value = false
 }
@@ -292,7 +292,7 @@ const refresh = async () => {
     balanceData.value = response.data
     emit('refreshed', response.data)
   } else {
-    requestError.value = response?.error || '刷新失败'
+    requestError.value = response?.error || 'Refresh failed'
   }
   refreshing.value = false
 }
@@ -323,22 +323,22 @@ const formatResetTime = (isoString) => {
   const date = new Date(isoString)
   const now = new Date()
   const diff = date.getTime() - now.getTime()
-  if (!Number.isFinite(diff)) return '未知'
-  if (diff < 0) return '已过期'
+  if (!Number.isFinite(diff)) return 'Unknown'
+  if (diff < 0) return 'Expired'
 
   const minutes = Math.floor(diff / (1000 * 60))
   const hours = Math.floor(minutes / 60)
   const remainMinutes = minutes % 60
   if (hours >= 24) {
     const days = Math.floor(hours / 24)
-    return `${days}天后`
+    return `${days} days later`
   }
-  return `${hours}小时${remainMinutes}分钟`
+  return `${hours} hours ${remainMinutes} minutes`
 }
 
 const formatCacheExpiry = (isoString) => {
   const date = new Date(isoString)
-  if (Number.isNaN(date.getTime())) return '未知'
+  if (Number.isNaN(date.getTime())) return 'Unknown'
   return date.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })
 }
 

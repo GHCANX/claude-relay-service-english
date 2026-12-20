@@ -11,7 +11,7 @@ class OpenAIResponsesBalanceProvider extends BaseBalanceProvider {
    * - 可选：尝试调用兼容 API（不同服务商实现不一，失败自动降级）
    */
   async queryBalance(account) {
-    this.logger.debug(`查询 OpenAI Responses 余额: ${account?.id}`)
+    this.logger.debug(`Query OpenAI Responses balance: ${account?.id}`)
 
     // 配置了额度时直接返回（字段法）
     if (account?.dailyQuota && Number(account.dailyQuota) > 0) {

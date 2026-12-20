@@ -58,7 +58,7 @@ export const useSettingsStore = defineStore('settings', () => {
   const applyOemSettings = () => {
     // 更新页面标题
     if (oemSettings.value.siteName) {
-      document.title = `${oemSettings.value.siteName} - 管理后台`
+      document.title = `${oemSettings.value.siteName} - Admin Panel`
     }
 
     // 更新favicon
@@ -91,13 +91,13 @@ export const useSettingsStore = defineStore('settings', () => {
 
     // 检查文件大小 (350KB)
     if (file.size > 350 * 1024) {
-      errors.push('图标文件大小不能超过 350KB')
+      errors.push('Icon file size cannot exceed 350KB')
     }
 
     // 检查文件类型
     const allowedTypes = ['image/x-icon', 'image/png', 'image/jpeg', 'image/jpg', 'image/svg+xml']
     if (!allowedTypes.includes(file.type)) {
-      errors.push('不支持的文件类型，请选择 .ico, .png, .jpg 或 .svg 文件')
+      errors.push('Unsupported file type, please choose a .ico, .png, .jpg or .svg file')
     }
 
     return {

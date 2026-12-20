@@ -35,7 +35,7 @@ async function startDeviceAuthorization(proxyConfig = null) {
   const agent = ProxyHelper.createProxyAgent(proxyConfig)
 
   try {
-    logger.info('🔐 请求 WorkOS 设备码授权', {
+    logger.info('🔐 Requesting WorkOS device code authorization', {
       url: WORKOS_DEVICE_AUTHORIZE_URL,
       hasProxy: !!agent
     })
@@ -58,10 +58,10 @@ async function startDeviceAuthorization(proxyConfig = null) {
     const data = response.data || {}
 
     if (!data.device_code || !data.verification_uri) {
-      throw new Error('WorkOS 返回数据缺少必要字段 (device_code / verification_uri)')
+      throw new Error('WorkOS response is missing required fields (device_code / verification_uri)')
     }
 
-    logger.success('成功获取 WorkOS 设备码授权信息', {
+    logger.success('WorkOS device code authorization info obtained successfully', {
       verificationUri: data.verification_uri,
       userCode: data.user_code
     })
@@ -76,19 +76,19 @@ async function startDeviceAuthorization(proxyConfig = null) {
     }
   } catch (error) {
     if (error.response) {
-      logger.error('❌ WorkOS 设备码授权失败', {
+      logger.error('❌ WorkOS device code authorization failed', {
         status: error.response.status,
         data: error.response.data
       })
       throw new WorkOSDeviceAuthError(
         error.response.data?.error_description ||
           error.response.data?.error ||
-          'WorkOS 设备码授权失败',
+          'WorkOS device code authorization failed',
         error.response.data?.error
       )
     }
 
-    logger.error('❌ 请求 WorkOS 设备码授权异常', {
+    logger.error('❌ WorkOS device code authorization request error', {
       message: error.message
     })
     throw new WorkOSDeviceAuthError(error.message)
@@ -103,7 +103,10 @@ async function startDeviceAuthorization(proxyConfig = null) {
  */
 async function pollDeviceAuthorization(deviceCode, proxyConfig = null) {
   if (!deviceCode) {
-    throw new WorkOSDeviceAuthError('缺少设备码，无法查询授权结果', 'missing_device_code')
+    throw new WorkOSDeviceAuthError(
+      'Missing device code, cannot query authorization result',
+      'missing_device_code'
+    )
   }
 
   const form = new URLSearchParams({
@@ -133,10 +136,13 @@ async function pollDeviceAuthorization(deviceCode, proxyConfig = null) {
     const data = response.data || {}
 
     if (!data.access_token) {
-      throw new WorkOSDeviceAuthError('WorkOS 返回结果缺少 access_token', 'missing_access_token')
+      throw new WorkOSDeviceAuthError(
+        'WorkOS response is missing access_token',
+        'missing_access_token'
+      )
     }
 
-    logger.success('🤖 Droid 授权完成，获取到访问令牌', {
+    logger.success('🤖 Droid authorization complete, access token obtained', {
       hasRefreshToken: !!data.refresh_token
     })
 
@@ -146,7 +152,7 @@ async function pollDeviceAuthorization(deviceCode, proxyConfig = null) {
       const responseData = error.response.data || {}
       const errorCode = responseData.error || `http_${error.response.status}`
       const errorDescription =
-        responseData.error_description || responseData.error || 'WorkOS 授权失败'
+        responseData.error_description || responseData.error || 'WorkOS authorization failed'
 
       if (errorCode === 'authorization_pending' || errorCode === 'slow_down') {
         const retryAfter =
@@ -163,14 +169,14 @@ async function pollDeviceAuthorization(deviceCode, proxyConfig = null) {
         throw new WorkOSDeviceAuthError(errorDescription, errorCode)
       }
 
-      logger.error('❌ WorkOS 设备授权轮询失败', {
+      logger.error('❌ WorkOS device authorization polling failed', {
         status: error.response.status,
         data: responseData
       })
       throw new WorkOSDeviceAuthError(errorDescription, errorCode)
     }
 
-    logger.error('❌ WorkOS 设备授权轮询异常', {
+    logger.error('❌ WorkOS device authorization polling error', {
       message: error.message
     })
     throw new WorkOSDeviceAuthError(error.message)

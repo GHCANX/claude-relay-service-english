@@ -1113,7 +1113,7 @@ const authenticateApiKey = async (req, res, next) => {
 
         return res.status(429).json({
           error: 'Rate limit exceeded',
-          message: `已达到请求次数限制 (${rateLimitRequests} 次)，将在 ${remainingMinutes} 分钟后重置`,
+          message: `Request count limit reached (${rateLimitRequests} times), will be ${remainingMinutes} minutes until reset`,
           currentRequests,
           requestLimit: rateLimitRequests,
           resetAt: resetTime.toISOString(),
@@ -1135,7 +1135,7 @@ const authenticateApiKey = async (req, res, next) => {
 
           return res.status(429).json({
             error: 'Rate limit exceeded',
-            message: `已达到 Token 使用限制 (${tokenLimit} tokens)，将在 ${remainingMinutes} 分钟后重置`,
+            message: `Token usage limit reached (${tokenLimit} tokens), will be ${remainingMinutes} minutes until reset`,
             currentTokens,
             tokenLimit,
             resetAt: resetTime.toISOString(),
@@ -1156,7 +1156,7 @@ const authenticateApiKey = async (req, res, next) => {
 
           return res.status(429).json({
             error: 'Rate limit exceeded',
-            message: `已达到费用限制 ($${rateLimitCost})，将在 ${remainingMinutes} 分钟后重置`,
+            message: `Cost limit reached ($${rateLimitCost}), will be ${remainingMinutes} minutes until reset`,
             currentCost,
             costLimit: rateLimitCost,
             resetAt: resetTime.toISOString(),
@@ -1200,7 +1200,7 @@ const authenticateApiKey = async (req, res, next) => {
         return res.status(402).json({
           error: {
             type: 'insufficient_quota',
-            message: `已达到每日费用限制 ($${dailyCostLimit})`,
+            message: `Daily cost limit reached ($${dailyCostLimit})`,
             code: 'daily_cost_limit_exceeded'
           },
           currentCost: dailyCost,
@@ -1233,7 +1233,7 @@ const authenticateApiKey = async (req, res, next) => {
         return res.status(402).json({
           error: {
             type: 'insufficient_quota',
-            message: `已达到总费用限制 ($${totalCostLimit})`,
+            message: `Total cost limit reached ($${totalCostLimit})`,
             code: 'total_cost_limit_exceeded'
           },
           currentCost: totalCost,
@@ -1275,7 +1275,7 @@ const authenticateApiKey = async (req, res, next) => {
           return res.status(402).json({
             error: {
               type: 'insufficient_quota',
-              message: `已达到 Claude 模型周费用限制 ($${weeklyOpusCostLimit})`,
+              message: `Claude model weekly cost limit reached ($${weeklyOpusCostLimit})`,
               code: 'weekly_opus_cost_limit_exceeded'
             },
             currentCost: weeklyOpusCost,

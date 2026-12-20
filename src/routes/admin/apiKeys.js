@@ -247,7 +247,7 @@ router.get('/api-keys', authenticateAdmin, async (req, res) => {
           return res.status(400).json({
             success: false,
             error: 'INVALID_DATE_RANGE',
-            message: '自定义时间范围需要提供 costStartDate 和 costEndDate 参数'
+            message: 'A custom time range requires the costStartDate and costEndDate parameters'
           })
         }
 
@@ -257,7 +257,7 @@ router.get('/api-keys', authenticateAdmin, async (req, res) => {
           return res.status(400).json({
             success: false,
             error: 'INVALID_DATE_FORMAT',
-            message: '日期格式无效'
+            message: 'Invalid date format'
           })
         }
 
@@ -265,7 +265,7 @@ router.get('/api-keys', authenticateAdmin, async (req, res) => {
           return res.status(400).json({
             success: false,
             error: 'INVALID_DATE_RANGE',
-            message: '开始日期不能晚于结束日期'
+            message: 'Start date cannot be later than end date'
           })
         }
 
@@ -275,7 +275,7 @@ router.get('/api-keys', authenticateAdmin, async (req, res) => {
           return res.status(400).json({
             success: false,
             error: 'DATE_RANGE_TOO_LARGE',
-            message: '日期范围不能超过365天'
+            message: 'Date range cannot exceed 365 days'
           })
         }
 
@@ -309,7 +309,7 @@ router.get('/api-keys', authenticateAdmin, async (req, res) => {
           return res.status(503).json({
             success: false,
             error: 'RANK_NOT_READY',
-            message: `费用排序索引 (${effectiveCostTimeRange}) 正在更新中，请稍后重试`,
+            message: `Cost sort index (${effectiveCostTimeRange}) is being updated, please retry later`,
             costSortStatus: costSortStatus || { status: 'unknown' }
           })
         }
@@ -664,7 +664,7 @@ router.post('/api-keys/index-rebuild', authenticateAdmin, async (req, res) => {
       return res.status(409).json({
         success: false,
         error: 'INDEX_BUILDING',
-        message: '索引正在重建中，请稍后再试',
+        message: 'Index is being rebuilt, please try again later',
         progress: status.progress
       })
     }
@@ -676,7 +676,7 @@ router.post('/api-keys/index-rebuild', authenticateAdmin, async (req, res) => {
 
     return res.json({
       success: true,
-      message: 'API Key 索引重建已开始'
+      message: 'API Key index rebuild started'
     })
   } catch (error) {
     logger.error('❌ Failed to trigger API Key index rebuild:', error)
@@ -701,7 +701,7 @@ router.post('/api-keys/cost-sort-refresh', authenticateAdmin, async (req, res) =
         return res.status(400).json({
           success: false,
           error: 'INVALID_TIME_RANGE',
-          message: '无效的时间范围，可选值：today, 7days, 30days, all'
+          message: 'Invalid time range, allowed values: today, 7days, 30days, all'
         })
       }
     }
@@ -713,7 +713,9 @@ router.post('/api-keys/cost-sort-refresh', authenticateAdmin, async (req, res) =
 
     return res.json({
       success: true,
-      message: timeRange ? `费用排序索引 (${timeRange}) 刷新已开始` : '所有费用排序索引刷新已开始'
+      message: timeRange
+        ? `Cost sort index (${timeRange}) refresh started`
+        : 'Refresh of all cost sort indexes started'
     })
   } catch (error) {
     logger.error('❌ Failed to trigger cost sort refresh:', error)
@@ -780,7 +782,7 @@ router.post('/api-keys/tags', authenticateAdmin, async (req, res) => {
   try {
     const { name } = req.body
     if (!name || !name.trim()) {
-      return res.status(400).json({ error: '标签名称不能为空' })
+      return res.status(400).json({ error: 'Tag name cannot be empty' })
     }
 
     const result = await apiKeyService.createTag(name.trim())
@@ -789,7 +791,7 @@ router.post('/api-keys/tags', authenticateAdmin, async (req, res) => {
     }
 
     logger.info(`🏷️ Created new tag: ${name}`)
-    return res.json({ success: true, message: '标签创建成功' })
+    return res.json({ success: true, message: 'Tag created successfully' })
   } catch (error) {
     logger.error('❌ Failed to create tag:', error)
     return res.status(500).json({ error: 'Failed to create tag', message: error.message })
@@ -1185,7 +1187,7 @@ async function calculateKeyStats(keyId, timeRange, startDate, endDate) {
       }
     }
   } catch (error) {
-    logger.warn(`⚠️ 获取实时限制数据失败 (key: ${keyId}):`, error.message)
+    logger.warn(`⚠️ Failed to get live limit data (key: ${keyId}):`, error.message)
   }
 
   // 构建实时限制数据对象（各分支复用）
@@ -1446,12 +1448,12 @@ router.post('/api-keys/batch-last-usage', authenticateAdmin, async (req, res) =>
               rawAccountId: lastUsageRecord.accountId || null,
               accountType: 'deleted',
               accountCategory: 'deleted',
-              accountName: '已删除',
+              accountName: 'Deleted',
               recordedAt: lastUsageRecord.timestamp || null
             }
           }
         } catch (error) {
-          logger.debug(`获取 API Key ${keyId} 的最后使用记录失败:`, error)
+          logger.debug(`Get API Key ${keyId} last-used record failed:`, error)
           lastUsageData[keyId] = null
         }
       })
@@ -2065,7 +2067,7 @@ router.put('/api-keys/batch', authenticateAdmin, async (req, res) => {
               const weeklyInitService = require('../../services/weeklyClaudeCostInitService')
               await weeklyInitService.backfillSingleKey(keyId)
             } catch (err) {
-              logger.error(`❌ 批量编辑回填单 Key 周费用失败 (${keyId})：`, err)
+              logger.error(`❌ Batch edit single Key weekly cost backfill failed (${keyId}):`, err)
             }
           })
         }
@@ -2092,7 +2094,7 @@ router.put('/api-keys/batch', authenticateAdmin, async (req, res) => {
 
     return res.json({
       success: true,
-      message: `批量编辑完成`,
+      message: `Batch edit complete`,
       data: results
     })
   } catch (error) {
@@ -2443,7 +2445,7 @@ router.put('/api-keys/:keyId', authenticateAdmin, async (req, res) => {
           const weeklyInitService = require('../../services/weeklyClaudeCostInitService')
           await weeklyInitService.backfillSingleKey(keyId)
         } catch (err) {
-          logger.error(`❌ 回填单 Key 周费用失败 (${keyId})：`, err)
+          logger.error(`❌ Failed to backfill single Key weekly cost (${keyId}):`, err)
         }
       })
     }
@@ -2557,14 +2559,14 @@ router.delete('/api-keys/batch', authenticateAdmin, async (req, res) => {
       )
       return res.status(400).json({
         error: 'Invalid request',
-        message: 'keyIds 必须是一个非空数组'
+        message: 'keyIds must be a non-empty array'
       })
     }
 
     if (keyIds.length > 100) {
       return res.status(400).json({
         error: 'Too many keys',
-        message: '每次最多只能删除100个API Keys'
+        message: 'Up to 100 API Keys can be deleted at a time'
       })
     }
 
@@ -2573,7 +2575,7 @@ router.delete('/api-keys/batch', authenticateAdmin, async (req, res) => {
     if (invalidKeys.length > 0) {
       return res.status(400).json({
         error: 'Invalid key IDs',
-        message: '包含无效的API Key ID'
+        message: 'Contains an invalid API Key ID'
       })
     }
 
@@ -2594,7 +2596,7 @@ router.delete('/api-keys/batch', authenticateAdmin, async (req, res) => {
         const apiKey = await redis.getApiKey(keyId)
         if (!apiKey || Object.keys(apiKey).length === 0) {
           results.failedCount++
-          results.errors.push({ keyId, error: 'API Key 不存在' })
+          results.errors.push({ keyId, error: 'API Key not found' })
           continue
         }
 
@@ -2607,7 +2609,7 @@ router.delete('/api-keys/batch', authenticateAdmin, async (req, res) => {
         results.failedCount++
         results.errors.push({
           keyId,
-          error: error.message || '删除失败'
+          error: error.message || 'Delete failed'
         })
 
         logger.error(`❌ Batch delete failed for key ${keyId}:`, error)
@@ -2627,7 +2629,7 @@ router.delete('/api-keys/batch', authenticateAdmin, async (req, res) => {
 
     return res.json({
       success: true,
-      message: `批量删除完成`,
+      message: `Batch delete complete`,
       data: results
     })
   } catch (error) {
@@ -2693,7 +2695,7 @@ router.post('/api-keys/:keyId/restore', authenticateAdmin, async (req, res) => {
       logger.success(`Admin ${adminUsername} restored API key: ${keyId}`)
       return res.json({
         success: true,
-        message: 'API Key 已成功恢复',
+        message: 'API Key restored successfully',
         apiKey: result.apiKey
       })
     } else {
@@ -2709,18 +2711,18 @@ router.post('/api-keys/:keyId/restore', authenticateAdmin, async (req, res) => {
     if (error.message === 'API key not found') {
       return res.status(404).json({
         success: false,
-        error: 'API Key 不存在'
+        error: 'API Key not found'
       })
     } else if (error.message === 'API key is not deleted') {
       return res.status(400).json({
         success: false,
-        error: '该 API Key 未被删除，无需恢复'
+        error: 'This API Key is not deleted, no need to restore'
       })
     }
 
     return res.status(500).json({
       success: false,
-      error: '恢复 API Key 失败',
+      error: 'Failed to restore API Key',
       message: error.message
     })
   }
@@ -2739,7 +2741,7 @@ router.delete('/api-keys/:keyId/permanent', authenticateAdmin, async (req, res) 
       logger.success(`🗑️ Admin ${adminUsername} permanently deleted API key: ${keyId}`)
       return res.json({
         success: true,
-        message: 'API Key 已彻底删除'
+        message: 'API Key permanently deleted'
       })
     }
   } catch (error) {
@@ -2748,18 +2750,18 @@ router.delete('/api-keys/:keyId/permanent', authenticateAdmin, async (req, res) 
     if (error.message === 'API key not found') {
       return res.status(404).json({
         success: false,
-        error: 'API Key 不存在'
+        error: 'API Key not found'
       })
-    } else if (error.message === '只能彻底删除已经删除的API Key') {
+    } else if (error.message === 'Only deleted API Keys can be permanently deleted') {
       return res.status(400).json({
         success: false,
-        error: '只能彻底删除已经删除的API Key'
+        error: 'Only deleted API Keys can be permanently deleted'
       })
     }
 
     return res.status(500).json({
       success: false,
-      error: '彻底删除 API Key 失败',
+      error: 'Failed to permanently delete API Key',
       message: error.message
     })
   }
@@ -2779,7 +2781,7 @@ router.delete('/api-keys/deleted/clear-all', authenticateAdmin, async (req, res)
 
     return res.json({
       success: true,
-      message: `成功清空 ${result.successCount} 个已删除的 API Keys`,
+      message: `Cleared successfully ${result.successCount} deleted API Keys`,
       details: {
         total: result.total,
         successCount: result.successCount,
@@ -2791,7 +2793,7 @@ router.delete('/api-keys/deleted/clear-all', authenticateAdmin, async (req, res)
     logger.error('❌ Failed to clear all deleted API keys:', error)
     return res.status(500).json({
       success: false,
-      error: '清空已删除的 API Keys 失败',
+      error: 'Failed to clear deleted API Keys',
       message: error.message
     })
   }

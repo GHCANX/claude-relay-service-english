@@ -271,12 +271,12 @@ class DroidAccountService {
       await redis.setDroidAccount(accountId, accountData)
 
       logger.warn(
-        `🚫 已删除 Droid API Key ${keyId}（Account: ${accountId}），剩余 ${filtered.length}`
+        `🚫 Deleted Droid API Key ${keyId} (Account: ${accountId}), remaining ${filtered.length}`
       )
 
       return { removed: true, remainingCount: filtered.length }
     } catch (error) {
-      logger.error(`❌ 删除 Droid API Key 失败：${keyId}（Account: ${accountId}）`, error)
+      logger.error(`❌ Failed to delete Droid API Key: ${keyId} (Account: ${accountId})`, error)
       return { removed: false, remainingCount: 0, error }
     }
   }
@@ -286,18 +286,18 @@ class DroidAccountService {
    */
   async markApiKeyAsError(accountId, keyId, errorMessage = '') {
     if (!accountId || !keyId) {
-      return { marked: false, error: '参数无效' }
+      return { marked: false, error: 'Invalid parameters' }
     }
 
     try {
       const accountData = await redis.getDroidAccount(accountId)
       if (!accountData) {
-        return { marked: false, error: '账户不存在' }
+        return { marked: false, error: 'Account not found' }
       }
 
       const entries = this._parseApiKeyEntries(accountData.apiKeys)
       if (!entries || entries.length === 0) {
-        return { marked: false, error: '无API Key条目' }
+        return { marked: false, error: 'No API Key entries' }
       }
 
       let marked = false
@@ -307,26 +307,29 @@ class DroidAccountService {
           return {
             ...entry,
             status: 'error',
-            errorMessage: errorMessage || 'API Key异常'
+            errorMessage: errorMessage || 'API Key error'
           }
         }
         return entry
       })
 
       if (!marked) {
-        return { marked: false, error: '未找到指定的API Key' }
+        return { marked: false, error: 'Specified API Key not found' }
       }
 
       accountData.apiKeys = JSON.stringify(updatedEntries)
       await redis.setDroidAccount(accountId, accountData)
 
       logger.warn(
-        `⚠️ 已标记 Droid API Key ${keyId} 为异常状态（Account: ${accountId}）：${errorMessage}`
+        `⚠️ Marked Droid API Key ${keyId} as abnormal (Account: ${accountId}): ${errorMessage}`
       )
 
       return { marked: true }
     } catch (error) {
-      logger.error(`❌ 标记 Droid API Key 异常状态失败：${keyId}（Account: ${accountId}）`, error)
+      logger.error(
+        `❌ Failed to mark Droid API Key as abnormal: ${keyId} (Account: ${accountId})`,
+        error
+      )
       return { marked: false, error: error.message }
     }
   }
@@ -336,7 +339,7 @@ class DroidAccountService {
    */
   async _refreshTokensWithWorkOS(refreshToken, proxyConfig = null, organizationId = null) {
     if (!refreshToken || typeof refreshToken !== 'string') {
-      throw new Error('Refresh Token 无效')
+      throw new Error('Refresh Token invalid')
     }
 
     const formData = new URLSearchParams()
@@ -364,14 +367,14 @@ class DroidAccountService {
         requestOptions.httpsAgent = proxyAgent
         requestOptions.proxy = false
         logger.info(
-          `🌐 使用代理验证 Droid Refresh Token: ${ProxyHelper.getProxyDescription(proxyConfig)}`
+          `🌐 Validating Droid Refresh Token via proxy: ${ProxyHelper.getProxyDescription(proxyConfig)}`
         )
       }
     }
 
     const response = await axios(requestOptions)
     if (!response.data || !response.data.access_token) {
-      throw new Error('WorkOS OAuth 返回数据无效')
+      throw new Error('WorkOS OAuth returned invalid data')
     }
 
     const {
@@ -441,10 +444,10 @@ class DroidAccountService {
       if (Array.isArray(data.workosOrgIds) && data.workosOrgIds.length > 0) {
         return data.workosOrgIds
       }
-      logger.warn('⚠️ 未从 Factory CLI 接口获取到 workosOrgIds')
+      logger.warn('⚠️ No workosOrgIds obtained from the Factory CLI endpoint')
       return []
     } catch (error) {
-      logger.warn('⚠️ 获取 Factory 组织信息失败:', error.message)
+      logger.warn('⚠️ Failed to get Factory organization info:', error.message)
       return []
     }
   }
@@ -524,11 +527,11 @@ class DroidAccountService {
 
     if (isApiKeyProvision) {
       logger.info(
-        `🔍 [Droid api_key] 初始密钥 - AccountName: ${name}, KeyCount: ${apiKeyEntries.length}`
+        `🔍 [Droid api_key] Initial key - AccountName: ${name}, KeyCount: ${apiKeyEntries.length}`
       )
     } else {
       logger.info(
-        `🔍 [Droid ${provisioningMode}] 初始令牌 - AccountName: ${name}, AccessToken: ${
+        `🔍 [Droid ${provisioningMode}] Initial token - AccountName: ${name}, AccessToken: ${
           normalizedAccessToken || '[empty]'
         }, RefreshToken: ${normalizedRefreshToken || '[empty]'}`
       )
@@ -541,7 +544,7 @@ class DroidAccountService {
       try {
         proxyConfig = JSON.parse(proxy)
       } catch (error) {
-        logger.warn('⚠️ Droid 代理配置解析失败，已忽略:', error.message)
+        logger.warn('⚠️ Failed to parse Droid proxy configuration, ignored:', error.message)
         proxyConfig = null
       }
     }
@@ -551,7 +554,7 @@ class DroidAccountService {
         const refreshed = await this._refreshTokensWithWorkOS(normalizedRefreshToken, proxyConfig)
 
         logger.info(
-          `🔍 [Droid manual] 刷新后令牌 - AccountName: ${name}, AccessToken: ${refreshed.accessToken || '[empty]'}, RefreshToken: ${refreshed.refreshToken || '[empty]'}, ExpiresAt: ${refreshed.expiresAt || '[empty]'}, ExpiresIn: ${
+          `🔍 [Droid manual] Token after refresh - AccountName: ${name}, AccessToken: ${refreshed.accessToken || '[empty]'}, RefreshToken: ${refreshed.refreshToken || '[empty]'}, ExpiresAt: ${refreshed.expiresAt || '[empty]'}, ExpiresIn: ${
             refreshed.expiresIn !== null && refreshed.expiresIn !== undefined
               ? refreshed.expiresIn
               : '[empty]'
@@ -604,10 +607,12 @@ class DroidAccountService {
 
         lastRefreshAt = new Date().toISOString()
         status = 'active'
-        logger.success(`使用 Refresh Token 成功验证并刷新 Droid 账户: ${name} (${accountId})`)
+        logger.success(
+          `Validated and refreshed Droid account with Refresh Token: ${name} (${accountId})`
+        )
       } catch (error) {
-        logger.error('❌ 使用 Refresh Token 验证 Droid 账户失败:', error)
-        throw new Error(`Refresh Token 验证失败：${error.message}`)
+        logger.error('❌ Failed to validate Droid account with Refresh Token:', error)
+        throw new Error(`Refresh Token validation failed: ${error.message}`)
       }
     } else if (!isApiKeyProvision && normalizedRefreshToken && !isManualProvision) {
       try {
@@ -620,7 +625,9 @@ class DroidAccountService {
           ''
 
         if (!selectedOrgId) {
-          logger.warn(`⚠️ [Droid oauth] 未获取到组织ID，跳过 WorkOS 刷新: ${name} (${accountId})`)
+          logger.warn(
+            `⚠️ [Droid oauth] No organization ID obtained, skipping WorkOS refresh: ${name} (${accountId})`
+          )
         } else {
           const refreshed = await this._refreshTokensWithWorkOS(
             normalizedRefreshToken,
@@ -629,7 +636,7 @@ class DroidAccountService {
           )
 
           logger.info(
-            `🔍 [Droid oauth] 组织刷新后令牌 - AccountName: ${name}, AccessToken: ${refreshed.accessToken || '[empty]'}, RefreshToken: ${refreshed.refreshToken || '[empty]'}, OrganizationId: ${
+            `🔍 [Droid oauth] Token after org refresh - AccountName: ${name}, AccessToken: ${refreshed.accessToken || '[empty]'}, RefreshToken: ${refreshed.refreshToken || '[empty]'}, OrganizationId: ${
               refreshed.organizationId || selectedOrgId
             }, ExpiresAt: ${refreshed.expiresAt || '[empty]'}`
           )
@@ -684,7 +691,9 @@ class DroidAccountService {
           status = 'active'
         }
       } catch (error) {
-        logger.warn(`⚠️ [Droid oauth] 初始化刷新失败: ${name} (${accountId}) - ${error.message}`)
+        logger.warn(
+          `⚠️ [Droid oauth] Initial refresh failed: ${name} (${accountId}) - ${error.message}`
+        )
       }
     }
 
@@ -709,7 +718,7 @@ class DroidAccountService {
     }
 
     logger.info(
-      `🔍 [Droid ${provisioningMode}] 写入前令牌快照 - AccountName: ${name}, AccessToken: ${normalizedAccessToken || '[empty]'}, RefreshToken: ${normalizedRefreshToken || '[empty]'}, ExpiresAt: ${normalizedExpiresAt || '[empty]'}, ExpiresIn: ${
+      `🔍 [Droid ${provisioningMode}] Token snapshot before write - AccountName: ${name}, AccessToken: ${normalizedAccessToken || '[empty]'}, RefreshToken: ${normalizedRefreshToken || '[empty]'}, ExpiresAt: ${normalizedExpiresAt || '[empty]'}, ExpiresIn: ${
         normalizedExpiresIn !== null && normalizedExpiresIn !== undefined
           ? normalizedExpiresIn
           : '[empty]'
@@ -768,11 +777,11 @@ class DroidAccountService {
     try {
       const verifyAccount = await this.getAccount(accountId)
       logger.info(
-        `🔍 [Droid ${provisioningMode}] Redis 写入后验证 - AccountName: ${name}, AccessToken: ${verifyAccount?.accessToken || '[empty]'}, RefreshToken: ${verifyAccount?.refreshToken || '[empty]'}, ExpiresAt: ${verifyAccount?.expiresAt || '[empty]'}`
+        `🔍 [Droid ${provisioningMode}] Redis post-write verification - AccountName: ${name}, AccessToken: ${verifyAccount?.accessToken || '[empty]'}, RefreshToken: ${verifyAccount?.refreshToken || '[empty]'}, ExpiresAt: ${verifyAccount?.expiresAt || '[empty]'}`
       )
     } catch (verifyError) {
       logger.warn(
-        `⚠️ [Droid ${provisioningMode}] 写入后验证失败: ${name} (${accountId}) - ${verifyError.message}`
+        `⚠️ [Droid ${provisioningMode}] Post-write verification failed: ${name} (${accountId}) - ${verifyError.message}`
       )
     }
     return { id: accountId, ...accountData }
@@ -959,8 +968,8 @@ class DroidAccountService {
           }
         }
       } catch (error) {
-        logger.error('❌ 使用新的 Refresh Token 更新 Droid 账户失败:', error)
-        throw new Error(`Refresh Token 验证失败：${error.message || '未知错误'}`)
+        logger.error('❌ Failed to update Droid account with the new Refresh Token:', error)
+        throw new Error(`Refresh Token validation failed: ${error.message || 'Unknown error'}`)
       }
     }
 
@@ -1044,11 +1053,11 @@ class DroidAccountService {
 
         if (!apiKeysUpdated) {
           logger.warn(
-            `⚠️ 删除模式未匹配任何 Droid API Key: ${accountId} (提供 ${removalHashes.size} 条)`
+            `⚠️ Delete mode matched no Droid API Key: ${accountId} (provides ${removalHashes.size} items)`
           )
         }
       } else if (removeApiKeysInput.length > 0) {
-        logger.warn(`⚠️ 删除模式未收到有效的 Droid API Key: ${accountId}`)
+        logger.warn(`⚠️ Delete mode received no valid Droid API Key: ${accountId}`)
       }
     } else if (apiKeyUpdateMode === 'update') {
       // 更新模式：根据提供的 key 匹配现有条目并更新状态
@@ -1101,7 +1110,7 @@ class DroidAccountService {
 
       if (!apiKeysUpdated) {
         logger.warn(
-          `⚠️ 更新模式未匹配任何 Droid API Key: ${accountId} (提供 ${updatedHashes.size} 个哈希)`
+          `⚠️ Update mode matched no Droid API Key: ${accountId} (provides ${updatedHashes.size} hashes)`
         )
       }
     } else {
@@ -1124,19 +1133,19 @@ class DroidAccountService {
 
       if (apiKeyUpdateMode === 'delete') {
         logger.info(
-          `🔑 删除模式更新 Droid API keys for ${accountId}: 已移除 ${removedCount} 条，剩余 ${mergedApiKeys.length}`
+          `🔑 Delete mode updating Droid API keys for ${accountId}: removed ${removedCount} items, remaining ${mergedApiKeys.length}`
         )
       } else if (apiKeyUpdateMode === 'update') {
         logger.info(
-          `🔑 更新模式更新 Droid API keys for ${accountId}: 更新了 ${newApiKeysInput.length} 个 API Key 的状态信息`
+          `🔑 Update mode updating Droid API keys for ${accountId}: updated ${newApiKeysInput.length} API Key status entries`
         )
       } else if (apiKeyUpdateMode === 'replace' || wantsClearApiKeys) {
         logger.info(
-          `🔑 覆盖模式更新 Droid API keys for ${accountId}: 当前总数 ${mergedApiKeys.length}，新增 ${addedCount}`
+          `🔑 Overwrite mode updating Droid API keys for ${accountId}: current total ${mergedApiKeys.length}, added ${addedCount}`
         )
       } else {
         logger.info(
-          `🔑 追加模式更新 Droid API keys for ${accountId}: 当前总数 ${mergedApiKeys.length}，新增 ${addedCount}`
+          `🔑 Append mode updating Droid API keys for ${accountId}: current total ${mergedApiKeys.length}, added ${addedCount}`
         )
       }
 
@@ -1350,7 +1359,9 @@ class DroidAccountService {
       typeof account.authenticationMethod === 'string' &&
       account.authenticationMethod.toLowerCase().trim() === 'api_key'
     ) {
-      throw new Error(`Droid account ${accountId} 已配置为 API Key 模式，不能获取 Access Token`)
+      throw new Error(
+        `Droid account ${accountId} Configured in API Key mode, cannot obtain an Access Token`
+      )
     }
 
     // 检查是否需要刷新

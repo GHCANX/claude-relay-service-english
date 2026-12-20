@@ -73,7 +73,7 @@ export const showToast = (message, type = 'info', title = '', duration = 3000) =
 }
 
 // 复制文本到剪贴板
-export const copyText = async (text, successMsg = '已复制') => {
+export const copyText = async (text, successMsg = 'Copied') => {
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text)
@@ -89,7 +89,7 @@ export const copyText = async (text, successMsg = '已复制') => {
     return true
   } catch (error) {
     console.error('Failed to copy:', error)
-    showToast('复制失败', 'error')
+    showToast('Copy failed', 'error')
     return false
   }
 }
@@ -127,10 +127,10 @@ export const formatRelativeTime = (date) => {
   const diffHours = Math.floor(diffMins / 60)
   const diffDays = Math.floor(diffHours / 24)
   if (diffDays >= 7) return d.toLocaleDateString('zh-CN')
-  if (diffDays > 0) return `${diffDays}天前`
-  if (diffHours > 0) return `${diffHours}小时前`
-  if (diffMins > 0) return `${diffMins}分钟前`
-  return '刚刚'
+  if (diffDays > 0) return `${diffDays} days ago`
+  if (diffHours > 0) return `${diffHours} hours ago`
+  if (diffMins > 0) return `${diffMins} minutes ago`
+  return 'just now'
 }
 
 // 字节格式化

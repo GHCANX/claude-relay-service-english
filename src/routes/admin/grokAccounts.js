@@ -54,18 +54,18 @@ router.post('/grok-accounts/generate-auth-url', authenticateAdmin, async (req, r
         authUrl,
         sessionId,
         instructions: [
-          '1. 复制上面的链接到浏览器中打开',
-          '2. 登录您的 xAI / Grok 账户并同意授权',
-          '3. 复制浏览器地址栏中的完整回调 URL（包含 code 参数）或仅粘贴 code',
-          '4. 在添加账户表单中粘贴回调 URL 或授权码'
+          '1. Copy the link above and open it in your browser',
+          '2. Sign in to your xAI / Grok account and approve the authorization',
+          '3. Copy the full callback URL from the browser address bar (including the code parameter), or paste just the code',
+          '4. Paste the callback URL or authorization code into the Add Account form'
         ]
       }
     })
   } catch (error) {
-    logger.error('生成 Grok OAuth URL 失败:', error)
+    logger.error('Failed to generate Grok OAuth URL:', error)
     return res.status(500).json({
       success: false,
-      message: '生成授权链接失败',
+      message: 'Failed to generate authorization link',
       error: error.message
     })
   }
@@ -77,7 +77,7 @@ router.post('/grok-accounts/exchange-code', authenticateAdmin, async (req, res) 
     if (!code || !sessionId) {
       return res.status(400).json({
         success: false,
-        message: '缺少必要参数'
+        message: 'Missing required parameters'
       })
     }
 
@@ -85,7 +85,7 @@ router.post('/grok-accounts/exchange-code', authenticateAdmin, async (req, res) 
     if (!sessionData) {
       return res.status(400).json({
         success: false,
-        message: '会话已过期或无效'
+        message: 'Session expired or invalid'
       })
     }
 
@@ -93,13 +93,13 @@ router.post('/grok-accounts/exchange-code', authenticateAdmin, async (req, res) 
     if (!parsed.code) {
       return res.status(400).json({
         success: false,
-        message: '未找到授权码'
+        message: 'Authorization code not found'
       })
     }
     if (parsed.requiresState && parsed.state !== sessionData.state) {
       return res.status(400).json({
         success: false,
-        message: 'OAuth state 不匹配，请重新生成授权链接'
+        message: 'OAuth state mismatch, please regenerate the authorization link'
       })
     }
 
@@ -130,7 +130,7 @@ router.post('/grok-accounts/exchange-code', authenticateAdmin, async (req, res) 
     logger.error('Grok OAuth token exchange failed:', error)
     return res.status(500).json({
       success: false,
-      message: '交换授权码失败',
+      message: 'Failed to exchange authorization code',
       error: error.message
     })
   }
@@ -337,8 +337,8 @@ router.delete('/grok-accounts/:id', authenticateAdmin, async (req, res) => {
       ...result,
       message:
         unboundCount > 0
-          ? `Grok账号已成功删除，${unboundCount} 个 API Key 已切换为共享池模式`
-          : 'Grok账号已成功删除',
+          ? `Grok account deleted successfully, ${unboundCount} API Keys switched to shared pool mode`
+          : 'Grok account deleted successfully',
       unboundKeys: unboundCount
     })
   } catch (error) {

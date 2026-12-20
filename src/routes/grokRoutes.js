@@ -27,7 +27,7 @@ async function handleGrokRelay(req, res) {
   try {
     if (!hasGrokPermission(req.apiKey)) {
       logger.security(
-        `🚫 API Key ${req.apiKey?.id || 'unknown'} 缺少 Grok 权限，拒绝访问 ${req.originalUrl}`
+        `🚫 API Key ${req.apiKey?.id || 'unknown'} Missing Grok permission, access denied ${req.originalUrl}`
       )
       return res.status(403).json({
         error: {

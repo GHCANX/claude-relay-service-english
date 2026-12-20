@@ -325,9 +325,9 @@ router.delete('/gemini-api-accounts/:id', authenticateAdmin, async (req, res) =>
 
     const result = await geminiApiAccountService.deleteAccount(id)
 
-    let message = 'Gemini-API账号已成功删除'
+    let message = 'Gemini-API account deleted successfully'
     if (unboundCount > 0) {
-      message += `，${unboundCount} 个 API Key 已切换为共享池模式`
+      message += `, ${unboundCount} API Keys switched to shared pool mode`
     }
 
     logger.success(`${message}`)

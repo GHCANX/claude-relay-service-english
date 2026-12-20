@@ -10,12 +10,12 @@ const router = express.Router()
 const ensureValidPlatform = (rawPlatform) => {
   const normalized = accountBalanceService.normalizePlatform(rawPlatform)
   if (!normalized) {
-    return { ok: false, status: 400, error: '缺少 platform 参数' }
+    return { ok: false, status: 400, error: 'Missing platform parameter' }
   }
 
   const supported = accountBalanceService.getSupportedPlatforms()
   if (!supported.includes(normalized)) {
-    return { ok: false, status: 400, error: `不支持的平台: ${normalized}` }
+    return { ok: false, status: 400, error: `Unsupported platform: ${normalized}` }
   }
 
   return { ok: true, platform: normalized }
@@ -43,7 +43,7 @@ router.get('/accounts/:accountId/balance', authenticateAdmin, async (req, res) =
 
     return res.json(balance)
   } catch (error) {
-    logger.error('获取账户余额失败', error)
+    logger.error('Failed to get account balance', error)
     return res.status(500).json({ success: false, error: error.message })
   }
 })
@@ -61,7 +61,7 @@ router.post('/accounts/:accountId/balance/refresh', authenticateAdmin, async (re
       return res.status(valid.status).json({ success: false, error: valid.error })
     }
 
-    logger.info(`手动刷新余额: ${valid.platform}:${accountId}`)
+    logger.info(`Manually refresh balance: ${valid.platform}:${accountId}`)
 
     const balance = await accountBalanceService.refreshAccountBalance(accountId, valid.platform)
     if (!balance) {
@@ -70,7 +70,7 @@ router.post('/accounts/:accountId/balance/refresh', authenticateAdmin, async (re
 
     return res.json(balance)
   } catch (error) {
-    logger.error('刷新账户余额失败', error)
+    logger.error('Failed to refresh account balance', error)
     return res.status(500).json({ success: false, error: error.message })
   }
 })
@@ -91,7 +91,7 @@ router.get('/accounts/balance/platform/:platform', authenticateAdmin, async (req
 
     return res.json({ success: true, data: balances })
   } catch (error) {
-    logger.error('批量获取余额失败', error)
+    logger.error('Failed to fetch balances in batch', error)
     return res.status(500).json({ success: false, error: error.message })
   }
 })
@@ -103,7 +103,7 @@ router.get('/accounts/balance/summary', authenticateAdmin, async (req, res) => {
     const summary = await accountBalanceService.getBalanceSummary()
     return res.json({ success: true, data: summary })
   } catch (error) {
-    logger.error('获取余额汇总失败', error)
+    logger.error('Failed to get balance summary', error)
     return res.status(500).json({ success: false, error: error.message })
   }
 })
@@ -122,9 +122,9 @@ router.delete('/accounts/:accountId/balance/cache', authenticateAdmin, async (re
 
     await accountBalanceService.clearCache(accountId, valid.platform)
 
-    return res.json({ success: true, message: '缓存已清除' })
+    return res.json({ success: true, message: 'Cache cleared' })
   } catch (error) {
-    logger.error('清除缓存失败', error)
+    logger.error('Failed to clear cache', error)
     return res.status(500).json({ success: false, error: error.message })
   }
 })
@@ -146,7 +146,7 @@ router.get('/accounts/:accountId/balance/script', authenticateAdmin, async (req,
     )
     return res.json({ success: true, data: config || null })
   } catch (error) {
-    logger.error('获取余额脚本配置失败', error)
+    logger.error('Failed to get balance script configuration', error)
     return res.status(500).json({ success: false, error: error.message })
   }
 })
@@ -164,7 +164,7 @@ router.put('/accounts/:accountId/balance/script', authenticateAdmin, async (req,
     await accountBalanceService.redis.setBalanceScriptConfig(valid.platform, accountId, payload)
     return res.json({ success: true, data: payload })
   } catch (error) {
-    logger.error('保存余额脚本配置失败', error)
+    logger.error('Failed to save balance script configuration', error)
     return res.status(500).json({ success: false, error: error.message })
   }
 })
@@ -181,14 +181,15 @@ router.post('/accounts/:accountId/balance/script/test', authenticateAdmin, async
     if (!isBalanceScriptEnabled()) {
       return res.status(403).json({
         success: false,
-        error: '余额脚本功能已禁用（可通过 BALANCE_SCRIPT_ENABLED=true 启用）'
+        error:
+          'Balance script feature is disabled (can be enabled via BALANCE_SCRIPT_ENABLED=true to enable)'
       })
     }
 
     const payload = req.body || {}
     const { scriptBody } = payload
     if (!scriptBody) {
-      return res.status(400).json({ success: false, error: '脚本内容不能为空' })
+      return res.status(400).json({ success: false, error: 'Script content cannot be empty' })
     }
 
     const result = await balanceScriptService.execute({
@@ -206,7 +207,7 @@ router.post('/accounts/:accountId/balance/script/test', authenticateAdmin, async
 
     return res.json({ success: true, data: result })
   } catch (error) {
-    logger.error('测试余额脚本失败', error)
+    logger.error('Balance script test failed', error)
     return res.status(400).json({ success: false, error: error.message })
   }
 })

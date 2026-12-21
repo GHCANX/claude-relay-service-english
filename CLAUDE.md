@@ -2,183 +2,185 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## 项目概述
+## Project overview
 
-Claude Relay Service — 多平台 AI API 中转服务，作为客户端与上游 AI API 之间的中间件。
-支持 Claude (官方/Console)、Gemini、OpenAI Responses、AWS Bedrock、Azure OpenAI、Droid、CCR 等账户类型。
-核心能力：多账户管理、API Key 认证、统一调度、代理配置、限流、成本统计。
+Claude Relay Service — a multi-platform AI API relay that sits between clients and upstream AI APIs.
+Supports Claude (official/Console), Gemini, OpenAI Responses, AWS Bedrock, Azure OpenAI, Droid, CCR and other account types.
+Core capabilities: multi-account management, API Key authentication, unified scheduling, proxy configuration, rate limiting, cost tracking.
 
-## 架构原则
+This fork is translated to English. `i18n-en/` holds the scripts and dictionary (`en-map.json`) used to translate Chinese strings when merging upstream changes: `node i18n-en/extract.mjs` → translate `todo.txt` into a TSV → `node i18n-en/merge.mjs i18n-en/todo.txt <file>.tsv` → `node i18n-en/apply.mjs`.
 
-### Clean Architecture 分层映射
+## Architecture principles
 
-| 层级 | 目录 | 职责 |
+### Clean Architecture layer mapping
+
+| Layer | Directories | Responsibility |
 |------|------|------|
-| **框架层** | `src/routes/`, `src/middleware/` | HTTP 路由、请求验证、响应格式化 |
-| **接口适配层** | `src/handlers/`, `src/services/openaiToClaude.js` | 请求/响应格式转换 |
-| **用例层** | `src/services/*Scheduler.js`, `*RelayService.js` | 调度逻辑、转发编排 |
-| **实体层** | `src/services/*AccountService.js`, `src/models/` | 账户管理、数据模型 |
-| **基础设施层** | `src/utils/`, `config/` | 日志、缓存、加密、代理 |
+| **Framework** | `src/routes/`, `src/middleware/` | HTTP routing, request validation, response formatting |
+| **Interface adapters** | `src/handlers/`, `src/services/openaiToClaude.js` | Request/response format conversion |
+| **Use cases** | `src/services/*Scheduler.js`, `*RelayService.js` | Scheduling logic, relay orchestration |
+| **Entities** | `src/services/*AccountService.js`, `src/models/` | Account management, data models |
+| **Infrastructure** | `src/utils/`, `config/` | Logging, caching, encryption, proxies |
 
-### 开发原则
+### Development principles
 
-- **依赖方向**: 外层 → 内层，内层不知道外层存在
-- **新增路由**: 只做参数提取和响应格式化，业务逻辑放 service
-- **新增服务**: 先确定属于哪一层，遵循该层职责边界
-- **格式转换**: 不同 API 格式的转换放 handlers 或专用转换服务
-- **数据访问**: 通过 `src/models/redis.js` 统一访问
+- **Dependency direction**: outer → inner; inner layers don't know outer layers exist
+- **New routes**: only extract parameters and format responses; business logic goes in services
+- **New services**: decide which layer they belong to first and respect that layer's boundaries
+- **Format conversion**: conversions between API formats go in handlers or dedicated conversion services
+- **Data access**: go through `src/models/redis.js`
 
-### 安全约束
+### Security constraints
 
-- 敏感数据（OAuth token、refreshToken、credentials）必须 AES 加密存储（参考 `claudeAccountService.js`）
-- API Key 使用 SHA-256 哈希存储，禁止明文
-- 每个请求必须经过完整认证链（API Key → 权限 → 客户端限制 → 模型黑名单）
-- 客户端断开时必须通过 AbortController 清理资源和并发计数
-- 日志中禁止输出完整 token，使用 `tokenMask.js` 脱敏
+- Sensitive data (OAuth tokens, refreshToken, credentials) must be stored AES-encrypted (see `claudeAccountService.js`)
+- API Keys are stored as SHA-256 hashes, never in plain text
+- Every request must pass the full auth chain (API Key → permissions → client restrictions → model blacklist)
+- When a client disconnects, clean up resources and concurrency counts via AbortController
+- Never log full tokens; mask them with `tokenMask.js`
 
-## 项目结构
+## Project structure
 
 ```
 src/
-├── routes/              # HTTP 路由
-│   ├── api.js           # Claude API 主路由
-│   ├── admin/           # 管理后台路由（24个子文件）
+├── routes/              # HTTP routes
+│   ├── api.js           # Main Claude API routes
+│   ├── admin/           # Admin panel routes (24 files)
 │   ├── geminiRoutes.js, standardGeminiRoutes.js
 │   ├── openaiRoutes.js, openaiClaudeRoutes.js, openaiGeminiRoutes.js
 │   ├── azureOpenaiRoutes.js, droidRoutes.js
 │   ├── userRoutes.js, webhook.js, unified.js, apiStats.js, web.js
-├── middleware/           # auth.js(认证/权限/限流), browserFallback.js
+├── middleware/           # auth.js (auth/permissions/rate limits), browserFallback.js
 ├── handlers/             # geminiHandlers.js
-├── services/             # 业务服务
-│   ├── relay/                 # 各平台转发服务（9个）
-│   ├── account/               # 各平台账户管理（11个）
-│   ├── scheduler/             # 统一调度器（4个）
-│   ├── apiKeyService.js       # API Key 管理
-│   ├── pricingService.js      # 定价和成本
-│   └── ...                    # 其余 ~30 个业务服务
-├── models/redis.js       # Redis 数据模型
-├── utils/                # 35+ 工具文件（logger, proxy, oauth, cache, stream...）
-config/config.js          # 主配置
-scripts/                  # 运维脚本
-cli/                      # CLI 工具
-web/admin-spa/            # Vue SPA 管理界面
-data/init.json            # 管理员凭据
+├── services/             # Business services
+│   ├── relay/                 # Per-platform relay services (9)
+│   ├── account/               # Per-platform account management (11)
+│   ├── scheduler/             # Unified schedulers (4)
+│   ├── apiKeyService.js       # API Key management
+│   ├── pricingService.js      # Pricing and cost
+│   └── ...                    # ~30 other business services
+├── models/redis.js       # Redis data model
+├── utils/                # 35+ utilities (logger, proxy, oauth, cache, stream...)
+config/config.js          # Main config
+scripts/                  # Ops scripts
+cli/                      # CLI tool
+web/admin-spa/            # Vue SPA admin UI
+data/init.json            # Admin credentials
 ```
 
-## 核心请求流程
+## Core request flow
 
 ```
-客户端(cr_前缀Key) → 路由 → auth中间件(验证/权限/限流/模型黑名单)
-  → 统一调度器(选账户/粘性会话) → Token检查/刷新
-  → 转发服务(通过代理发送) → 上游API
-  → 流式/非流式响应 → Usage捕获 → 成本计算 → 返回客户端
+Client (cr_ prefixed Key) → route → auth middleware (validation/permissions/rate limit/model blacklist)
+  → unified scheduler (account selection/sticky session) → token check/refresh
+  → relay service (sent via proxy) → upstream API
+  → streaming/non-streaming response → usage capture → cost calculation → back to client
 ```
 
-关键机制：
-- **粘性会话**: 基于请求内容 hash 绑定账户，同一会话用同一账户
-- **并发控制**: Redis Sorted Set 实现，支持排队等待（非直接 429）
-- **529 处理**: 自动标记过载账户，配置时长内排除
-- **加密存储**: 敏感数据（OAuth token、credentials）AES 加密存于 Redis
-- **流式响应**: SSE 传输，实时捕获 usage，客户端断开时 AbortController 清理资源
+Key mechanisms:
+- **Sticky sessions**: bind an account based on a hash of the request content, so one conversation uses one account
+- **Concurrency control**: implemented with Redis Sorted Sets, supports queueing (instead of returning 429 immediately)
+- **529 handling**: overloaded accounts are marked automatically and excluded for a configured duration
+- **Encrypted storage**: sensitive data (OAuth tokens, credentials) is stored AES-encrypted in Redis
+- **Streaming**: SSE transport, usage captured in real time, AbortController cleanup on client disconnect
 
-## 开发规范
+## Development conventions
 
-### 代码风格
+### Code style
 
-- **无分号**、**单引号**、**100字符行宽**、**尾逗号 none**、**箭头函数始终加括号**
-- 强制 `const`（`no-var`、`prefer-const`），严格相等（`eqeqeq`）
-- 下划线前缀变量 `_var` 可豁免 unused 检查
-- **必须使用 Prettier**: `npx prettier --write <file>`
-- 前端额外安装了 `prettier-plugin-tailwindcss`
+- **No semicolons**, **single quotes**, **100-character line width**, **trailing commas: none**, **always parenthesize arrow function params**
+- Enforced `const` (`no-var`, `prefer-const`), strict equality (`eqeqeq`)
+- Underscore-prefixed variables `_var` are exempt from unused checks
+- **Prettier is required**: `npx prettier --write <file>`
+- The frontend also uses `prettier-plugin-tailwindcss`
 
-### 开发工作流
+### Workflow
 
-1. **理解现有代码** → 读相关文件，了解现有模式
-2. **编写代码** → 重用已有服务和工具函数
-3. **格式化** → `npx prettier --write <修改的文件>`
-4. **检查** → `npm run lint`
-5. **测试** → `npm test`
-6. **验证** → `npm run cli status` 确认服务正常
+1. **Understand existing code** → read related files, learn the existing patterns
+2. **Write code** → reuse existing services and utilities
+3. **Format** → `npx prettier --write <changed files>`
+4. **Lint** → `npm run lint`
+5. **Test** → `npm test`
+6. **Verify** → `npm run cli status` to confirm the service is healthy
 
-### 测试规范
+### Testing conventions
 
-- 测试文件在 `tests/` 目录，命名 `*.test.js` 或 `*.spec.js`
-- 使用 `jest.mock()` 模拟依赖（logger、redis、services）
-- `beforeEach` 中 `jest.resetModules()`，`afterEach` 中 `jest.clearAllMocks()`
+- Tests live in `tests/`, named `*.test.js` or `*.spec.js`
+- Mock dependencies (logger, redis, services) with `jest.mock()`
+- `jest.resetModules()` in `beforeEach`, `jest.clearAllMocks()` in `afterEach`
 
-### 前端要求
+### Frontend requirements
 
-- 技术栈：Vue 3 Composition API + Pinia + Element Plus + Tailwind CSS
-- 响应式设计：Tailwind CSS 响应式前缀（sm:、md:、lg:、xl:）
-- 暗黑模式：所有组件必须兼容，使用 `dark:` 前缀
-- 主题切换：`web/admin-spa/src/stores/theme.js` 的 `useThemeStore()`
-- 保持现有玻璃态设计风格
+- Stack: Vue 3 Composition API + Pinia + Element Plus + Tailwind CSS
+- Responsive design: Tailwind responsive prefixes (sm:, md:, lg:, xl:)
+- Dark mode: every component must support it, using the `dark:` prefix
+- Theme switching: `useThemeStore()` in `web/admin-spa/src/stores/theme.js`
+- Keep the existing glassmorphism design style
 
-暗黑模式配色对照：
+Dark mode color reference:
 
-| 元素 | 明亮模式 | 暗黑模式 |
+| Element | Light mode | Dark mode |
 |------|----------|----------|
-| 文本 | `text-gray-700` | `dark:text-gray-200` |
-| 背景 | `bg-white` | `dark:bg-gray-800` |
-| 边框 | `border-gray-200` | `dark:border-gray-700` |
-| 状态色 | `text-blue-500` / `text-green-600` / `text-red-500` | 保持一致 |
+| Text | `text-gray-700` | `dark:text-gray-200` |
+| Background | `bg-white` | `dark:bg-gray-800` |
+| Border | `border-gray-200` | `dark:border-gray-700` |
+| Status colors | `text-blue-500` / `text-green-600` / `text-red-500` | Same |
 
-### 代码修改原则
+### Code change principles
 
-- 先检查现有模式和风格，重用已有服务和工具函数
-- 敏感数据必须加密存储（参考 claudeAccountService.js）
-- 遵循现有的错误处理和日志记录模式
+- Check existing patterns and style first; reuse existing services and utilities
+- Sensitive data must be stored encrypted (see claudeAccountService.js)
+- Follow the existing error handling and logging patterns
 
-## 常用命令
-
-```bash
-npm install && npm run setup    # 初始化
-npm run dev                     # 开发模式（nodemon 热重载，自动 lint）
-npm start                       # 生产模式（先 lint 再启动）
-npm run lint                    # ESLint 检查并自动修复
-npm run lint:check              # ESLint 仅检查不修复
-npm run format                  # Prettier 格式化所有后端文件
-npm run format:check            # Prettier 仅检查格式
-npm test                        # Jest 运行所有测试（tests/ 目录）
-npm test -- <文件名>             # 运行单个测试，如: npm test -- pricingService
-npm test -- --coverage          # 运行测试并生成覆盖率报告
-npm run cli status              # 系统状态
-npm run data:export             # 导出 Redis 数据
-npm run data:debug              # 调试 Redis 键
-```
-
-### 前端命令
+## Common commands
 
 ```bash
-npm run install:web             # 安装前端依赖
-npm run build:web               # 构建前端（生成 dist）
-cd web/admin-spa && npm run dev # 前端开发模式（Vite HMR）
+npm install && npm run setup    # Initialize
+npm run dev                     # Development mode (nodemon hot reload, auto lint)
+npm start                       # Production mode (lint, then start)
+npm run lint                    # ESLint check with auto-fix
+npm run lint:check              # ESLint check only
+npm run format                  # Prettier format all backend files
+npm run format:check            # Prettier check only
+npm test                        # Run all Jest tests (tests/ directory)
+npm test -- <file name>         # Run one test, e.g. npm test -- pricingService
+npm test -- --coverage          # Run tests with a coverage report
+npm run cli status              # System status
+npm run data:export             # Export Redis data
+npm run data:debug              # Debug Redis keys
 ```
 
-## 环境变量（必须）
+### Frontend commands
 
-- `JWT_SECRET` — JWT 密钥（32字符+）
-- `ENCRYPTION_KEY` — AES 加密密钥（32字符固定）
-- `REDIS_HOST` / `REDIS_PORT` / `REDIS_PASSWORD` — Redis 连接
+```bash
+npm run install:web             # Install frontend dependencies
+npm run build:web               # Build frontend (creates dist)
+cd web/admin-spa && npm run dev # Frontend dev mode (Vite HMR)
+```
 
-其他可选环境变量见 `.env.example`。
+## Environment variables (required)
 
-## 故障排除
+- `JWT_SECRET` — JWT secret (32+ characters)
+- `ENCRYPTION_KEY` — AES encryption key (exactly 32 characters)
+- `REDIS_HOST` / `REDIS_PORT` / `REDIS_PASSWORD` — Redis connection
 
-| 问题 | 排查方向 |
+See `.env.example` for other optional variables.
+
+## Troubleshooting
+
+| Problem | Where to look |
 |------|----------|
-| Redis 连接失败 | 检查 REDIS_HOST/PORT/PASSWORD |
-| 管理员登录失败 | 检查 data/init.json，运行 `npm run setup` |
-| API Key 格式错误 | 确保使用 `cr_` 前缀格式（可通过 API_KEY_PREFIX 配置） |
-| Token 刷新失败 | 检查 refreshToken 有效性和代理配置，查看 `logs/token-refresh-error.log` |
-| 调度器选账户失败 | 检查账户 status:'active'，确认类型与路由匹配，查看粘性会话绑定 |
-| 并发计数泄漏 | 系统每分钟自动清理，重启也会清理 |
-| 粘性会话失效 | 检查 Redis 中 session 数据，Nginx 代理需添加 `underscores_in_headers on` |
-| LDAP 认证失败 | 检查 LDAP_URL/BIND_DN/BIND_PASSWORD，自签名证书设 `LDAP_TLS_REJECT_UNAUTHORIZED=false` |
-| Webhook 通知失败 | 确认 WEBHOOK_ENABLED=true，检查 WEBHOOK_URLS 格式，查看 `logs/webhook-*.log` |
-| 成本统计不准确 | 运行 `npm run init:costs`，检查 pricingService 模型价格 |
+| Redis connection fails | Check REDIS_HOST/PORT/PASSWORD |
+| Admin login fails | Check data/init.json, run `npm run setup` |
+| Invalid API Key format | Make sure the `cr_` prefix is used (configurable via API_KEY_PREFIX) |
+| Token refresh fails | Check refreshToken validity and proxy config, see `logs/token-refresh-error.log` |
+| Scheduler can't select an account | Check account status:'active', that the type matches the route, and sticky session bindings |
+| Concurrency count leak | Cleaned up automatically every minute, and on restart |
+| Sticky sessions not working | Check session data in Redis; Nginx proxies need `underscores_in_headers on` |
+| LDAP auth fails | Check LDAP_URL/BIND_DN/BIND_PASSWORD; for self-signed certs set `LDAP_TLS_REJECT_UNAUTHORIZED=false` |
+| Webhook notifications fail | Confirm WEBHOOK_ENABLED=true, check the WEBHOOK_URLS format, see `logs/webhook-*.log` |
+| Inaccurate cost statistics | Run `npm run init:costs`, check model prices in pricingService |
 
-日志：`logs/` 目录。Web 界面 `/admin-next/` 可实时查看。
+Logs: the `logs/` directory. They can also be viewed live in the web UI at `/admin-next/`.
 
 # important-instruction-reminders
 

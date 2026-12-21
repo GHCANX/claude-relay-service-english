@@ -1,9 +1,15 @@
-# Claude Relay Service
+# Claude Relay Service (English)
+
+> [!NOTE]
+> **This is an English fork** of [Wei-Shaw/claude-relay-service](https://github.com/Wei-Shaw/claude-relay-service).
+> The admin panel, API/error messages, logs, CLI, scripts and documentation are translated to English.
+> Prebuilt image: `ghcr.io/ghcanx/claude-relay-service-english:latest` (see [Docker deployment](#-docker-deployment)).
+> Translation tooling for keeping up with upstream lives in [`i18n-en/`](i18n-en/).
 
 > [!CAUTION]
-> **安全更新通知**：v1.1.248 及以下版本存在严重的管理员认证绕过漏洞，攻击者可未授权访问管理面板。
+> **Security update notice**: v1.1.248 and earlier contain a critical admin authentication bypass that lets attackers access the admin panel without authorization.
 >
-> **请立即更新到 v1.1.249+ 版本**，或迁移到新一代项目 **[CRS 2.0 (sub2api)](https://github.com/Wei-Shaw/sub2api)**
+> **Update to v1.1.249+ immediately**, or migrate to the next-generation project **[CRS 2.0 (sub2api)](https://github.com/Wei-Shaw/sub2api)**
 
 <div align="center">
 
@@ -11,358 +17,381 @@
 [![Node.js](https://img.shields.io/badge/Node.js-18+-green.svg)](https://nodejs.org/)
 [![Redis](https://img.shields.io/badge/Redis-6+-red.svg)](https://redis.io/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-blue.svg)](https://www.docker.com/)
-[![Docker Build](https://github.com/Wei-Shaw/claude-relay-service/actions/workflows/auto-release-pipeline.yml/badge.svg)](https://github.com/Wei-Shaw/claude-relay-service/actions/workflows/auto-release-pipeline.yml)
-[![Docker Pulls](https://img.shields.io/docker/pulls/weishaw/claude-relay-service)](https://hub.docker.com/r/weishaw/claude-relay-service)
 
-**🔐 自行搭建Claude API中转服务，支持多账户管理**
+**🔐 Self-hosted Claude API relay service with multi-account management**
 
-[English](README_EN.md) • [快速开始](https://pincc.ai/) • [演示站点](https://demo.pincc.ai/admin-next/login) • [公告频道](https://t.me/claude_relay_service)
+[Upstream project](https://github.com/Wei-Shaw/claude-relay-service) • [Quick start](https://pincc.ai/) • [Demo site](https://demo.pincc.ai/admin-next/login) • [Announcement channel](https://t.me/claude_relay_service)
 
 </div>
 
 ---
 
-## ⚠️ 重要提醒
+## ⚠️ Important
 
-**使用本项目前请仔细阅读：**
+**Please read before using this project:**
 
-🚨 **服务条款风险**: 使用本项目可能违反Anthropic的服务条款。请在使用前仔细阅读Anthropic的用户协议，使用本项目的一切风险由用户自行承担。
+🚨 **Terms of service risk**: Using this project may violate Anthropic's terms of service. Read Anthropic's user agreement carefully before use; you bear all risk of using this project.
 
-📖 **免责声明**: 本项目仅供技术学习和研究使用，作者不对因使用本项目导致的账户封禁、服务中断或其他损失承担任何责任。
+📖 **Disclaimer**: This project is for technical learning and research only. The authors are not responsible for account bans, service interruptions or any other losses caused by using it.
 
+## 🤔 Is this project right for you?
 
-## 🤔 这个项目适合你吗？
+- 🌍 **Regional restrictions**: Can't access Claude Code directly from your region?
+- 🔒 **Privacy concerns**: Worried that third-party mirror services log or leak your conversations?
+- 👥 **Cost sharing**: Want to split a Claude Code Max subscription with friends?
+- ⚡ **Stability**: Third-party mirrors often go down and hurt your productivity?
 
-- 🌍 **地区限制**: 所在地区无法直接访问Claude Code服务？
-- 🔒 **隐私担忧**: 担心第三方镜像服务会记录或泄露你的对话内容？
-- 👥 **成本分摊**: 想和朋友一起分摊Claude Code Max订阅费用？
-- ⚡ **稳定性**: 第三方镜像站经常故障不稳定，影响效率 ？
+If any of these apply, this project may be for you.
 
-如果有以上困惑，那这个项目可能适合你。
+### Good fits
 
-### 适合的场景
-
-✅ **找朋友拼车**: 三五好友一起分摊Claude Code Max订阅  
-✅ **隐私敏感**: 不想让第三方镜像看到你的对话内容  
-✅ **技术折腾**: 有基本的技术基础，愿意自己搭建和维护  
-✅ **稳定需求**: 需要长期稳定的Claude访问，不想受制于镜像站  
-✅ **地区受限**: 无法直接访问Claude官方服务
-
----
-
-## 💭 为什么要自己搭？
-
-### 现有镜像站可能的问题
-
-- 🕵️ **隐私风险**: 你的对话内容都被人家看得一清二楚，商业机密什么的就别想了
-- 🐌 **性能不稳**: 用的人多了就慢，高峰期经常卡死
-- 💰 **价格不透明**: 不知道实际成本
-
-### 自建的好处
-
-- 🔐 **数据安全**: 所有接口请求都只经过你自己的服务器，直连Anthropic API
-- ⚡ **性能可控**: 就你们几个人用，Max 200刀套餐基本上可以爽用Opus
-- 💰 **成本透明**: 用了多少token一目了然，按官方价格换算了具体费用
-- 📊 **监控完整**: 使用情况、成本分析、性能监控全都有
+✅ **Sharing with friends**: a few friends splitting a Claude Code Max subscription  
+✅ **Privacy-sensitive**: you don't want a third-party mirror to see your conversations  
+✅ **Tinkerers**: you have basic technical skills and are willing to host and maintain it yourself  
+✅ **Stability needs**: you need long-term, stable Claude access without depending on mirrors  
+✅ **Region-restricted**: you can't access the official Claude service directly
 
 ---
 
-## 🚀 核心功能
+## 💭 Why self-host?
 
-### 基础功能
+### Possible problems with existing mirrors
 
-- ✅ **多账户管理**: 可以添加多个Claude账户自动轮换
-- ✅ **自定义API Key**: 给每个人分配独立的Key
-- ✅ **使用统计**: 详细记录每个人用了多少token
+- 🕵️ **Privacy risk**: your conversations are fully visible to the operator; forget about trade secrets
+- 🐌 **Unstable performance**: slow when many people use it, often stalls at peak times
+- 💰 **Opaque pricing**: you don't know the actual cost
 
-### 高级功能
+### Benefits of self-hosting
 
-- 🔄 **智能切换**: 账户出问题自动换下一个
-- 🚀 **性能优化**: 连接池、缓存，减少延迟
-- 📊 **监控面板**: Web界面查看所有数据
-- 🛡️ **安全控制**: 访问限制、速率控制、客户端限制
-- 🌐 **代理支持**: 支持HTTP/SOCKS5代理
-
----
-
-## 📋 部署要求
-
-### 硬件要求（最低配置）
-
-- **CPU**: 1核心就够了
-- **内存**: 512MB（建议1GB）
-- **硬盘**: 30GB可用空间
-- **网络**: 能访问到Anthropic API（建议使用US地区的机器）
-- **建议**: 2核4G的基本够了，网络尽量选回国线路快一点的（为了提高速度，建议不要开代理或者设置服务器的IP直连）
-- **经验**: 阿里云、腾讯云的海外主机经测试会被Cloudflare拦截，无法直接访问claude api
-
-### 软件要求
-
-- **Node.js** 18或更高版本
-- **Redis** 6或更高版本
-- **操作系统**: 建议Linux
-
-### 费用估算
-
-- **服务器**: 轻量云服务器，一个月30-60块
-- **Claude订阅**: 看你怎么分摊了
-- **其他**: 域名（可选）
+- 🔐 **Data security**: all API requests go only through your own server, straight to the Anthropic API
+- ⚡ **Controlled performance**: only your group uses it; the $200 Max plan basically lets you use Opus freely
+- 💰 **Transparent cost**: see exactly how many tokens were used, converted to cost at official prices
+- 📊 **Full monitoring**: usage, cost analysis and performance monitoring all included
 
 ---
 
-## 🚀 脚本部署（推荐）
+## 🚀 Core features
 
-推荐使用管理脚本进行一键部署，简单快捷，自动处理所有依赖和配置。
+### Basics
 
-### 快速安装
+- ✅ **Multi-account management**: add multiple Claude accounts that rotate automatically
+- ✅ **Custom API Keys**: give each person their own Key
+- ✅ **Usage statistics**: detailed records of how many tokens each person used
+
+### Advanced
+
+- 🔄 **Smart failover**: automatically switches to the next account when one has problems
+- 🚀 **Performance**: connection pooling and caching to reduce latency
+- 📊 **Dashboard**: view all data in the web UI
+- 🛡️ **Security controls**: access restrictions, rate limiting, client restrictions
+- 🌐 **Proxy support**: HTTP/SOCKS5 proxies
+
+---
+
+## 📋 Requirements
+
+### Hardware (minimum)
+
+- **CPU**: 1 core is enough
+- **Memory**: 512MB (1GB recommended)
+- **Disk**: 30GB free
+- **Network**: must reach the Anthropic API (a US-region machine is recommended)
+- **Recommendation**: 2 cores / 4GB is plenty; for speed, avoid running through an extra proxy and let the server connect directly
+- **Experience**: overseas hosts from Alibaba Cloud and Tencent Cloud have been found to be blocked by Cloudflare and cannot reach the Claude API directly
+
+### Software
+
+- **Node.js** 18 or later
+- **Redis** 6 or later
+- **OS**: Linux recommended
+
+### Cost estimate
+
+- **Server**: a small cloud VPS, roughly $5-10 per month
+- **Claude subscription**: depends on how you split it
+- **Other**: a domain (optional)
+
+---
+
+## 🚀 Script deployment (recommended)
+
+The management script gives you a one-command deployment that handles all dependencies and configuration.
+
+### Quick install
 
 ```bash
 curl -fsSL https://pincc.ai/manage.sh -o manage.sh && chmod +x manage.sh && ./manage.sh install
 ```
 
-### 脚本功能
+> The hosted script installs the upstream (Chinese) release. To install this English fork, use [manual deployment](#-manual-deployment) or [Docker](#-docker-deployment), or run `scripts/manage.sh` from this repository.
 
-- ✅ **一键安装**: 自动检测系统环境，安装 Node.js 18+、Redis 等依赖
-- ✅ **交互式配置**: 友好的配置向导，设置端口、Redis 连接等
-- ✅ **自动启动**: 安装完成后自动启动服务并显示访问地址
-- ✅ **便捷管理**: 通过 `crs` 命令随时管理服务状态
+### What the script does
 
-### 管理命令
+- ✅ **One-command install**: detects your system and installs Node.js 18+, Redis and other dependencies
+- ✅ **Interactive setup**: a friendly wizard for port, Redis connection, etc.
+- ✅ **Auto start**: starts the service after installation and shows the access addresses
+- ✅ **Easy management**: manage the service at any time with the `crs` command
+
+### Management commands
 
 ```bash
-crs install   # 安装服务
-crs start     # 启动服务
-crs stop      # 停止服务
-crs restart   # 重启服务
-crs status    # 查看状态
-crs update    # 更新服务
-crs uninstall # 卸载服务
+crs install   # Install service
+crs start     # Start service
+crs stop      # Stop service
+crs restart   # Restart service
+crs status    # View status
+crs update    # Update service
+crs uninstall # Uninstall service
 ```
 
-### 安装示例
+### Install example
 
 ```bash
 $ crs install
 
-# 会依次询问：
-安装目录 (默认: ~/claude-relay-service):
-服务端口 (默认: 3000): 8080
-Redis 地址 (默认: localhost):
-Redis 端口 (默认: 6379):
-Redis 密码 (默认: 无密码):
+# You will be asked, in order:
+Install directory (default: ~/claude-relay-service):
+Service port (default: 3000): 8080
+Redis host (default: localhost):
+Redis port (default: 6379):
+Redis password (default: none):
 
-# 安装完成后自动启动并显示：
-服务已成功安装并启动！
+# After installation it starts automatically and shows:
+Service installed and started successfully!
 
-访问地址：
-  本地 Web: http://localhost:8080/web
-  公网 Web: http://YOUR_IP:8080/web
+Address:
+  Local Web: http://localhost:8080/web
+  Public Web: http://YOUR_IP:8080/web
 
-管理员账号信息已保存到: data/init.json
+Admin account info saved to: data/init.json
 ```
 
-### 系统要求
+### Supported systems
 
-- 支持系统: Ubuntu/Debian、CentOS/RedHat、Arch Linux、macOS
-- 自动安装 Node.js 18+ 和 Redis
-- Redis 使用系统默认位置，数据独立于应用
+- Ubuntu/Debian, CentOS/RedHat, Arch Linux, macOS
+- Installs Node.js 18+ and Redis automatically
+- Redis uses the system default location; data is independent of the app
 
 ---
 
-## 📦 手动部署
+## 📦 Manual deployment
 
-### 第一步：环境准备
+### Step 1: Prepare the environment
 
-**Ubuntu/Debian用户：**
+**Ubuntu/Debian:**
 
 ```bash
-# 安装Node.js
+# Install Node.js
 curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
 sudo apt-get install -y nodejs
 
-# 安装Redis
+# Install Redis
 sudo apt update
 sudo apt install redis-server
 sudo systemctl start redis-server
 ```
 
-**CentOS/RHEL用户：**
+**CentOS/RHEL:**
 
 ```bash
-# 安装Node.js
+# Install Node.js
 curl -fsSL https://rpm.nodesource.com/setup_18.x | sudo bash -
 sudo yum install -y nodejs
 
-# 安装Redis
+# Install Redis
 sudo yum install redis
 sudo systemctl start redis
 ```
 
-### 第二步：下载和配置
+### Step 2: Download and configure
 
 ```bash
-# 下载项目
-git clone https://github.com/Wei-Shaw//claude-relay-service.git
-cd claude-relay-service
+# Download the project
+git clone https://github.com/GHCANX/claude-relay-service-english.git
+cd claude-relay-service-english
 
-# 安装依赖
+# Install dependencies
 npm install
 
-# 复制配置文件（重要！）
+# Copy config files (important!)
 cp config/config.example.js config/config.js
 cp .env.example .env
 ```
 
-### 第三步：配置文件设置
+### Step 3: Edit the config files
 
-**编辑 `.env` 文件：**
+**Edit `.env`:**
 
 ```bash
-# 这两个密钥随便生成，但要记住
-JWT_SECRET=你的超级秘密密钥
-ENCRYPTION_KEY=32位的加密密钥随便写
+# Generate these two secrets however you like, but keep them safe
+JWT_SECRET=your-super-secret-key
+ENCRYPTION_KEY=any-32-character-encryption-key
 
-# Redis配置
+# Redis
 REDIS_HOST=localhost
 REDIS_PORT=6379
 REDIS_PASSWORD=
 
 ```
 
-**编辑 `config/config.js` 文件：**
+**Edit `config/config.js`:**
 
 ```javascript
 module.exports = {
   server: {
-    port: 3000, // 服务端口，可以改
-    host: '0.0.0.0' // 不用改
+    port: 3000, // Service port, can be changed
+    host: '0.0.0.0' // No need to change
   },
   redis: {
-    host: '127.0.0.1', // Redis地址
-    port: 6379 // Redis端口
+    host: '127.0.0.1', // Redis host
+    port: 6379 // Redis port
   }
-  // 其他配置保持默认就行
+  // Leave everything else at the defaults
 }
 ```
 
-### 第四步：安装前端依赖并构建
+### Step 4: Install and build the frontend
 
 ```bash
-# 安装前端依赖
+# Install frontend dependencies
 npm run install:web
 
-# 构建前端（生成 dist 目录）
+# Build the frontend (creates the dist directory)
 npm run build:web
 ```
 
-### 第五步：启动服务
+### Step 5: Start the service
 
 ```bash
-# 初始化
-npm run setup # 会随机生成后台账号密码信息，存储在 data/init.json
-# 或者通过环境变量预设管理员凭据：
+# Initialize
+npm run setup # Generates a random admin username/password, stored in data/init.json
+# Or preset admin credentials via environment variables:
 # export ADMIN_USERNAME=cr_admin_custom
 # export ADMIN_PASSWORD=your-secure-password
 
-# 启动服务
-npm run service:start:daemon   # 后台运行
+# Start the service
+npm run service:start:daemon   # Run in background
 
-# 查看状态
+# Check status
 npm run service:status
 ```
 
 ---
 
-## 🐳 Docker 部署
+## 🐳 Docker deployment
 
-### Docker compose
+### Prebuilt English image
 
-#### 第一步：下载构建docker-compose.yml文件的脚本并执行
+This fork publishes an image to the GitHub Container Registry on every push to `main`:
+
+```bash
+docker pull ghcr.io/ghcanx/claude-relay-service-english:latest
+```
+
+In your `docker-compose.yml`, set the app service's image to it:
+
+```yaml
+services:
+  claude-relay:
+    image: ghcr.io/ghcanx/claude-relay-service-english:latest
+```
+
+Switching an existing upstream deployment to this image keeps all accounts and keys, as long as you keep the same Redis data, `data/` directory, `JWT_SECRET` and `ENCRYPTION_KEY`:
+
+```bash
+docker compose pull claude-relay && docker compose up -d claude-relay
+```
+
+### Docker Compose
+
+#### Step 1: Download and run the script that generates docker-compose.yml
+
 ```bash
 curl -fsSL https://pincc.ai/crs-compose.sh -o crs-compose.sh && chmod +x crs-compose.sh && ./crs-compose.sh
 ```
 
-#### 第二步：启动
+The generated file uses the upstream image; change `image:` as shown above to run the English version.
+
+#### Step 2: Start
+
 ```bash
 docker-compose up -d
 ```
 
-### Docker Compose 配置
+### What docker-compose.yml includes
 
-docker-compose.yml 已包含：
+- ✅ Automatic admin account initialization
+- ✅ Data persistence (logs and data directories mounted automatically)
+- ✅ Redis database
+- ✅ Health checks
+- ✅ Automatic restart
 
-- ✅ 自动初始化管理员账号
-- ✅ 数据持久化（logs和data目录自动挂载）
-- ✅ Redis数据库
-- ✅ 健康检查
-- ✅ 自动重启
+### Environment variables
 
-### 环境变量说明
+#### Required
 
-#### 必填项
+- `JWT_SECRET`: JWT secret, at least 32 characters
+- `ENCRYPTION_KEY`: encryption key, must be exactly 32 characters
 
-- `JWT_SECRET`: JWT密钥，至少32个字符
-- `ENCRYPTION_KEY`: 加密密钥，必须是32个字符
+#### Optional
 
-#### 可选项
+- `ADMIN_USERNAME`: admin username (generated automatically if not set)
+- `ADMIN_PASSWORD`: admin password (generated automatically if not set)
+- `LOG_LEVEL`: log level (default: info)
+- See `.env.example` for more options
 
-- `ADMIN_USERNAME`: 管理员用户名（不设置则自动生成）
-- `ADMIN_PASSWORD`: 管理员密码（不设置则自动生成）
-- `LOG_LEVEL`: 日志级别（默认：info）
-- 更多配置项请参考 `.env.example` 文件
+### Getting the admin credentials
 
-### 管理员凭据获取方式
-
-1. **查看容器日志**
+1. **Check the container logs**
 
    ```bash
    docker logs claude-relay-service
    ```
 
-2. **查看挂载的文件**
+2. **Check the mounted file**
 
    ```bash
    cat ./data/init.json
    ```
 
-3. **使用环境变量预设**
+3. **Preset them with environment variables**
    ```bash
-   # 在 .env 文件中设置
+   # In the .env file
    ADMIN_USERNAME=cr_admin_custom
    ADMIN_PASSWORD=your-secure-password
    ```
 
 ---
 
-## 🎮 开始使用
+## 🎮 Getting started
 
-### 1. 打开管理界面
+### 1. Open the admin panel
 
-浏览器访问：`http://你的服务器IP:3000/web`
+In your browser: `http://your-server-ip:3000/web`
 
-管理员账号：
+Admin account:
 
-- 自动生成：查看 data/init.json
-- 环境变量预设：通过 ADMIN_USERNAME 和 ADMIN_PASSWORD 设置
-- Docker 部署：查看容器日志 `docker logs claude-relay-service`
+- Auto-generated: see data/init.json
+- Preset via environment variables: ADMIN_USERNAME and ADMIN_PASSWORD
+- Docker deployment: see the container logs `docker logs claude-relay-service`
 
-### 2. 添加Claude账户
+### 2. Add a Claude account
 
-这一步比较关键，需要OAuth授权：
+This step is the important one and requires OAuth authorization:
 
-1. 点击「Claude账户」标签
-2. 如果你担心多个账号共用1个IP怕被封禁，可以选择设置静态代理IP（可选）
-3. 点击「添加账户」
-4. 点击「生成授权链接」，会打开一个新页面
-5. 在新页面完成Claude登录和授权
-6. 复制返回的Authorization Code
-7. 粘贴到页面完成添加
+1. Open the Accounts tab
+2. If you worry about several accounts sharing one IP and getting banned, you can set a static proxy IP (optional)
+3. Click "Add account"
+4. Click "Generate authorization link"; a new page opens
+5. Sign in to Claude and authorize on the new page
+6. Copy the returned Authorization Code
+7. Paste it back into the form to finish
 
-**注意**: 如果你在国内，这一步可能需要科学上网。
+**Note**: if you are in a region where Claude is blocked, this step may require a VPN.
 
-### 2.1 临时暂停（503/5xx）与账号级 TTL 覆盖
+### 2.1 Temporary pause (503/5xx) and per-account TTL overrides
 
-系统会在上游异常时临时暂停账号路由，默认由全局配置控制（见 `.env.example`）：
+When upstream errors occur, the system temporarily stops routing to the account. The defaults come from global settings (see `.env.example`):
 
 - `UPSTREAM_ERROR_503_TTL_SECONDS`
 - `UPSTREAM_ERROR_5XX_TTL_SECONDS`
@@ -370,72 +399,71 @@ docker-compose.yml 已包含：
 - `UPSTREAM_ERROR_AUTH_TTL_SECONDS`
 - `UPSTREAM_ERROR_TIMEOUT_TTL_SECONDS`
 
-在管理后台编辑 **Claude 官方 OAuth 账号** 时，可做账号级覆盖：
+When editing an **official Claude OAuth account** in the admin panel you can override these per account:
 
-- `禁用该账号临时冷却`：该账号不再因 503/5xx 进入临时暂停
-- `503 冷却秒数`：留空=跟随全局，`0`=关闭该账号 503 冷却
-- `5xx 冷却秒数`：留空=跟随全局，`0`=关闭该账号 5xx 冷却
+- `Disable temporary cooldown for this account`: the account no longer pauses on 503/5xx
+- `503 cooldown seconds`: blank = follow global, `0` = disable 503 cooldown for this account
+- `5xx cooldown seconds`: blank = follow global, `0` = disable 5xx cooldown for this account
 
-优先级从高到低：
+Priority, highest first:
 
-1. 账号级“禁用临时冷却”
-2. 账号级 503/5xx 冷却秒数
-3. 代码调用时传入的自定义 TTL（若有）
-4. 全局环境变量默认值
+1. Per-account "disable temporary cooldown"
+2. Per-account 503/5xx cooldown seconds
+3. A custom TTL passed in by the calling code (if any)
+4. Global environment variable defaults
 
-账户列表会显示“不可路由原因”，包含错误类型、HTTP 状态码、内部冷却总时长、剩余时间和预计恢复时间；点击 `重置状态` 可清除异常状态并恢复参与路由。
+The account list shows an "Unroutable reason" with the error type, HTTP status code, total internal cooldown, remaining time and expected recovery time; click `Reset status` to clear the error state and put the account back into routing.
 
-### 3. 创建API Key
+### 3. Create an API Key
 
-给每个使用者分配一个Key：
+Give each user their own Key:
 
-1. 点击「API Keys」标签
-2. 点击「创建新Key」
-3. 给Key起个名字，比如「张三的Key」
-4. 设置使用限制（可选）：
-   - **速率限制**: 限制每个时间窗口的请求次数和Token使用量
-   - **并发限制**: 限制同时处理的请求数
-   - **模型限制**: 限制可访问的模型列表
-   - **客户端限制**: 限制只允许特定客户端使用（如ClaudeCode、Gemini-CLI等）
-5. 保存，记下生成的Key
+1. Open the API Keys tab
+2. Click "Create new Key"
+3. Give the Key a name, e.g. "Alice's Key"
+4. Set usage limits (optional):
+   - **Rate limit**: limit requests and tokens per time window
+   - **Concurrency limit**: limit how many requests run at the same time
+   - **Model restriction**: limit which models can be used
+   - **Client restriction**: only allow specific clients (e.g. ClaudeCode, Gemini-CLI)
+5. Save and note down the generated Key
 
-### 4. 开始使用 Claude Code 和 Gemini CLI
+### 4. Use Claude Code and Gemini CLI
 
-现在你可以用自己的服务替换官方API了：
+You can now replace the official API with your own service:
 
-**Claude Code 设置环境变量：**
+**Claude Code environment variables:**
 
+**Using the standard Claude account pool**
 
-**使用标准 Claude 账号池**
-
-默认使用标准 Claude 账号池：
+The standard Claude account pool is used by default:
 
 ```bash
-export ANTHROPIC_BASE_URL="http://127.0.0.1:3000/api/" # 根据实际填写你服务器的ip地址或者域名
-export ANTHROPIC_AUTH_TOKEN="后台创建的API密钥"
+export ANTHROPIC_BASE_URL="http://127.0.0.1:3000/api/" # Use your server IP or domain
+export ANTHROPIC_AUTH_TOKEN="API key created in the admin panel"
 ```
 
-**使用 Antigravity 账户池**
+**Using the Antigravity account pool**
 
-适用于通过 Antigravity 渠道使用 Claude 模型（如 `claude-opus-4-5` 等）。
+For using Claude models (e.g. `claude-opus-4-5`) through the Antigravity channel.
 
 ```bash
-# 1. 设置 Base URL 为 Antigravity 专用路径
+# 1. Set the Base URL to the Antigravity path
 export ANTHROPIC_BASE_URL="http://127.0.0.1:3000/antigravity/api/"
 
-# 2. 设置 API Key（在后台创建，权限需包含 'all' 或 'gemini'）
-export ANTHROPIC_AUTH_TOKEN="后台创建的API密钥"
+# 2. Set the API Key (created in the admin panel; permissions must include 'all' or 'gemini')
+export ANTHROPIC_AUTH_TOKEN="API key created in the admin panel"
 
-# 3. 指定模型名称（直接使用短名，无需前缀！）
+# 3. Specify the model name (use the short name directly, no prefix!)
 export ANTHROPIC_MODEL="claude-opus-4-5"
 
-# 4. 启动
+# 4. Start
 claude
 ```
 
-**VSCode Claude 插件配置：**
+**VSCode Claude extension:**
 
-如果使用 VSCode 的 Claude 插件，需要在 `~/.claude/config.json` 文件中配置：
+If you use the Claude extension for VSCode, configure `~/.claude/config.json`:
 
 ```json
 {
@@ -443,52 +471,51 @@ claude
 }
 ```
 
-如果该文件不存在，请手动创建。Windows 用户路径为 `C:\Users\你的用户名\.claude\config.json`。
+Create the file manually if it doesn't exist. On Windows the path is `C:\Users\your-username\.claude\config.json`.
 
-> 💡 **IntelliJ IDEA 用户推荐**：[Claude Code Plus](https://github.com/touwaeriol/claude-code-plus) - 将 Claude Code 直接集成到 IDE，支持代码理解、文件读写、命令执行。插件市场搜索 `Claude Code Plus` 即可安装。
+> 💡 **For IntelliJ IDEA users**: [Claude Code Plus](https://github.com/touwaeriol/claude-code-plus) integrates Claude Code directly into the IDE with code understanding, file reading/writing and command execution. Search for `Claude Code Plus` in the plugin marketplace.
 
-**Gemini CLI 设置环境变量：**
+**Gemini CLI environment variables:**
 
-**方式一（推荐）：通过 Gemini Assist API 方式访问**
+**Option 1 (recommended): via the Gemini Code Assist API**
 
 ```bash
-CODE_ASSIST_ENDPOINT="http://127.0.0.1:3000/gemini"  # 根据实际填写你服务器的ip地址或者域名
-GOOGLE_CLOUD_ACCESS_TOKEN="后台创建的API密钥"
+CODE_ASSIST_ENDPOINT="http://127.0.0.1:3000/gemini"  # Use your server IP or domain
+GOOGLE_CLOUD_ACCESS_TOKEN="API key created in the admin panel"
 GOOGLE_GENAI_USE_GCA="true"
-GEMINI_MODEL="gemini-2.5-pro" # 如果你有gemini3权限可以填： gemini-3-pro-preview
+GEMINI_MODEL="gemini-2.5-pro" # If you have Gemini 3 access: gemini-3-pro-preview
 ```
 
-> **认证**：只能选 ```Login with Google``` 进行认证，如果跳 Google请删除 ```~/.gemini/settings.json``` 后再尝试启动```gemini```。  
-> **注意**：gemini-cli 控制台会提示 `Failed to fetch user info: 401 Unauthorized`，但使用不受任何影响。  
+> **Authentication**: you must choose ```Login with Google```. If it redirects to Google, delete ```~/.gemini/settings.json``` and start ```gemini``` again.  
+> **Note**: the gemini-cli console shows `Failed to fetch user info: 401 Unauthorized`, but this does not affect usage.  
 
-**方式二：通过 Gemini API 方式访问**
-
+**Option 2: via the Gemini API**
 
 ```bash
-GOOGLE_GEMINI_BASE_URL="http://127.0.0.1:3000/gemini"  # 根据实际填写你服务器的ip地址或者域名
-GEMINI_API_KEY="后台创建的API密钥"
-GEMINI_MODEL="gemini-2.5-pro" # 如果你有gemini3权限可以填： gemini-3-pro-preview
+GOOGLE_GEMINI_BASE_URL="http://127.0.0.1:3000/gemini"  # Use your server IP or domain
+GEMINI_API_KEY="API key created in the admin panel"
+GEMINI_MODEL="gemini-2.5-pro" # If you have Gemini 3 access: gemini-3-pro-preview
 ```
 
-> **认证**：只能选 ```Use Gemini API Key``` 进行认证，如果提示 ```Enter Gemini API Key``` 请直接留空按回车。如果一打开就跳 Google请删除 ```~/.gemini/settings.json``` 后再尝试启动```gemini```。
+> **Authentication**: you must choose ```Use Gemini API Key```. If prompted for ```Enter Gemini API Key```, leave it blank and press Enter. If it redirects to Google on launch, delete ```~/.gemini/settings.json``` and start ```gemini``` again.
 
-> 💡 **进阶用法**：想在 Claude Code 中直接使用 Gemini 3 模型？请参考 [Claude Code 调用 Gemini 3 模型指南](docs/claude-code-gemini3-guide/README.md)
+> 💡 **Advanced**: want to use Gemini 3 models directly in Claude Code? See the [guide to calling Gemini 3 from Claude Code](docs/claude-code-gemini3-guide/README.md)
 
-**使用 Claude Code：**
+**Use Claude Code:**
 
 ```bash
 claude
 ```
 
-**使用 Gemini CLI：**
+**Use Gemini CLI:**
 
 ```bash
-gemini  # 或其他 Gemini CLI 命令
+gemini  # or any other Gemini CLI command
 ```
 
-**Codex 配置：**
+**Codex configuration:**
 
-在 `~/.codex/config.toml` 文件**开头**添加以下配置：
+Add the following at the **start** of `~/.codex/config.toml`:
 
 ```toml
 model_provider = "crs"
@@ -499,24 +526,24 @@ preferred_auth_method = "apikey"
 
 [model_providers.crs]
 name = "crs"
-base_url = "http://127.0.0.1:3000/openai"  # 根据实际填写你服务器的ip地址或者域名
+base_url = "http://127.0.0.1:3000/openai"  # Use your server IP or domain
 wire_api = "responses"
 requires_openai_auth = true
 ```
 
-在 `~/.codex/auth.json` 文件中配置API密钥为 null：
+Set the API key in `~/.codex/auth.json`:
 
 ```json
 {
-    "OPENAI_API_KEY": "后台创建的API密钥"  
+    "OPENAI_API_KEY": "API key created in the admin panel"
 }
 ```
 
-> ⚠️ 在通过 Nginx 反向代理 CRS 服务并使用 Codex CLI 时，需要在 http 块中添加 underscores_in_headers on;。因为 Nginx 默认会移除带下划线的请求头（如 session_id），一旦该头被丢弃，多账号环境下的粘性会话功能将失效。
+> ⚠️ When running CRS behind an Nginx reverse proxy and using Codex CLI, add `underscores_in_headers on;` to the http block. Nginx drops headers containing underscores (such as session_id) by default, and without that header sticky sessions stop working with multiple accounts.
 
-**Droid CLI 配置：**
+**Droid CLI configuration:**
 
-Droid CLI 读取 `~/.factory/config.json`。可以在该文件中添加自定义模型以指向本服务的新端点：
+Droid CLI reads `~/.factory/config.json`. Add custom models there that point to this service's endpoints:
 
 ```json
 {
@@ -525,7 +552,7 @@ Droid CLI 读取 `~/.factory/config.json`。可以在该文件中添加自定义
       "model_display_name": "Opus 4.5 [crs]",
       "model": "claude-opus-4-5-20251101",
       "base_url": "http://127.0.0.1:3000/droid/claude",
-      "api_key": "后台创建的API密钥",
+      "api_key": "API key created in the admin panel",
       "provider": "anthropic",
       "max_tokens": 64000
     },
@@ -533,7 +560,7 @@ Droid CLI 读取 `~/.factory/config.json`。可以在该文件中添加自定义
       "model_display_name": "GPT5.5 [crs]",
       "model": "gpt-5.5",
       "base_url": "http://127.0.0.1:3000/droid/openai",
-      "api_key": "后台创建的API密钥",
+      "api_key": "API key created in the admin panel",
       "provider": "openai",
       "max_tokens": 16384
     },
@@ -541,7 +568,7 @@ Droid CLI 读取 `~/.factory/config.json`。可以在该文件中添加自定义
       "model_display_name": "Gemini-3-Pro [crs]",
       "model": "gemini-3-pro-preview",
       "base_url": "http://127.0.0.1:3000/droid/comm/v1/",
-      "api_key": "后台创建的API密钥",
+      "api_key": "API key created in the admin panel",
       "provider": "generic-chat-completion-api",
       "max_tokens": 65535
     },
@@ -549,7 +576,7 @@ Droid CLI 读取 `~/.factory/config.json`。可以在该文件中添加自定义
       "model_display_name": "GLM-4.6 [crs]",
       "model": "glm-4.6",
       "base_url": "http://127.0.0.1:3000/droid/comm/v1/",
-      "api_key": "后台创建的API密钥",
+      "api_key": "API key created in the admin panel",
       "provider": "generic-chat-completion-api",
       "max_tokens": 202800
     }
@@ -557,232 +584,230 @@ Droid CLI 读取 `~/.factory/config.json`。可以在该文件中添加自定义
 }
 ```
 
-> 💡 将示例中的 `http://127.0.0.1:3000` 替换为你的服务域名或公网地址，并写入后台生成的 API 密钥（cr_ 开头）。
+> 💡 Replace `http://127.0.0.1:3000` in the examples with your service domain or public address, and use the API key generated in the admin panel (starts with cr_).
 
-### 5. 第三方工具API接入
+### 5. Third-party tool integration
 
-本服务支持多种API端点格式，方便接入不同的第三方工具（如Cherry Studio等）。
+The service supports several API endpoint formats so that different third-party tools (such as Cherry Studio) can connect.
 
-#### Cherry Studio 接入示例
+#### Cherry Studio example
 
-Cherry Studio支持多种AI服务的接入，下面是不同账号类型的详细配置：
+Cherry Studio supports many AI services. Configuration for each account type:
 
-**1. Claude账号接入：**
+**1. Claude accounts:**
 
 ```
-# API地址
-http://你的服务器:3000/claude
+# API address
+http://your-server:3000/claude
 
-# 模型ID示例
+# Example model IDs
 claude-sonnet-4-5-20250929 # Claude Sonnet 4.5
 claude-opus-4-20250514     # Claude Opus 4
 ```
 
-配置步骤：
-- 供应商类型选择"Anthropic"
-- API地址填入：`http://你的服务器:3000/claude`
-- API Key填入：后台创建的API密钥（cr_开头）
+Steps:
+- Provider type: "Anthropic"
+- API address: `http://your-server:3000/claude`
+- API Key: the API key created in the admin panel (starts with cr_)
 
-**2. Gemini账号接入：**
+**2. Gemini accounts:**
 
 ```
-# API地址
-http://你的服务器:3000/gemini
+# API address
+http://your-server:3000/gemini
 
-# 模型ID示例
+# Example model ID
 gemini-2.5-pro             # Gemini 2.5 Pro
 ```
 
-配置步骤：
-- 供应商类型选择"Gemini"
-- API地址填入：`http://你的服务器:3000/gemini`
-- API Key填入：后台创建的API密钥（cr_开头）
+Steps:
+- Provider type: "Gemini"
+- API address: `http://your-server:3000/gemini`
+- API Key: the API key created in the admin panel (starts with cr_)
 
-**3. Codex接入：**
+**3. Codex:**
 
 ```
-# API地址
-http://你的服务器:3000/openai
+# API address
+http://your-server:3000/openai
 
-# 模型ID（固定）
-gpt-5                      # Codex使用固定模型ID
+# Model ID (fixed)
+gpt-5                      # Codex uses a fixed model ID
 ```
 
-配置步骤：
-- 供应商类型选择"Openai-Response"
-- API地址填入：`http://你的服务器:3000/openai`
-- API Key填入：后台创建的API密钥（cr_开头）
-- **重要**：Codex只支持Openai-Response标准
+Steps:
+- Provider type: "Openai-Response"
+- API address: `http://your-server:3000/openai`
+- API Key: the API key created in the admin panel (starts with cr_)
+- **Important**: Codex only supports the Openai-Response standard
 
+**Cherry Studio address format notes:**
 
-**Cherry Studio 地址格式重要说明：**
+- ✅ **Recommended**: `http://your-server:3000/claude` (no trailing `/`, Cherry Studio adds v1 automatically)
+- ✅ **Equivalent**: `http://your-server:3000/claude/v1/` (v1 specified manually, with trailing `/`)
+- 💡 **Note**: these two formats are fully equivalent in Cherry Studio
+- ❌ **Wrong**: `http://your-server:3000/claude/` (a bare trailing `/` makes Cherry Studio drop the v1 version)
 
-- ✅ **推荐格式**：`http://你的服务器:3000/claude`（不加结尾 `/`，让 Cherry Studio 自动加上 v1）
-- ✅ **等效格式**：`http://你的服务器:3000/claude/v1/`（手动指定 v1 并加结尾 `/`）
-- 💡 **说明**：这两种格式在 Cherry Studio 中是完全等效的
-- ❌ **错误格式**：`http://你的服务器:3000/claude/`（单独的 `/` 结尾会被 Cherry Studio 忽略 v1 版本）
+#### Other third-party tools
 
-#### 其他第三方工具接入
+**Key points:**
 
-**接入要点：**
+- All account types use the same API key (created centrally in the admin panel)
+- The account type is chosen automatically from the route prefix
+- `/claude/` - Claude account pool
+- `/antigravity/api/` - Antigravity account pool (recommended for Claude Code)
+- `/droid/claude/` - Droid-type Claude account pool (recommended only for API calls or Droid CLI)
+- `/gemini/` - Gemini account pool
+- `/openai/` - Codex accounts (Openai-Response format only)
+- `/droid/openai/` - Droid-type OpenAI-compatible account pool (recommended only for API calls or Droid CLI)
+- All standard API endpoints are supported (messages, models, etc.)
 
-- 所有账号类型都使用相同的API密钥（在后台统一创建）
-- 根据不同的路由前缀自动识别账号类型
-- `/claude/` - 使用Claude账号池
-- `/antigravity/api/` - 使用Antigravity账号池（推荐用于Claude Code）
-- `/droid/claude/` - 使用Droid类型Claude账号池（只建议api调用或Droid Cli中使用）
-- `/gemini/` - 使用Gemini账号池
-- `/openai/` - 使用Codex账号（只支持Openai-Response格式）
-- `/droid/openai/` - 使用Droid类型OpenAI兼容账号池（只建议api调用或Droid Cli中使用）
-- 支持所有标准API端点（messages、models等）
+**Important:**
 
-**重要说明：**
-
-- 确保在后台已添加对应类型的账号（Claude/Gemini/Codex）
-- API密钥可以通用，系统会根据路由自动选择账号类型
-- 建议为不同用户创建不同的API密钥便于使用统计
+- Make sure accounts of the matching type (Claude/Gemini/Codex) are added in the admin panel
+- API keys work across types; the system picks the account type from the route
+- Create separate API keys for different users to make usage statistics easier
 
 ---
 
-## 🔧 日常维护
+## 🔧 Maintenance
 
-### 服务管理
+### Service management
 
 ```bash
-# 查看服务状态
+# View service status
 npm run service:status
 
-# 查看日志
+# View logs
 npm run service:logs
 
-# 重启服务
+# Restart service
 npm run service:restart:daemon
 
-# 停止服务
+# Stop service
 npm run service:stop
 ```
 
-### 监控使用情况
+### Monitoring usage
 
-- **Web界面**: `http://你的域名:3000/web` - 查看使用统计
-- **健康检查**: `http://你的域名:3000/health` - 确认服务正常
-- **日志文件**: `logs/` 目录下的各种日志文件
+- **Web UI**: `http://your-domain:3000/web` - view usage statistics
+- **Health check**: `http://your-domain:3000/health` - confirm the service is up
+- **Log files**: the various log files under `logs/`
 
-### 升级指南
+### Upgrading
 
-当有新版本发布时，按照以下步骤升级服务：
+When a new version is released, upgrade as follows:
 
 ```bash
-# 1. 进入项目目录
-cd claude-relay-service
+# 1. Go to the project directory
+cd claude-relay-service-english
 
-# 2. 拉取最新代码
+# 2. Pull the latest code
 git pull origin main
 
-# 如果遇到 package-lock.json 冲突，使用远程版本
+# If package-lock.json conflicts, use the remote version
 git checkout --theirs package-lock.json
 git add package-lock.json
 
-# 3. 安装新的依赖（如果有）
+# 3. Install new dependencies (if any)
 npm install
 
-# 4. 安装并构建前端
+# 4. Install and build the frontend
 npm run install:web
 npm run build:web
 
-# 5. 重启服务
+# 5. Restart the service
 npm run service:restart:daemon
 
-# 6. 检查服务状态
+# 6. Check service status
 npm run service:status
 ```
 
-**注意事项：**
+**Notes:**
 
-- 升级前建议备份重要配置文件（.env, config/config.js）
-- 查看更新日志了解是否有破坏性变更
-- 如果有数据库结构变更，会自动迁移
+- Back up important config files (.env, config/config.js) before upgrading
+- Check the changelog for breaking changes
+- Database structure changes are migrated automatically
 
 ---
 
-## 🔒 客户端限制功能
+## 🔒 Client restrictions
 
-### 功能说明
+### Overview
 
-客户端限制功能允许你控制每个API Key可以被哪些客户端使用，通过User-Agent识别客户端，提高API的安全性。
+Client restrictions let you control which clients can use each API Key. Clients are identified by User-Agent, which improves API security.
 
-### 使用方法
+### Usage
 
-1. **在创建或编辑API Key时启用客户端限制**：
-   - 勾选"启用客户端限制"
-   - 选择允许的客户端（支持多选）
+1. **Enable client restriction when creating or editing an API Key**:
+   - Check "Enable client restriction"
+   - Select the allowed clients (multiple selection supported)
 
-2. **预定义客户端**：
-   - **ClaudeCode**: 官方Claude CLI（匹配 `claude-cli/x.x.x (external, cli)` 格式）
-   - **Gemini-CLI**: Gemini命令行工具（匹配 `GeminiCLI/vx.x.x (platform; arch)` 格式）
+2. **Predefined clients**:
+   - **ClaudeCode**: the official Claude CLI (matches `claude-cli/x.x.x (external, cli)`)
+   - **Gemini-CLI**: the Gemini command-line tool (matches `GeminiCLI/vx.x.x (platform; arch)`)
 
-3. **调试和诊断**：
-   - 系统会在日志中记录所有请求的User-Agent
-   - 客户端验证失败时会返回403错误并记录详细信息
-   - 通过日志可以查看实际的User-Agent格式，方便配置自定义客户端
+3. **Debugging and diagnostics**:
+   - The system logs the User-Agent of every request
+   - Failed client checks return a 403 error and log the details
+   - Use the logs to see the actual User-Agent format when configuring custom clients
 
+### Log examples
 
-### 日志示例
-
-认证成功时的日志：
+Successful authentication:
 
 ```
-🔓 Authenticated request from key: 测试Key (key-id) in 5ms
+🔓 Authenticated request from key: Test Key (key-id) in 5ms
    User-Agent: "claude-cli/1.0.58 (external, cli)"
 ```
 
-客户端限制检查日志：
+Client restriction check:
 
 ```
-🔍 Checking client restriction for key: key-id (测试Key)
+🔍 Checking client restriction for key: key-id (Test Key)
    User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
    Allowed clients: claude_code, gemini_cli
-🚫 Client restriction failed for key: key-id (测试Key) from 127.0.0.1, User-Agent: Mozilla/5.0...
+🚫 Client restriction failed for key: key-id (Test Key) from 127.0.0.1, User-Agent: Mozilla/5.0...
 ```
 
-### 常见问题处理
+### Troubleshooting
 
-**Redis连不上？**
+**Can't connect to Redis?**
 
 ```bash
-# 检查Redis是否启动
+# Check that Redis is running
 redis-cli ping
 
-# 应该返回 PONG
+# Should return PONG
 ```
 
-**OAuth授权失败？**
+**OAuth authorization fails?**
 
-- 检查代理设置是否正确
-- 确保能正常访问 claude.ai
-- 清除浏览器缓存重试
+- Check that the proxy settings are correct
+- Make sure you can reach claude.ai
+- Clear the browser cache and retry
 
-**API请求失败？**
+**API requests fail?**
 
-- 检查API Key是否正确
-- 查看日志文件找错误信息
-- 确认Claude账户状态正常
-
----
-
-## 🛠️ 进阶
-
-### 反向代理部署指南
-
-在生产环境中，建议通过反向代理进行连接，以便使用自动 HTTPS、安全头部和性能优化。下面提供两种常用方案： **Caddy** 和 **Nginx Proxy Manager (NPM)**。
+- Check that the API Key is correct
+- Look in the log files for error messages
+- Confirm the Claude account status is normal
 
 ---
 
-## Caddy 方案
+## 🛠️ Advanced
 
-Caddy 是一款自动管理 HTTPS 证书的 Web 服务器，配置简单、性能优秀，很适合不需要 Docker 环境的部署方案。
+### Reverse proxy deployment
 
-**1. 安装 Caddy**
+In production, put the service behind a reverse proxy for automatic HTTPS, security headers and performance tuning. Two common options are shown below: **Caddy** and **Nginx Proxy Manager (NPM)**.
+
+---
+
+## Caddy
+
+Caddy is a web server that manages HTTPS certificates automatically. It is simple to configure, performs well, and suits deployments without Docker.
+
+**1. Install Caddy**
 
 ```bash
 # Ubuntu/Debian
@@ -798,23 +823,23 @@ sudo yum copr enable @caddy/caddy
 sudo yum install caddy
 ```
 
-**2. Caddy 配置**
+**2. Configure Caddy**
 
-编辑 `/etc/caddy/Caddyfile` ：
+Edit `/etc/caddy/Caddyfile`:
 
 ```caddy
 your-domain.com {
-    # 反向代理到本地服务
+    # Reverse proxy to the local service
     reverse_proxy 127.0.0.1:3000 {
-        # 支持流式响应或 SSE
+        # Support streaming responses / SSE
         flush_interval -1
 
-        # 传递真实 IP
+        # Pass the real client IP
         header_up X-Real-IP {remote_host}
         header_up X-Forwarded-For {remote_host}
         header_up X-Forwarded-Proto {scheme}
 
-        # 长读/写超时配置
+        # Long read/write timeouts
         transport http {
             read_timeout 300s
             write_timeout 300s
@@ -822,7 +847,7 @@ your-domain.com {
         }
     }
 
-    # 安全头部
+    # Security headers
     header {
         Strict-Transport-Security "max-age=31536000; includeSubDomains"
         X-Frame-Options "DENY"
@@ -832,7 +857,7 @@ your-domain.com {
 }
 ```
 
-**3. 启动 Caddy**
+**3. Start Caddy**
 
 ```bash
 sudo caddy validate --config /etc/caddy/Caddyfile
@@ -841,170 +866,170 @@ sudo systemctl enable caddy
 sudo systemctl status caddy
 ```
 
-**4. 服务配置**
+**4. Service configuration**
 
-Caddy 会自动管理 HTTPS，因此可以将服务限制在本地进行监听：
+Since Caddy handles HTTPS, you can make the service listen locally only:
 
 ```javascript
 // config/config.js
 module.exports = {
   server: {
     port: 3000,
-    host: '127.0.0.1' // 只监听本地
+    host: '127.0.0.1' // Listen locally only
   }
 }
 ```
 
-**Caddy 特点**
+**Caddy highlights**
 
-* 🔒 自动 HTTPS，零配置证书管理
-* 🛡️ 安全默认配置，启用现代 TLS 套件
-* ⚡ HTTP/2 和流式传输支持
-* 🔧 配置文件简洁，易于维护
+* 🔒 Automatic HTTPS with zero-config certificate management
+* 🛡️ Secure defaults with modern TLS cipher suites
+* ⚡ HTTP/2 and streaming support
+* 🔧 Concise, easy-to-maintain configuration
 
 ---
 
-## Nginx Proxy Manager (NPM) 方案
+## Nginx Proxy Manager (NPM)
 
-Nginx Proxy Manager 通过图形化界面管理反向代理和 HTTPS 证书，並以 Docker 容器部署。
+Nginx Proxy Manager manages reverse proxies and HTTPS certificates through a web UI and runs as a Docker container.
 
-**1. 在 NPM 创建新的 Proxy Host**
+**1. Create a new Proxy Host in NPM**
 
-Details 配置如下：
+Details:
 
-| 项目                    | 设置                      |
+| Item                  | Setting                 |
 | --------------------- | ----------------------- |
 | Domain Names          | relay.example.com       |
 | Scheme                | http                    |
-| Forward Hostname / IP | 192.168.0.1 (docker 机器 IP) |
+| Forward Hostname / IP | 192.168.0.1 (Docker host IP) |
 | Forward Port          | 3000                    |
 | Block Common Exploits | ☑️                      |
-| Websockets Support    | ❌ **关闭**                |
-| Cache Assets          | ❌ **关闭**                |
+| Websockets Support    | ❌ **Off**              |
+| Cache Assets          | ❌ **Off**              |
 | Access List           | Publicly Accessible     |
 
-> 注意：
-> - 请确保 Claude Relay Service **监听 host 为 `0.0.0.0` 、容器 IP 或本机 IP**，以便 NPM 实现内网连接。
-> - **Websockets Support 和 Cache Assets 必须关闭**，否则会导致 SSE / 流式响应失败。
+> Notes:
+> - Make sure Claude Relay Service **listens on `0.0.0.0`, the container IP or the host IP** so NPM can reach it over the internal network.
+> - **Websockets Support and Cache Assets must be off**, otherwise SSE / streaming responses will fail.
 
 **2. Custom locations**
 
-無需添加任何内容，保持为空。
+Leave empty.
 
-**3. SSL 设置**
+**3. SSL**
 
-* **SSL Certificate**: Request a new SSL Certificate (Let's Encrypt) 或已有证书
+* **SSL Certificate**: Request a new SSL Certificate (Let's Encrypt) or use an existing one
 * ☑️ **Force SSL**
 * ☑️ **HTTP/2 Support**
 * ☑️ **HSTS Enabled**
 * ☑️ **HSTS Subdomains**
 
-**4. Advanced 配置**
+**4. Advanced**
 
-Custom Nginx Configuration 中添加以下内容：
+Add the following under Custom Nginx Configuration:
 
 ```nginx
-# 传递真实用户 IP
+# Pass the real client IP
 proxy_set_header X-Real-IP $remote_addr;
 proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
 proxy_set_header X-Forwarded-Proto $scheme;
 
-# 支持 WebSocket / SSE 等流式通信
+# Support WebSocket / SSE streaming
 proxy_http_version 1.1;
 proxy_set_header Upgrade $http_upgrade;
 proxy_set_header Connection "upgrade";
 proxy_buffering off;
 
-# 长连接 / 超时设置（适合 AI 聊天流式传输）
+# Long connections / timeouts (for streaming AI chat)
 proxy_read_timeout 300s;
 proxy_send_timeout 300s;
 proxy_connect_timeout 30s;
 
-# ---- 安全性设置 ----
-# 严格 HTTPS 策略 (HSTS)
+# ---- Security ----
+# Strict HTTPS policy (HSTS)
 add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
 
-# 阻挡点击劫持与内容嗅探
+# Block clickjacking and content sniffing
 add_header X-Frame-Options "DENY" always;
 add_header X-Content-Type-Options "nosniff" always;
 
-# Referrer / Permissions 限制策略
+# Referrer / Permissions policies
 add_header Referrer-Policy "no-referrer-when-downgrade" always;
 add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
 
-# 隐藏服务器信息（等效于 Caddy 的 `-Server`）
+# Hide server info (equivalent to Caddy's `-Server`)
 proxy_hide_header Server;
 
-# ---- 性能微调 ----
-# 关闭代理端缓存，确保即时响应（SSE / Streaming）
+# ---- Performance ----
+# Disable proxy caching for immediate responses (SSE / streaming)
 proxy_cache_bypass $http_upgrade;
 proxy_no_cache $http_upgrade;
 proxy_request_buffering off;
 ```
 
-**4. 启动和验证**
+**5. Start and verify**
 
-* 保存后等待 NPM 自动申请 Let's Encrypt 证书（如果有）。
-* Dashboard 中查看 Proxy Host 状态，确保显示为 "Online"。
-* 访问 `https://relay.example.com`，如果显示绿色锁图标即表示 HTTPS 正常。
+* After saving, wait for NPM to obtain the Let's Encrypt certificate (if requested).
+* Check that the Proxy Host shows as "Online" in the dashboard.
+* Visit `https://relay.example.com`; a green lock icon means HTTPS works.
 
-**NPM 特点**
+**NPM highlights**
 
-* 🔒 自动申请和续期证书
-* 🔧 图形化界面，方便管理多服务
-* ⚡ 原生支持 HTTP/2 / HTTPS
-* 🚀 适合 Docker 容器部署
-
----
-
-上述两种方案均可用于生产部署。
+* 🔒 Automatic certificate issuance and renewal
+* 🔧 Web UI that makes managing multiple services easy
+* ⚡ Native HTTP/2 / HTTPS support
+* 🚀 Well suited to Docker deployments
 
 ---
 
-## 💡 使用建议
-
-### 账户管理
-
-- **定期检查**: 每周看看账户状态，及时处理异常
-- **合理分配**: 可以给不同的人分配不同的apikey，可以根据不同的apikey来分析用量
-
-### 安全建议
-
-- **使用HTTPS**: 强烈建议使用Caddy反向代理（自动HTTPS），确保数据传输安全
-- **定期备份**: 重要配置和数据要备份
-- **监控日志**: 定期查看异常日志
-- **更新密钥**: 定期更换JWT和加密密钥
-- **防火墙设置**: 只开放必要的端口（80, 443），隐藏直接服务端口
+Both options are suitable for production.
 
 ---
 
-## 🆘 遇到问题怎么办？
+## 💡 Recommendations
 
-### 自助排查
+### Account management
 
-1. **查看日志**: `logs/` 目录下的日志文件
-2. **检查配置**: 确认配置文件设置正确
-3. **测试连通性**: 用 curl 测试API是否正常
-4. **重启服务**: 有时候重启一下就好了
+- **Check regularly**: look at account status weekly and handle problems promptly
+- **Allocate sensibly**: give different people different API keys so you can analyze usage per key
 
-### 寻求帮助
+### Security
 
-- **GitHub Issues**: 提交详细的错误信息
-- **查看文档**: 仔细阅读错误信息和文档
-- **社区讨论**: 看看其他人是否遇到类似问题
+- **Use HTTPS**: a Caddy reverse proxy (automatic HTTPS) is strongly recommended to secure data in transit
+- **Back up regularly**: back up important configuration and data
+- **Watch the logs**: review error logs regularly
+- **Rotate secrets**: change the JWT and encryption keys periodically
+- **Firewall**: only open the ports you need (80, 443) and hide the direct service port
 
 ---
 
-## 📄 许可证
+## 🆘 Getting help
 
-本项目采用 [MIT许可证](LICENSE)。
+### Self-service troubleshooting
+
+1. **Check the logs**: log files under `logs/`
+2. **Check the configuration**: make sure the config files are correct
+3. **Test connectivity**: use curl to check the API
+4. **Restart the service**: sometimes a restart is all it takes
+
+### Asking for help
+
+- **GitHub Issues**: submit detailed error information
+- **Documentation**: read the error messages and docs carefully
+- **Community**: see whether others have hit the same problem
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
 <div align="center">
 
-**⭐ 觉得有用的话给个Star呗，这是对作者最大的鼓励！**
+**⭐ If you find it useful, a Star is the best encouragement for the author!**
 
-**🤝 有问题欢迎提Issue，有改进建议欢迎PR**
+**🤝 Issues and improvement PRs are welcome**
 
 </div>

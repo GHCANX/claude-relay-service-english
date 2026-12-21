@@ -1,72 +1,76 @@
-# Docker Hub 自动发布配置指南
+# Docker Hub automatic publishing guide
 
-本文档说明如何配置 GitHub Actions 自动构建并发布 Docker 镜像到 Docker Hub。
+This document explains how to configure GitHub Actions to build Docker images and publish them to Docker Hub automatically.
 
-## 📋 前置要求
+> This English fork publishes its image to the GitHub Container Registry instead
+> (`ghcr.io/ghcanx/claude-relay-service-english`) via `.github/workflows/ghcr-publish.yml`,
+> which needs no extra secrets. The Docker Hub setup below applies to the upstream workflow.
 
-1. Docker Hub 账号
-2. GitHub 仓库的管理员权限
+## 📋 Prerequisites
 
-## 🔐 配置 GitHub Secrets
+1. A Docker Hub account
+2. Admin access to the GitHub repository
 
-在 GitHub 仓库中配置以下 secrets：
+## 🔐 Configure GitHub Secrets
 
-1. 进入仓库设置：`Settings` → `Secrets and variables` → `Actions`
-2. 点击 `New repository secret`
-3. 添加以下 secrets：
+Configure these secrets in the GitHub repository:
 
-### 必需的 Secrets
+1. Go to the repository settings: `Settings` → `Secrets and variables` → `Actions`
+2. Click `New repository secret`
+3. Add the following secrets:
 
-| Secret 名称 | 说明 | 如何获取 |
+### Required secrets
+
+| Secret name | Description | How to get it |
 |------------|------|---------|
-| `DOCKERHUB_USERNAME` | Docker Hub 用户名 | 你的 Docker Hub 登录用户名 |
-| `DOCKERHUB_TOKEN` | Docker Hub Access Token | 见下方说明 |
+| `DOCKERHUB_USERNAME` | Docker Hub username | Your Docker Hub login username |
+| `DOCKERHUB_TOKEN` | Docker Hub Access Token | See below |
 
-### 获取 Docker Hub Access Token
+### Getting a Docker Hub Access Token
 
-1. 登录 [Docker Hub](https://hub.docker.com/)
-2. 点击右上角头像 → `Account Settings`
-3. 选择 `Security` → `Access Tokens`
-4. 点击 `New Access Token`
-5. 填写描述（如：`GitHub Actions`）
-6. 选择权限：`Read, Write, Delete`
-7. 点击 `Generate`
-8. **立即复制 token**（只显示一次）
+1. Sign in to [Docker Hub](https://hub.docker.com/)
+2. Click your avatar (top right) → `Account Settings`
+3. Choose `Security` → `Access Tokens`
+4. Click `New Access Token`
+5. Enter a description (e.g. `GitHub Actions`)
+6. Choose permissions: `Read, Write, Delete`
+7. Click `Generate`
+8. **Copy the token immediately** (it is only shown once)
 
-## 🚀 工作流程说明
+## 🚀 Workflow
 
-### 触发条件
+### Triggers
 
-- **自动触发**：推送到 `main` 分支
-- **版本发布**：创建 `v*` 格式的 tag（如 `v1.0.0`）
-- **手动触发**：在 Actions 页面手动运行
+- **Automatic**: push to the `main` branch
+- **Version release**: creating a `v*` tag (e.g. `v1.0.0`)
+- **Manual**: run it from the Actions page
 
-### 镜像标签策略
+### Image tag strategy
 
-工作流会自动创建以下标签：
+The workflow creates these tags automatically:
 
-- `latest`：始终指向 main 分支的最新构建
-- `main`：main 分支的构建
-- `v1.0.0`：版本标签（当创建 tag 时）
-- `1.0`：主次版本标签
-- `1`：主版本标签
-- `main-sha-xxxxxxx`：包含 commit SHA 的标签
+- `latest`: always points to the latest build of main
+- `main`: builds of the main branch
+- `v1.0.0`: version tag (when a tag is created)
+- `1.0`: major.minor tag
+- `1`: major tag
+- `main-sha-xxxxxxx`: tag containing the commit SHA
 
-### 支持的平台
+### Supported platforms
 
-- `linux/amd64`：Intel/AMD 架构
-- `linux/arm64`：ARM64 架构（如 Apple Silicon, 树莓派等）
+- `linux/amd64`: Intel/AMD
+- `linux/arm64`: ARM64 (e.g. Apple Silicon, Raspberry Pi)
 
-## 📦 使用发布的镜像
+## 📦 Using the published image
 
 ```bash
-# 拉取最新版本
+# Pull the latest version
 docker pull weishaw/claude-relay-service:latest
 
-# 拉取特定版本
+# Pull a specific version
 docker pull weishaw/claude-relay-service:v1.0.0
 
-# 运行容器
+# Run a container
 docker run -d \
   --name claude-relay \
   -p 3000:3000 \
@@ -77,33 +81,33 @@ docker run -d \
   weishaw/claude-relay-service:latest
 ```
 
-## 🔍 验证配置
+## 🔍 Verifying the setup
 
-1. 推送代码到 main 分支
-2. 在 GitHub 仓库页面点击 `Actions` 标签
-3. 查看 `Docker Build & Push` 工作流运行状态
-4. 成功后在 Docker Hub 查看镜像
+1. Push code to the main branch
+2. Click the `Actions` tab on the GitHub repository page
+3. Check the status of the `Docker Build & Push` workflow
+4. When it succeeds, look for the image on Docker Hub
 
-## 🛡️ 安全功能
+## 🛡️ Security features
 
-- **漏洞扫描**：使用 Trivy 自动扫描镜像漏洞
-- **扫描报告**：上传到 GitHub Security 标签页
-- **自动更新 README**：同步更新 Docker Hub 的项目描述
+- **Vulnerability scanning**: images are scanned automatically with Trivy
+- **Scan reports**: uploaded to the GitHub Security tab
+- **README sync**: the Docker Hub project description is updated automatically
 
-## ❓ 常见问题
+## ❓ FAQ
 
-### 构建失败
+### Build fails
 
-- 检查 secrets 是否正确配置
-- 确认 Docker Hub token 有足够权限
-- 查看 Actions 日志详细错误信息
+- Check that the secrets are configured correctly
+- Confirm the Docker Hub token has sufficient permissions
+- Read the detailed error in the Actions log
 
-### 镜像推送失败
+### Image push fails
 
-- 确认 Docker Hub 用户名正确
-- 检查是否达到 Docker Hub 免费账户限制
-- Token 可能过期，需要重新生成
+- Confirm the Docker Hub username is correct
+- Check whether you hit the Docker Hub free account limits
+- The token may have expired; generate a new one
 
-### 多平台构建慢
+### Multi-platform builds are slow
 
-这是正常的，因为需要模拟不同架构。可以在不需要时修改 `platforms` 配置。
+This is normal because other architectures are emulated. You can change the `platforms` setting when you don't need them.

@@ -4,14 +4,16 @@
       <!-- 页面标题 -->
       <div class="mb-4 sm:mb-6">
         <h3 class="mb-1 text-lg font-bold text-gray-900 dark:text-gray-100 sm:mb-2 sm:text-xl">
-          系统设置
+          System settings
         </h3>
-        <p class="text-sm text-gray-600 dark:text-gray-400 sm:text-base">网站定制和通知配置</p>
+        <p class="text-sm text-gray-600 dark:text-gray-400 sm:text-base">
+          Site customization and notification settings
+        </p>
       </div>
 
       <!-- 设置分类导航 -->
       <div class="mb-6">
-        <nav class="flex space-x-8">
+        <nav class="flex flex-wrap gap-x-8 gap-y-2">
           <button
             :class="[
               'border-b-2 pb-2 text-sm font-medium transition-colors',
@@ -22,7 +24,7 @@
             @click="activeSection = 'branding'"
           >
             <i class="fas fa-palette mr-2"></i>
-            品牌设置
+            Branding settings
           </button>
           <button
             :class="[
@@ -34,7 +36,7 @@
             @click="activeSection = 'webhook'"
           >
             <i class="fas fa-bell mr-2"></i>
-            通知设置
+            Notification settings
           </button>
           <button
             :class="[
@@ -46,7 +48,7 @@
             @click="activeSection = 'claude'"
           >
             <i class="fas fa-robot mr-2"></i>
-            Claude 转发
+            Claude relay
           </button>
           <button
             :class="[
@@ -58,7 +60,7 @@
             @click="activeSection = 'serviceRates'"
           >
             <i class="fas fa-balance-scale mr-2"></i>
-            服务倍率
+            Service multipliers
           </button>
           <button
             :class="[
@@ -70,7 +72,19 @@
             @click="activeSection = 'modelPricing'"
           >
             <i class="fas fa-coins mr-2"></i>
-            模型价格
+            Model pricing
+          </button>
+          <button
+            :class="[
+              'border-b-2 pb-2 text-sm font-medium transition-colors',
+              activeSection === 'display'
+                ? 'border-blue-500 text-blue-600 dark:border-blue-400 dark:text-blue-400'
+                : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300'
+            ]"
+            @click="activeSection = 'display'"
+          >
+            <i class="fas fa-eye-slash mr-2"></i>
+            Display
           </button>
         </nav>
       </div>
@@ -78,7 +92,7 @@
       <!-- 加载状态 -->
       <div v-if="loading" class="py-12 text-center">
         <div class="loading-spinner mx-auto mb-4"></div>
-        <p class="text-gray-500 dark:text-gray-400">正在加载设置...</p>
+        <p class="text-gray-500 dark:text-gray-400">Loading settings...</p>
       </div>
 
       <!-- 内容区域 -->
@@ -100,9 +114,9 @@
                       </div>
                       <div>
                         <div class="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                          网站名称
+                          Site name
                         </div>
-                        <div class="text-xs text-gray-500 dark:text-gray-400">品牌标识</div>
+                        <div class="text-xs text-gray-500 dark:text-gray-400">Brand identity</div>
                       </div>
                     </div>
                   </td>
@@ -115,7 +129,7 @@
                       type="text"
                     />
                     <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                      将显示在浏览器标题和页面头部
+                      Shown in the browser title and page header
                     </p>
                   </td>
                 </tr>
@@ -131,7 +145,7 @@
                       </div>
                       <div>
                         <div class="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                          网站图标
+                          Site icon
                         </div>
                         <div class="text-xs text-gray-500 dark:text-gray-400">Favicon</div>
                       </div>
@@ -145,17 +159,17 @@
                         class="inline-flex items-center gap-3 rounded-lg bg-gray-50 p-3 dark:bg-gray-700"
                       >
                         <img
-                          alt="图标预览"
+                          alt="Icon preview"
                           class="h-8 w-8"
                           :src="oemSettings.siteIconData || oemSettings.siteIcon"
                           @error="handleIconError"
                         />
-                        <span class="text-sm text-gray-600 dark:text-gray-400">当前图标</span>
+                        <span class="text-sm text-gray-600 dark:text-gray-400">Current icon</span>
                         <button
                           class="rounded-lg px-3 py-1 font-medium text-red-600 transition-colors hover:bg-red-50 hover:text-red-900"
                           @click="removeIcon"
                         >
-                          <i class="fas fa-trash mr-1" />删除
+                          <i class="fas fa-trash mr-1" />Delete
                         </button>
                       </div>
 
@@ -173,10 +187,10 @@
                           @click="$refs.iconFileInput.click()"
                         >
                           <i class="fas fa-upload mr-2" />
-                          上传图标
+                          Upload icon
                         </button>
                         <span class="ml-3 text-xs text-gray-500 dark:text-gray-400"
-                          >支持 .ico, .png, .jpg, .svg 格式，最大 350KB</span
+                          >Supports .ico, .png, .jpg, .svg, up to 350KB</span
                         >
                       </div>
                     </div>
@@ -194,9 +208,11 @@
                       </div>
                       <div>
                         <div class="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                          管理入口
+                          Admin entry
                         </div>
-                        <div class="text-xs text-gray-500 dark:text-gray-400">登录按钮显示</div>
+                        <div class="text-xs text-gray-500 dark:text-gray-400">
+                          Login button visibility
+                        </div>
                       </div>
                     </div>
                   </td>
@@ -208,12 +224,12 @@
                           class="peer relative h-6 w-11 rounded-full bg-gray-200 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:border-gray-600 dark:bg-gray-700 dark:peer-focus:ring-blue-800"
                         ></div>
                         <span class="ml-3 text-sm font-medium text-gray-900 dark:text-gray-300">{{
-                          hideAdminButton ? '隐藏登录按钮' : '显示登录按钮'
+                          hideAdminButton ? 'Hide login button' : 'Show login button'
                         }}</span>
                       </label>
                     </div>
                     <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                      隐藏后，用户需要直接访问 /admin/login 页面登录
+                      When hidden, users must go to /admin/login directly to sign in
                     </p>
                   </td>
                 </tr>
@@ -229,7 +245,7 @@
                       </div>
                       <div>
                         <div class="text-sm font-semibold text-gray-900 dark:text-gray-100">
-                          统计页通知
+                          Stats page notice
                         </div>
                         <div class="text-xs text-gray-500 dark:text-gray-400">API Stats</div>
                       </div>
@@ -247,32 +263,32 @@
                           class="peer relative h-6 w-11 rounded-full bg-gray-200 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:border-gray-600 dark:bg-gray-700 dark:peer-focus:ring-blue-800"
                         ></div>
                         <span class="ml-3 text-sm font-medium text-gray-900 dark:text-gray-300">{{
-                          oemSettings.apiStatsNotice.enabled ? '已启用' : '已禁用'
+                          oemSettings.apiStatsNotice.enabled ? 'Enabled' : 'Disabled'
                         }}</span>
                       </label>
                     </div>
                     <div v-if="oemSettings.apiStatsNotice.enabled" class="mt-3 space-y-3">
                       <div>
                         <label class="mb-1 block text-xs text-gray-500 dark:text-gray-400">
-                          标题
+                          Title
                         </label>
                         <input
                           v-model="oemSettings.apiStatsNotice.title"
                           class="form-input w-full max-w-md dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                           maxlength="100"
-                          placeholder="通知标题"
+                          placeholder="Notification title"
                           type="text"
                         />
                       </div>
                       <div>
                         <label class="mb-1 block text-xs text-gray-500 dark:text-gray-400">
-                          内容
+                          Content
                         </label>
                         <textarea
                           v-model="oemSettings.apiStatsNotice.content"
                           class="form-input w-full max-w-md resize-none dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                           maxlength="2000"
-                          placeholder="通知内容（支持换行）"
+                          placeholder="Notification content (line breaks supported)"
                           rows="3"
                         ></textarea>
                       </div>
@@ -293,7 +309,7 @@
                         >
                           <div v-if="saving" class="loading-spinner mr-2"></div>
                           <i v-else class="fas fa-save mr-2" />
-                          {{ saving ? '保存中...' : '保存设置' }}
+                          {{ saving ? 'Saving...' : 'Save settings' }}
                         </button>
 
                         <button
@@ -302,7 +318,7 @@
                           @click="resetOemSettings"
                         >
                           <i class="fas fa-undo mr-2" />
-                          重置为默认
+                          Reset to default
                         </button>
                       </div>
 
@@ -311,7 +327,7 @@
                         class="text-sm text-gray-500 dark:text-gray-400"
                       >
                         <i class="fas fa-clock mr-1" />
-                        最后更新：{{ formatDateTime(oemSettings.updatedAt) }}
+                        Last updated: {{ formatDateTime(oemSettings.updatedAt) }}
                       </div>
                     </div>
                   </td>
@@ -331,8 +347,12 @@
                   <i class="fas fa-tag"></i>
                 </div>
                 <div>
-                  <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100">站点名称</h3>
-                  <p class="text-sm text-gray-500 dark:text-gray-400">自定义您的站点品牌名称</p>
+                  <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100">
+                    Site name
+                  </h3>
+                  <p class="text-sm text-gray-500 dark:text-gray-400">
+                    Customize your site brand name
+                  </p>
                 </div>
               </div>
               <input
@@ -353,9 +373,11 @@
                   <i class="fas fa-image"></i>
                 </div>
                 <div>
-                  <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100">站点图标</h3>
+                  <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100">
+                    Site icon
+                  </h3>
                   <p class="text-sm text-gray-500 dark:text-gray-400">
-                    上传自定义图标或输入图标URL
+                    Upload a custom icon or enter an icon URL
                   </p>
                 </div>
               </div>
@@ -366,17 +388,17 @@
                   class="inline-flex items-center gap-3 rounded-lg bg-gray-50 p-3 dark:bg-gray-700"
                 >
                   <img
-                    alt="图标预览"
+                    alt="Icon preview"
                     class="h-8 w-8"
                     :src="oemSettings.siteIconData || oemSettings.siteIcon"
                     @error="handleIconError"
                   />
-                  <span class="text-sm text-gray-600 dark:text-gray-400">当前图标</span>
+                  <span class="text-sm text-gray-600 dark:text-gray-400">Current icon</span>
                   <button
                     class="rounded-lg px-3 py-1 font-medium text-red-600 transition-colors hover:bg-red-50 hover:text-red-900"
                     @click="removeIcon"
                   >
-                    删除
+                    Delete
                   </button>
                 </div>
 
@@ -394,10 +416,10 @@
                     @click="$refs.iconFileInputMobile.click()"
                   >
                     <i class="fas fa-upload mr-2" />
-                    上传图标
+                    Upload icon
                   </button>
                   <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                    支持 .ico, .png, .jpg, .svg 格式，最大 350KB
+                    Supports .ico, .png, .jpg, .svg, up to 350KB
                   </p>
                 </div>
               </div>
@@ -412,8 +434,12 @@
                   <i class="fas fa-eye-slash"></i>
                 </div>
                 <div>
-                  <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100">管理入口</h3>
-                  <p class="text-sm text-gray-500 dark:text-gray-400">控制登录按钮在首页的显示</p>
+                  <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100">
+                    Admin entry
+                  </h3>
+                  <p class="text-sm text-gray-500 dark:text-gray-400">
+                    Controls whether the login button is shown on the home page
+                  </p>
                 </div>
               </div>
               <div class="space-y-2">
@@ -423,11 +449,11 @@
                     class="peer relative h-6 w-11 rounded-full bg-gray-200 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:bg-blue-600 peer-checked:after:translate-x-full peer-checked:after:border-white peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:border-gray-600 dark:bg-gray-700 dark:peer-focus:ring-blue-800"
                   ></div>
                   <span class="ml-3 text-sm font-medium text-gray-900 dark:text-gray-300">{{
-                    hideAdminButton ? '隐藏登录按钮' : '显示登录按钮'
+                    hideAdminButton ? 'Hide login button' : 'Show login button'
                   }}</span>
                 </label>
                 <p class="text-xs text-gray-500 dark:text-gray-400">
-                  隐藏后，用户需要直接访问 /admin/login 页面登录
+                  When hidden, users must go to /admin/login directly to sign in
                 </p>
               </div>
             </div>
@@ -443,7 +469,7 @@
                 >
                   <div v-if="saving" class="loading-spinner mr-2"></div>
                   <i v-else class="fas fa-save mr-2" />
-                  {{ saving ? '保存中...' : '保存设置' }}
+                  {{ saving ? 'Saving...' : 'Save settings' }}
                 </button>
 
                 <button
@@ -452,7 +478,7 @@
                   @click="resetOemSettings"
                 >
                   <i class="fas fa-undo mr-2" />
-                  重置为默认
+                  Reset to default
                 </button>
 
                 <div
@@ -460,7 +486,7 @@
                   class="text-center text-sm text-gray-500 dark:text-gray-400"
                 >
                   <i class="fas fa-clock mr-1" />
-                  上次更新: {{ formatDateTime(oemSettings.updatedAt) }}
+                  Last updated: {{ formatDateTime(oemSettings.updatedAt) }}
                 </div>
               </div>
             </div>
@@ -475,9 +501,11 @@
           >
             <div class="flex items-center justify-between">
               <div>
-                <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-200">启用通知</h2>
+                <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-200">
+                  Enable notifications
+                </h2>
                 <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                  开启后，系统将按配置发送通知到指定平台
+                  When enabled, notifications are sent to the configured platforms
                 </p>
               </div>
               <label class="relative inline-flex cursor-pointer items-center">
@@ -498,7 +526,9 @@
           <div
             class="mb-6 rounded-lg bg-white/80 p-6 shadow-lg backdrop-blur-sm dark:bg-gray-800/80"
           >
-            <h2 class="mb-4 text-lg font-semibold text-gray-800 dark:text-gray-200">通知类型</h2>
+            <h2 class="mb-4 text-lg font-semibold text-gray-800 dark:text-gray-200">
+              Notification type
+            </h2>
             <div class="space-y-3">
               <div
                 v-for="(enabled, type) in webhookConfig.notificationTypes"
@@ -533,13 +563,15 @@
             class="mb-6 rounded-lg bg-white/80 p-6 shadow-lg backdrop-blur-sm dark:bg-gray-800/80"
           >
             <div class="mb-4 flex items-center justify-between">
-              <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-200">通知平台</h2>
+              <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-200">
+                Notification platforms
+              </h2>
               <button
                 class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
                 @click="showAddPlatformModal = true"
               >
                 <i class="fas fa-plus mr-2"></i>
-                添加平台
+                Add platform
               </button>
             </div>
 
@@ -579,7 +611,9 @@
                         class="flex items-center text-gray-600 dark:text-gray-400"
                       >
                         <i class="fas fa-comments mr-2"></i>
-                        <span class="truncate">Chat ID: {{ platform.chatId || '未配置' }}</span>
+                        <span class="truncate"
+                          >Chat ID: {{ platform.chatId || 'Not configured' }}</span
+                        >
                       </div>
                       <div
                         v-if="platform.type === 'telegram' && platform.botToken"
@@ -602,7 +636,7 @@
                         class="flex items-center text-gray-600 dark:text-gray-400"
                       >
                         <i class="fas fa-route mr-2"></i>
-                        <span class="truncate">代理: {{ platform.proxyUrl }}</span>
+                        <span class="truncate">Proxy: {{ platform.proxyUrl }}</span>
                       </div>
                       <div
                         v-if="platform.type === 'smtp' && platform.to"
@@ -618,7 +652,7 @@
                         class="flex items-center text-gray-600 dark:text-gray-400"
                       >
                         <i class="fas fa-shield-alt mr-2"></i>
-                        <span>已启用签名验证</span>
+                        <span>Signature verification enabled</span>
                       </div>
                     </div>
                   </div>
@@ -638,7 +672,7 @@
                     <!-- 测试按钮 -->
                     <button
                       class="rounded-lg bg-blue-100 p-2 text-blue-600 transition-colors hover:bg-blue-200 dark:bg-blue-900 dark:text-blue-400 dark:hover:bg-blue-800"
-                      title="测试连接"
+                      title="Test connection"
                       @click="testPlatform(platform)"
                     >
                       <i class="fas fa-vial"></i>
@@ -646,7 +680,7 @@
                     <!-- 编辑按钮 -->
                     <button
                       class="rounded-lg bg-gray-100 p-2 text-gray-600 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600"
-                      title="编辑"
+                      title="Edit"
                       @click="editPlatform(platform)"
                     >
                       <i class="fas fa-edit"></i>
@@ -654,7 +688,7 @@
                     <!-- 删除按钮 -->
                     <button
                       class="rounded-lg bg-red-100 p-2 text-red-600 transition-colors hover:bg-red-200 dark:bg-red-900 dark:text-red-400 dark:hover:bg-red-800"
-                      title="删除"
+                      title="Delete"
                       @click="deletePlatform(platform.id)"
                     >
                       <i class="fas fa-trash"></i>
@@ -664,17 +698,19 @@
               </div>
             </div>
             <div v-else class="py-8 text-center text-gray-500 dark:text-gray-400">
-              暂无配置的通知平台，请点击"添加平台"按钮添加
+              No notification platforms configured, click"Add platform"button to add
             </div>
           </div>
 
           <!-- 高级设置 -->
           <div class="rounded-lg bg-white/80 p-6 shadow-lg backdrop-blur-sm dark:bg-gray-800/80">
-            <h2 class="mb-4 text-lg font-semibold text-gray-800 dark:text-gray-200">高级设置</h2>
+            <h2 class="mb-4 text-lg font-semibold text-gray-800 dark:text-gray-200">
+              Advanced settings
+            </h2>
             <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
               <div>
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  最大重试次数
+                  Max retries
                 </label>
                 <input
                   v-model.number="webhookConfig.retrySettings.maxRetries"
@@ -687,7 +723,7 @@
               </div>
               <div>
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  重试延迟 (毫秒)
+                  Retry delay (ms)
                 </label>
                 <input
                   v-model.number="webhookConfig.retrySettings.retryDelay"
@@ -701,7 +737,7 @@
               </div>
               <div>
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  超时时间 (毫秒)
+                  Timeout (ms)
                 </label>
                 <input
                   v-model.number="webhookConfig.retrySettings.timeout"
@@ -723,7 +759,7 @@
               @click="sendTestNotification"
             >
               <i class="fas fa-paper-plane mr-2"></i>
-              发送测试通知
+              Send test notification
             </button>
           </div>
         </div>
@@ -733,7 +769,7 @@
           <!-- 加载状态 -->
           <div v-if="claudeConfigLoading" class="py-12 text-center">
             <div class="loading-spinner mx-auto mb-4"></div>
-            <p class="text-gray-500 dark:text-gray-400">正在加载配置...</p>
+            <p class="text-gray-500 dark:text-gray-400">Loading configuration...</p>
           </div>
 
           <div v-else>
@@ -751,18 +787,18 @@
                     </div>
                     <div>
                       <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-200">
-                        仅允许 Claude Code 客户端
+                        Allow Claude Code clients only
                       </h2>
                       <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                        启用后，所有
+                        When enabled, all
                         <code class="rounded bg-gray-100 px-1 dark:bg-gray-700"
                           >/api/v1/messages</code
                         >
-                        和
+                        and
                         <code class="rounded bg-gray-100 px-1 dark:bg-gray-700"
                           >/claude/v1/messages</code
                         >
-                        端点将强制验证 Claude Code CLI 客户端
+                        endpoints will enforce Claude Code CLI client validation
                       </p>
                     </div>
                   </div>
@@ -784,8 +820,9 @@
                   <i class="fas fa-info-circle mt-0.5 text-amber-500"></i>
                   <div class="ml-3">
                     <p class="text-sm text-amber-700 dark:text-amber-300">
-                      此设置与 API Key 级别的客户端限制是 <strong>OR 逻辑</strong>：全局启用或 API
-                      Key 设置中启用，都会执行 Claude Code 验证。
+                      This setting relates to API Key-level client restrictions as
+                      <strong>OR logic</strong>: globally enabled or API Key settings, Claude Code
+                      validation is always performed.
                     </p>
                   </div>
                 </div>
@@ -806,10 +843,11 @@
                     </div>
                     <div>
                       <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-200">
-                        强制会话绑定
+                        Enforce session binding
                       </h2>
                       <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                        启用后，系统会将原始会话 ID 绑定到首次使用的账户，确保上下文的一致性
+                        When enabled, the original session ID is bound to the first account used,
+                        keeping context consistent
                       </p>
                     </div>
                   </div>
@@ -833,7 +871,7 @@
                 <div>
                   <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                     <i class="fas fa-clock mr-2 text-gray-400"></i>
-                    绑定有效期（天）
+                    Binding validity (days)
                   </label>
                   <input
                     v-model.number="claudeConfig.sessionBindingTtlDays"
@@ -845,7 +883,8 @@
                     @change="saveClaudeConfig"
                   />
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    会话绑定到账户后的有效时间，过期后会自动解除绑定
+                    How long a session stays bound to an account; the binding is released
+                    automatically after expiry
                   </p>
                 </div>
 
@@ -853,17 +892,18 @@
                 <div>
                   <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                     <i class="fas fa-exclamation-triangle mr-2 text-gray-400"></i>
-                    旧会话污染提示
+                    Stale session contamination notice
                   </label>
                   <textarea
                     v-model="claudeConfig.sessionBindingErrorMessage"
                     class="mt-1 block w-full rounded-lg border border-gray-300 bg-white px-3 py-2 shadow-sm focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 dark:border-gray-500 dark:bg-gray-700 dark:text-white sm:text-sm"
-                    placeholder="你的本地session已污染，请清理后使用。"
+                    placeholder="Your local session is contaminated, please clean it up before use."
                     rows="2"
                     @change="saveClaudeConfig"
                   ></textarea>
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    当检测到为旧的sessionId且未在系统中有调度记录时提示，返回给客户端的错误消息
+                    Error message returned to the client when an old sessionId with no scheduling
+                    record in the system is detected
                   </p>
                 </div>
               </div>
@@ -873,17 +913,19 @@
                   <i class="fas fa-lightbulb mt-0.5 text-purple-500"></i>
                   <div class="ml-3">
                     <p class="text-sm text-purple-700 dark:text-purple-300">
-                      <strong>工作原理：</strong>系统会提取请求中的原始 session ID （来自
+                      <strong>How it works:</strong>The system extracts the original session ID from
+                      the request (from
                       <code class="rounded bg-purple-100 px-1 dark:bg-purple-800"
                         >metadata.user_id</code
-                      >）， 并将其与首次调度的账户绑定。后续使用相同 session ID
-                      的请求将自动路由到同一账户。
+                      >), and binds it to the first scheduled account. Later requests with the same
+                      session ID requests will be routed to the same account automatically.
                     </p>
                     <p class="mt-2 text-sm text-purple-700 dark:text-purple-300">
-                      <strong>新会话识别：</strong>如果绑定会话历史中没有该sessionId但请求中
+                      <strong>New session detection:</strong>If the sessionId is not in the bound
+                      session history but the request
                       <code class="rounded bg-purple-100 px-1 dark:bg-purple-800"
                         >messages.length > 1</code
-                      >， 系统会认为这是一个污染的会话并拒绝请求。
+                      >, the system treats it as a contaminated session and rejects the request.
                     </p>
                   </div>
                 </div>
@@ -904,10 +946,11 @@
                     </div>
                     <div>
                       <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-200">
-                        用户消息串行队列
+                        User message serial queue
                       </h2>
                       <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                        启用后，同一账户的用户消息请求将串行执行，并在请求之间添加延迟，防止触发上游限流
+                        When enabled, user message requests on the same account run serially with a
+                        delay between them to avoid upstream rate limits
                       </p>
                     </div>
                   </div>
@@ -931,7 +974,7 @@
                 <div>
                   <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                     <i class="fas fa-hourglass-half mr-2 text-gray-400"></i>
-                    请求间隔（毫秒）
+                    Request interval (ms)
                   </label>
                   <input
                     v-model.number="claudeConfig.userMessageQueueDelayMs"
@@ -943,7 +986,7 @@
                     @change="saveClaudeConfig"
                   />
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    同一账户的用户消息请求之间的最小间隔时间（0-10000毫秒）
+                    Minimum interval between user message requests on the same account (0-10000 ms)
                   </p>
                 </div>
 
@@ -951,7 +994,7 @@
                 <div>
                   <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                     <i class="fas fa-stopwatch mr-2 text-gray-400"></i>
-                    队列超时（毫秒）
+                    Queue timeout (ms)
                   </label>
                   <input
                     v-model.number="claudeConfig.userMessageQueueTimeoutMs"
@@ -963,7 +1006,8 @@
                     @change="saveClaudeConfig"
                   />
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    请求在队列中等待的最大时间，超时将返回 503 错误（1000-300000毫秒）
+                    Maximum time a request waits in the queue; returns a 503 error on timeout
+                    (1000-300000 ms)
                   </p>
                 </div>
               </div>
@@ -973,11 +1017,13 @@
                   <i class="fas fa-info-circle mt-0.5 text-teal-500"></i>
                   <div class="ml-3">
                     <p class="text-sm text-teal-700 dark:text-teal-300">
-                      <strong>工作原理：</strong>系统检测请求中最后一条消息的
+                      <strong>How it works:</strong>The system checks the last message in the
+                      request for
                       <code class="rounded bg-teal-100 px-1 dark:bg-teal-800">role</code>
-                      是否为
-                      <code class="rounded bg-teal-100 px-1 dark:bg-teal-800">user</code
-                      >。用户消息请求需要排队串行执行，而工具调用结果、助手消息续传等不受此限制。
+                      Is it
+                      <code class="rounded bg-teal-100 px-1 dark:bg-teal-800">user</code>. User
+                      message requests are queued and run serially; tool results, assistant message
+                      continuations, etc. are not subject to this limit.
                     </p>
                   </div>
                 </div>
@@ -997,10 +1043,11 @@
                   </div>
                   <div class="ml-4">
                     <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
-                      并发请求排队
+                      Concurrent request queueing
                     </h4>
                     <p class="text-sm text-gray-500 dark:text-gray-400">
-                      当 API Key 并发请求超限时进入队列等待，而非直接拒绝
+                      When an API Key exceeds its concurrency limit, requests wait in a queue
+                      instead of being rejected
                     </p>
                   </div>
                 </div>
@@ -1023,7 +1070,7 @@
                 <div>
                   <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                     <i class="fas fa-list-ol mr-2 text-gray-400"></i>
-                    固定最小排队数
+                    Fixed minimum queue size
                   </label>
                   <input
                     v-model.number="claudeConfig.concurrentRequestQueueMaxSize"
@@ -1035,7 +1082,7 @@
                     @change="saveClaudeConfig"
                   />
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    最大排队数的固定最小值（1-100）
+                    Fixed minimum of the max queue size (1-100)
                   </p>
                 </div>
 
@@ -1043,7 +1090,7 @@
                 <div>
                   <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                     <i class="fas fa-times mr-2 text-gray-400"></i>
-                    排队数倍数
+                    Queue size multiplier
                   </label>
                   <input
                     v-model.number="claudeConfig.concurrentRequestQueueMaxSizeMultiplier"
@@ -1056,7 +1103,8 @@
                     @change="saveClaudeConfig"
                   />
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    最大排队数 = MAX(倍数 × 并发限制, 固定值)，设为 0 则仅使用固定值
+                    Max queue size = MAX(multiplier × concurrency limit, fixed value); set to 0 to
+                    use only the fixed value
                   </p>
                 </div>
 
@@ -1064,7 +1112,7 @@
                 <div>
                   <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                     <i class="fas fa-stopwatch mr-2 text-gray-400"></i>
-                    排队超时时间（毫秒）
+                    Queue timeout (ms)
                   </label>
                   <input
                     v-model.number="claudeConfig.concurrentRequestQueueTimeoutMs"
@@ -1076,7 +1124,8 @@
                     @change="saveClaudeConfig"
                   />
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    请求在排队中等待的最大时间，超时将返回 429 错误（5秒-5分钟，默认10秒）
+                    Maximum time a request waits in the queue; returns a 429 error on timeout (5 s -
+                    5 min, default 10 s)
                   </p>
                 </div>
               </div>
@@ -1086,12 +1135,12 @@
                   <i class="fas fa-info-circle mt-0.5 text-blue-500"></i>
                   <div class="ml-3">
                     <p class="text-sm text-blue-700 dark:text-blue-300">
-                      <strong>工作原理：</strong>当 API Key 的并发请求超过
+                      <strong>How it works:</strong>When an API Key concurrent requests exceed
                       <code class="rounded bg-blue-100 px-1 dark:bg-blue-800"
                         >concurrencyLimit</code
                       >
-                      时，超限请求会进入队列等待而非直接返回 429。适合 Claude Code Agent
-                      并行工具调用场景。
+                      , excess requests wait in a queue instead of returning 429. Suitable for
+                      Claude Code Agent parallel tool call scenarios.
                     </p>
                   </div>
                 </div>
@@ -1111,10 +1160,11 @@
                   </div>
                   <div class="ml-4">
                     <h4 class="text-lg font-semibold text-gray-900 dark:text-white">
-                      请求明细采集
+                      Request detail collection
                     </h4>
                     <p class="text-sm text-gray-500 dark:text-gray-400">
-                      采集后台请求摘要，供“请求明细”标签页按时间、API Key、账户、模型和接口检索
+                      Collects background request summaries so the [Request Details] tab can search
+                      by time, API Key, account, model and endpoint
                     </p>
                   </div>
                 </div>
@@ -1135,14 +1185,14 @@
                 <div>
                   <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                     <i class="fas fa-calendar-day mr-2 text-gray-400"></i>
-                    请求明细保留时间
+                    Request detail retention
                   </label>
                   <div class="mt-1 flex max-w-md flex-col gap-3 sm:flex-row sm:items-end">
                     <div class="flex-1">
                       <label
                         class="mb-1 block text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400"
                       >
-                        天
+                        days
                       </label>
                       <input
                         v-model.number="requestDetailRetentionInput.days"
@@ -1158,7 +1208,7 @@
                       <label
                         class="mb-1 block text-xs font-medium uppercase tracking-wide text-gray-500 dark:text-gray-400"
                       >
-                        小时
+                        hours
                       </label>
                       <input
                         v-model.number="requestDetailRetentionInput.hours"
@@ -1185,8 +1235,9 @@
                     {{ requestDetailRetentionWarning }}
                   </p>
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    新请求明细按小时保留，支持 0-30 天与 0-23 小时组合，总保留时间为 1-720
-                    小时；关闭采集不会删除已保留的数据，直到自然过期
+                    New request details are retained by hour, supporting combinations of 0-30 days
+                    and 0-23 hours, for a total retention of 1-720 hours; turning off collection
+                    does not delete retained data until it expires naturally
                   </p>
                 </div>
 
@@ -1197,17 +1248,18 @@
                     <div class="flex-1">
                       <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                         <i class="fas fa-eye mr-2 text-gray-400"></i>
-                        请求体预览
+                        Request body preview
                       </label>
                       <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                        关闭后，仅影响后续新请求不再保存请求体预览；历史预览可在「请求明细」页面手动清理。
+                        When off, only new requests stop saving request body previews; existing
+                        previews can be cleared manually on the [Request Details] page.
                       </p>
                       <p
                         v-if="claudeConfig.requestDetailBodyPreviewEnabled"
                         class="mt-2 text-xs text-amber-600 dark:text-amber-400"
                       >
                         <i class="fas fa-exclamation-triangle mr-1"></i>
-                        开启请求体预览会增加 Redis 存储压力
+                        Enabling request body preview increases Redis storage pressure
                       </p>
                     </div>
 
@@ -1224,7 +1276,7 @@
                       type="button"
                       @click="handleRequestDetailBodyPreviewToggle"
                     >
-                      <span class="sr-only">切换请求体预览</span>
+                      <span class="sr-only">Toggle request body preview</span>
                       <span
                         class="absolute left-[2px] top-[2px] h-5 w-5 rounded-full border bg-white transition-transform"
                         :class="
@@ -1243,11 +1295,11 @@
                   <i class="fas fa-shield-alt mt-0.5 text-cyan-500"></i>
                   <div class="ml-3">
                     <p class="text-sm text-cyan-700 dark:text-cyan-300">
-                      <strong>采集内容：</strong>
+                      <strong>What is collected:</strong>
                       {{
                         claudeConfig.requestDetailBodyPreviewEnabled
-                          ? '保存脱敏且截断后的请求体预览，以及 Token、费用、耗时和缓存指标，不保存完整原始提示词正文。'
-                          : '仅保存请求摘要字段、Token、费用、耗时和缓存指标，不保存请求体预览与完整原始提示词正文。'
+                          ? 'Stores a redacted, truncated request body preview plus tokens, cost, duration and cache metrics; does not store the full original prompt text.'
+                          : 'Only stores request summary fields, tokens, cost, duration and cache metrics; does not store the request body preview or the full original prompt text.'
                       }}
                     </p>
                   </div>
@@ -1261,9 +1313,9 @@
               class="rounded-lg bg-gray-50 p-4 text-sm text-gray-500 dark:bg-gray-700/50 dark:text-gray-400"
             >
               <i class="fas fa-history mr-2"></i>
-              最后更新：{{ formatDateTime(claudeConfig.updatedAt) }}
+              Last updated: {{ formatDateTime(claudeConfig.updatedAt) }}
               <span v-if="claudeConfig.updatedBy" class="ml-2">
-                由 <strong>{{ claudeConfig.updatedBy }}</strong> 修改
+                By <strong>{{ claudeConfig.updatedBy }}</strong> Edit
               </span>
             </div>
           </div>
@@ -1274,7 +1326,7 @@
           <!-- 加载状态 -->
           <div v-if="serviceRatesLoading" class="py-12 text-center">
             <div class="loading-spinner mx-auto mb-4"></div>
-            <p class="text-gray-500 dark:text-gray-400">正在加载配置...</p>
+            <p class="text-gray-500 dark:text-gray-400">Loading configuration...</p>
           </div>
 
           <div v-else>
@@ -1290,13 +1342,15 @@
                 </div>
                 <div>
                   <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-200">
-                    服务倍率说明
+                    Service multiplier notes
                   </h3>
                   <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                    服务倍率用于计算不同服务的计费费用。以
+                    Service multipliers are used to calculate billing costs for different services.
+                    Using
                     <strong>{{ serviceRates.baseService || 'claude' }}</strong>
-                    为基准（倍率 1.0），其他服务按倍率换算。例如：Gemini 倍率 0.5 表示消耗 $1 只扣除
-                    $0.5 额度。
+                    as the baseline (multiplier 1.0), other services are converted by multiplier.
+                    For example: a Gemini multiplier of 0.5 means consuming $1 deducts only $0.5
+                    quota.
                   </p>
                 </div>
               </div>
@@ -1307,7 +1361,7 @@
               <div class="mb-4 flex items-center justify-between">
                 <h2 class="text-lg font-semibold text-gray-800 dark:text-gray-200">
                   <i class="fas fa-sliders-h mr-2 text-blue-500"></i>
-                  倍率配置
+                  Multiplier settings
                 </h2>
                 <button
                   class="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white hover:bg-blue-600 disabled:opacity-50"
@@ -1315,7 +1369,7 @@
                   @click="saveServiceRates"
                 >
                   <i class="fas fa-save mr-2"></i>
-                  {{ serviceRatesSaving ? '保存中...' : '保存配置' }}
+                  {{ serviceRatesSaving ? 'Saving...' : 'Save configuration' }}
                 </button>
               </div>
 
@@ -1342,7 +1396,7 @@
                           v-if="service === serviceRates.baseService"
                           class="ml-2 rounded bg-blue-100 px-1.5 py-0.5 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300"
                         >
-                          基准服务
+                          Baseline service
                         </span>
                       </div>
                     </div>
@@ -1356,7 +1410,7 @@
                       step="0.1"
                       type="number"
                     />
-                    <span class="text-sm text-gray-500 dark:text-gray-400">倍</span>
+                    <span class="text-sm text-gray-500 dark:text-gray-400">x</span>
                   </div>
                 </div>
               </div>
@@ -1367,9 +1421,9 @@
                 class="mt-4 rounded-lg bg-gray-50 p-3 text-sm text-gray-500 dark:bg-gray-700/50 dark:text-gray-400"
               >
                 <i class="fas fa-history mr-2"></i>
-                最后更新：{{ formatDateTime(serviceRates.updatedAt) }}
+                Last updated: {{ formatDateTime(serviceRates.updatedAt) }}
                 <span v-if="serviceRates.updatedBy" class="ml-2">
-                  由 <strong>{{ serviceRates.updatedBy }}</strong> 修改
+                  By <strong>{{ serviceRates.updatedBy }}</strong> Edit
                 </span>
               </div>
             </div>
@@ -1377,6 +1431,81 @@
         </div>
 
         <!-- 模型价格部分 -->
+        <!-- Display: hide UI elements -->
+        <div v-show="activeSection === 'display'">
+          <p class="mb-4 text-sm text-gray-600 dark:text-gray-400">
+            Choose which parts of the admin panel are shown. Unchecked items are hidden for every
+            admin user. Hidden pages stay reachable by URL; this only declutters the interface.
+          </p>
+          <div class="space-y-6">
+            <div
+              v-for="section in UI_VISIBILITY_CATALOG"
+              :key="section.group"
+              class="rounded-lg border border-gray-200 bg-white/60 p-4 dark:border-gray-700 dark:bg-gray-800/60"
+            >
+              <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-base font-semibold text-gray-900 dark:text-gray-100">
+                    {{ section.title }}
+                  </h4>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">{{ section.description }}</p>
+                </div>
+                <div class="flex gap-3 text-xs">
+                  <button
+                    class="text-blue-600 hover:underline dark:text-blue-400"
+                    type="button"
+                    @click="setDisplayGroup(section, true)"
+                  >
+                    Show all
+                  </button>
+                  <button
+                    class="text-blue-600 hover:underline dark:text-blue-400"
+                    type="button"
+                    @click="setDisplayGroup(section, false)"
+                  >
+                    Hide all
+                  </button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                <label
+                  v-for="item in section.items"
+                  :key="item.key"
+                  class="flex cursor-pointer items-center gap-2 rounded px-2 py-1 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-700"
+                >
+                  <input
+                    :checked="!displayHidden[section.group].includes(item.key)"
+                    class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    type="checkbox"
+                    @change="toggleDisplayItem(section.group, item.key, $event.target.checked)"
+                  />
+                  {{ item.label }}
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 flex items-center gap-3">
+            <button
+              class="btn btn-primary px-6 py-3"
+              :disabled="uiVisibilityStore.saving"
+              type="button"
+              @click="saveDisplaySettings"
+            >
+              <div v-if="uiVisibilityStore.saving" class="loading-spinner mr-2"></div>
+              <i v-else class="fas fa-save mr-2" />
+              {{ uiVisibilityStore.saving ? 'Saving...' : 'Save display settings' }}
+            </button>
+            <button
+              class="btn bg-gray-100 px-6 py-3 text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
+              type="button"
+              @click="resetDisplayDraft"
+            >
+              <i class="fas fa-undo mr-2" />
+              Discard changes
+            </button>
+          </div>
+        </div>
+
         <div v-show="activeSection === 'modelPricing'">
           <ModelPricingSection />
         </div>
@@ -1407,10 +1536,11 @@
             </div>
             <div>
               <h3 class="text-xl font-semibold text-gray-900 dark:text-white">
-                {{ editingPlatform ? '编辑' : '添加' }}通知平台
+                {{ editingPlatform ? 'Edit' : 'Add' }} Notification platforms
               </h3>
               <p class="mt-0.5 text-sm text-gray-600 dark:text-gray-400">
-                配置{{ editingPlatform ? '并更新' : '新的' }}Webhook通知渠道
+                Configuration {{ editingPlatform ? 'and update' : 'New' }} Webhook notification
+                channels
               </p>
             </div>
           </div>
@@ -1432,7 +1562,7 @@
               class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               <i class="fas fa-layer-group mr-2 text-gray-400"></i>
-              平台类型
+              Platform type
             </label>
             <div class="relative">
               <select
@@ -1440,15 +1570,15 @@
                 class="w-full appearance-none rounded-xl border border-gray-300 bg-white px-4 py-3 pr-10 text-gray-900 shadow-sm transition-all focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
                 :disabled="editingPlatform"
               >
-                <option value="wechat_work">🟢 企业微信</option>
-                <option value="dingtalk">🔵 钉钉</option>
-                <option value="feishu">🟦 飞书</option>
+                <option value="wechat_work">🟢 WeCom</option>
+                <option value="dingtalk">🔵 DingTalk</option>
+                <option value="feishu">🟦 Feishu</option>
                 <option value="slack">🟣 Slack</option>
                 <option value="discord">🟪 Discord</option>
                 <option value="telegram">✈️ Telegram</option>
                 <option value="bark">🔔 Bark</option>
-                <option value="smtp">📧 邮件通知</option>
-                <option value="custom">⚙️ 自定义</option>
+                <option value="smtp">📧 Email notification</option>
+                <option value="custom">⚙️ Custom</option>
               </select>
               <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
                 <i class="fas fa-chevron-down text-gray-400"></i>
@@ -1456,7 +1586,7 @@
             </div>
             <p v-if="editingPlatform" class="mt-1 text-xs text-amber-600 dark:text-amber-400">
               <i class="fas fa-info-circle mr-1"></i>
-              编辑模式下不能更改平台类型
+              Platform type cannot be changed in edit mode
             </p>
           </div>
 
@@ -1466,13 +1596,13 @@
               class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               <i class="fas fa-tag mr-2 text-gray-400"></i>
-              名称
-              <span class="ml-2 text-xs text-gray-500">(可选)</span>
+              Name
+              <span class="ml-2 text-xs text-gray-500">(optional)</span>
             </label>
             <input
               v-model="platformForm.name"
               class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-500"
-              placeholder="例如：运维群通知、开发测试群"
+              placeholder="e.g.: Ops group alerts, Dev test group"
               type="text"
             />
           </div>
@@ -1536,12 +1666,12 @@
               <input
                 v-model="platformForm.botToken"
                 class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 font-mono text-sm text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-500"
-                placeholder="例如：123456789:ABCDEFghijk-xyz"
+                placeholder="e.g.: 123456789:ABCDEFghijk-xyz"
                 required
                 type="text"
               />
               <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                在 Telegram 的 @BotFather 中创建机器人后获得的 Token
+                Token obtained after creating a bot with @BotFather in Telegram
               </p>
             </div>
 
@@ -1556,12 +1686,12 @@
               <input
                 v-model="platformForm.chatId"
                 class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 font-mono text-sm text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-500"
-                placeholder="例如：123456789 或 -1001234567890"
+                placeholder="e.g.: 123456789 or -1001234567890"
                 required
                 type="text"
               />
               <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                可使用 @userinfobot、@RawDataBot 或 API 获取聊天/频道的 Chat ID
+                Use @userinfobot, @RawDataBot or the API to get a chat/channel Chat ID
               </p>
             </div>
 
@@ -1570,17 +1700,18 @@
                 class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 <i class="fas fa-globe mr-2 text-gray-400"></i>
-                API 基础地址
-                <span class="ml-2 text-xs text-gray-500">(可选)</span>
+                API base URL
+                <span class="ml-2 text-xs text-gray-500">(optional)</span>
               </label>
               <input
                 v-model="platformForm.apiBaseUrl"
                 class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 font-mono text-sm text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-500"
-                placeholder="默认: https://api.telegram.org"
+                placeholder="Default: https://api.telegram.org"
                 type="url"
               />
               <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                使用自建 Bot API 时可覆盖默认域名，需以 http 或 https 开头
+                When using a self-hosted Bot API you can override the default domain; must start
+                with http or https
               </p>
             </div>
 
@@ -1589,17 +1720,18 @@
                 class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 <i class="fas fa-route mr-2 text-gray-400"></i>
-                代理地址
-                <span class="ml-2 text-xs text-gray-500">(可选)</span>
+                Proxy address
+                <span class="ml-2 text-xs text-gray-500">(optional)</span>
               </label>
               <input
                 v-model="platformForm.proxyUrl"
                 class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 font-mono text-sm text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-500"
-                placeholder="例如：socks5://user:pass@127.0.0.1:1080"
+                placeholder="e.g.: socks5://user:pass@127.0.0.1:1080"
                 type="text"
               />
               <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                支持 http、https、socks4/4a/5 代理，留空则直接连接 Telegram 官方 API
+                Supports http, https, socks4/4a/5 proxies; leave blank to connect directly to the
+                official Telegram API
               </p>
             </div>
 
@@ -1607,7 +1739,10 @@
               class="flex items-start rounded-lg bg-blue-50 p-3 text-sm text-blue-700 dark:bg-blue-900/20 dark:text-blue-300"
             >
               <i class="fas fa-info-circle mr-2 mt-0.5"></i>
-              <div>机器人需先加入对应群组或频道并授予发送消息权限，通知会以纯文本方式发送。</div>
+              <div>
+                The bot must first join the group or channel and be granted permission to send
+                messages; notifications are sent as plain text.
+              </div>
             </div>
           </div>
 
@@ -1619,18 +1754,18 @@
                 class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 <i class="fas fa-key mr-2 text-gray-400"></i>
-                设备密钥 (Device Key)
+                Device Key
                 <span class="ml-1 text-xs text-red-500">*</span>
               </label>
               <input
                 v-model="platformForm.deviceKey"
                 class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 font-mono text-sm text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-500"
-                placeholder="例如：aBcDeFgHiJkLmNoPqRsTuVwX"
+                placeholder="e.g.: aBcDeFgHiJkLmNoPqRsTuVwX"
                 required
                 type="text"
               />
               <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                在Bark App中查看您的推送密钥
+                Find your push key in the Bark app
               </p>
             </div>
 
@@ -1640,13 +1775,13 @@
                 class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 <i class="fas fa-server mr-2 text-gray-400"></i>
-                服务器地址
-                <span class="ml-2 text-xs text-gray-500">(可选)</span>
+                Server address
+                <span class="ml-2 text-xs text-gray-500">(optional)</span>
               </label>
               <input
                 v-model="platformForm.serverUrl"
                 class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 font-mono text-sm text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-500"
-                placeholder="默认: https://api.day.app/push"
+                placeholder="Default: https://api.day.app/push"
                 type="url"
               />
             </div>
@@ -1657,17 +1792,17 @@
                 class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 <i class="fas fa-flag mr-2 text-gray-400"></i>
-                通知级别
+                Notification level
               </label>
               <select
                 v-model="platformForm.level"
                 class="w-full appearance-none rounded-xl border border-gray-300 bg-white px-4 py-3 pr-10 text-gray-900 shadow-sm transition-all focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
               >
-                <option value="">自动（根据通知类型）</option>
-                <option value="passive">被动</option>
-                <option value="active">默认</option>
-                <option value="timeSensitive">时效性</option>
-                <option value="critical">紧急</option>
+                <option value="">Auto (based on notification type)</option>
+                <option value="passive">Passive</option>
+                <option value="active">Default</option>
+                <option value="timeSensitive">Validity</option>
+                <option value="critical">Urgent</option>
               </select>
             </div>
 
@@ -1677,21 +1812,21 @@
                 class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 <i class="fas fa-volume-up mr-2 text-gray-400"></i>
-                通知声音
+                Notification sound
               </label>
               <select
                 v-model="platformForm.sound"
                 class="w-full appearance-none rounded-xl border border-gray-300 bg-white px-4 py-3 pr-10 text-gray-900 shadow-sm transition-all focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
               >
-                <option value="">自动（根据通知类型）</option>
-                <option value="default">默认</option>
-                <option value="alarm">警报</option>
-                <option value="bell">铃声</option>
-                <option value="birdsong">鸟鸣</option>
-                <option value="electronic">电子音</option>
-                <option value="glass">玻璃</option>
-                <option value="horn">喇叭</option>
-                <option value="silence">静音</option>
+                <option value="">Auto (based on notification type)</option>
+                <option value="default">Default</option>
+                <option value="alarm">Alert</option>
+                <option value="bell">Bell</option>
+                <option value="birdsong">Birdsong</option>
+                <option value="electronic">Electronic</option>
+                <option value="glass">Glass</option>
+                <option value="horn">Speaker</option>
+                <option value="silence">Silent</option>
               </select>
             </div>
 
@@ -1701,13 +1836,13 @@
                 class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 <i class="fas fa-folder mr-2 text-gray-400"></i>
-                通知分组
-                <span class="ml-2 text-xs text-gray-500">(可选)</span>
+                Notification group
+                <span class="ml-2 text-xs text-gray-500">(optional)</span>
               </label>
               <input
                 v-model="platformForm.group"
                 class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-500"
-                placeholder="默认: claude-relay"
+                placeholder="Default: claude-relay"
                 type="text"
               />
             </div>
@@ -1716,9 +1851,9 @@
             <div class="mt-2 flex items-start rounded-lg bg-blue-50 p-3 dark:bg-blue-900/20">
               <i class="fas fa-info-circle mr-2 mt-0.5 text-blue-600 dark:text-blue-400"></i>
               <div class="text-sm text-blue-700 dark:text-blue-300">
-                <p>1. 在iPhone上安装Bark App</p>
-                <p>2. 打开App获取您的设备密钥</p>
-                <p>3. 将密钥粘贴到上方输入框</p>
+                <p>1. Install the Bark app on your iPhone</p>
+                <p>2. Open the app to get your device key</p>
+                <p>3. Paste the key into the input box above</p>
               </div>
             </div>
           </div>
@@ -1731,13 +1866,13 @@
                 class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 <i class="fas fa-server mr-2 text-gray-400"></i>
-                SMTP 服务器
+                SMTP server
                 <span class="ml-1 text-xs text-red-500">*</span>
               </label>
               <input
                 v-model="platformForm.host"
                 class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-500"
-                placeholder="例如: smtp.gmail.com"
+                placeholder="e.g.: smtp.gmail.com"
                 required
                 type="text"
               />
@@ -1750,7 +1885,7 @@
                   class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
                 >
                   <i class="fas fa-plug mr-2 text-gray-400"></i>
-                  端口
+                  Port
                 </label>
                 <input
                   v-model.number="platformForm.port"
@@ -1761,7 +1896,7 @@
                   type="number"
                 />
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  默认: 587 (TLS) 或 465 (SSL)
+                  Default: 587 (TLS) or 465 (SSL)
                 </p>
               </div>
 
@@ -1770,14 +1905,14 @@
                   class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
                 >
                   <i class="fas fa-shield-alt mr-2 text-gray-400"></i>
-                  加密方式
+                  Encryption
                 </label>
                 <select
                   v-model="platformForm.secure"
                   class="w-full appearance-none rounded-xl border border-gray-300 bg-white px-4 py-3 pr-10 text-gray-900 shadow-sm transition-all focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white"
                 >
-                  <option :value="false">STARTTLS (端口587)</option>
-                  <option :value="true">SSL/TLS (端口465)</option>
+                  <option :value="false">STARTTLS (port 587)</option>
+                  <option :value="true">SSL/TLS (port 465)</option>
                 </select>
               </div>
             </div>
@@ -1788,7 +1923,7 @@
                 class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 <i class="fas fa-user mr-2 text-gray-400"></i>
-                用户名
+                Username
                 <span class="ml-1 text-xs text-red-500">*</span>
               </label>
               <input
@@ -1806,18 +1941,18 @@
                 class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 <i class="fas fa-lock mr-2 text-gray-400"></i>
-                密码 / 应用密码
+                Password / App password
                 <span class="ml-1 text-xs text-red-500">*</span>
               </label>
               <input
                 v-model="platformForm.pass"
                 class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-500"
-                placeholder="邮箱密码或应用专用密码"
+                placeholder="Email password or app-specific password"
                 required
                 type="password"
               />
               <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                建议使用应用专用密码，而非邮箱登录密码
+                Use an app-specific password rather than your email login password
               </p>
             </div>
 
@@ -1827,13 +1962,13 @@
                 class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 <i class="fas fa-paper-plane mr-2 text-gray-400"></i>
-                发件人邮箱
-                <span class="ml-2 text-xs text-gray-500">(可选)</span>
+                Sender email
+                <span class="ml-2 text-xs text-gray-500">(optional)</span>
               </label>
               <input
                 v-model="platformForm.from"
                 class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 shadow-sm transition-all placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:placeholder:text-gray-500"
-                placeholder="默认使用用户名邮箱"
+                placeholder="Uses the username email by default"
                 type="email"
               />
             </div>
@@ -1844,7 +1979,7 @@
                 class="mb-2 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 <i class="fas fa-envelope mr-2 text-gray-400"></i>
-                收件人邮箱
+                Recipient email
                 <span class="ml-1 text-xs text-red-500">*</span>
               </label>
               <input
@@ -1854,7 +1989,9 @@
                 required
                 type="email"
               />
-              <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">接收通知的邮箱地址</p>
+              <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                Email address to receive notifications
+              </p>
             </div>
           </div>
 
@@ -1876,14 +2013,14 @@
                     class="ml-3 flex items-center text-sm font-medium text-gray-700 dark:text-gray-300"
                   >
                     <i class="fas fa-shield-alt mr-2 text-gray-400"></i>
-                    启用签名验证
+                    Enable signature verification
                   </span>
                 </label>
                 <span
                   v-if="platformForm.enableSign"
                   class="rounded-full bg-green-100 px-2 py-1 text-xs font-medium text-green-700 dark:bg-green-900/50 dark:text-green-400"
                 >
-                  已启用
+                  Enabled
                 </span>
               </div>
               <transition
@@ -1896,7 +2033,7 @@
               >
                 <div v-if="platformForm.enableSign">
                   <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                    签名密钥
+                    Signing key
                   </label>
                   <input
                     v-model="platformForm.secret"
@@ -1918,7 +2055,7 @@
         <div class="flex items-center justify-between">
           <div class="text-xs text-gray-500 dark:text-gray-400">
             <i class="fas fa-asterisk mr-1 text-red-500"></i>
-            必填项
+            Required
           </div>
           <div class="flex space-x-3">
             <button
@@ -1926,7 +2063,7 @@
               @click="closePlatformModal"
             >
               <i class="fas fa-times mr-2 transition-transform group-hover:scale-110"></i>
-              取消
+              Cancel
             </button>
             <button
               class="group flex items-center rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-medium text-blue-700 shadow-sm transition-all hover:bg-blue-100 hover:shadow-md dark:border-blue-800 dark:bg-blue-900/50 dark:text-blue-300 dark:hover:bg-blue-900/70"
@@ -1939,7 +2076,7 @@
                   testingConnection ? 'fas fa-spinner fa-spin' : 'fas fa-vial group-hover:scale-110'
                 "
               ></i>
-              {{ testingConnection ? '测试中...' : '测试连接' }}
+              {{ testingConnection ? 'Testing...' : 'Test connection' }}
             </button>
             <button
               class="group flex items-center rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2.5 text-sm font-medium text-white shadow-md transition-all hover:from-blue-700 hover:to-indigo-700 hover:shadow-lg disabled:cursor-not-allowed disabled:from-gray-400 disabled:to-gray-500"
@@ -1952,7 +2089,7 @@
                   savingPlatform ? 'fas fa-spinner fa-spin' : 'fas fa-save group-hover:scale-110'
                 "
               ></i>
-              {{ savingPlatform ? '保存中...' : editingPlatform ? '保存修改' : '添加平台' }}
+              {{ savingPlatform ? 'Saving...' : editingPlatform ? 'Save changes' : 'Add platform' }}
             </button>
           </div>
         </div>
@@ -1978,6 +2115,7 @@ import { ref, reactive, onMounted, onBeforeUnmount, watch, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { showToast } from '@/utils/tools'
 import { useSettingsStore } from '@/stores/settings'
+import { useUiVisibilityStore, UI_VISIBILITY_CATALOG } from '@/stores/uiVisibility'
 
 import * as httpApis from '@/utils/http_apis'
 import ConfirmModal from '@/components/common/ConfirmModal.vue'
@@ -1998,6 +2136,36 @@ const iconFileInput = ref()
 // 当前激活的设置部分
 const activeSection = ref('branding')
 
+// Display settings (hide UI elements)
+const uiVisibilityStore = useUiVisibilityStore()
+const cloneHidden = () => ({
+  tabs: [...(uiVisibilityStore.hidden.tabs || [])],
+  dashboard: [...(uiVisibilityStore.hidden.dashboard || [])],
+  accountColumns: [...(uiVisibilityStore.hidden.accountColumns || [])]
+})
+const displayHidden = ref(cloneHidden())
+const resetDisplayDraft = () => {
+  displayHidden.value = cloneHidden()
+}
+const toggleDisplayItem = (group, key, visible) => {
+  const list = displayHidden.value[group].filter((k) => k !== key)
+  if (!visible) list.push(key)
+  displayHidden.value[group] = list
+}
+const setDisplayGroup = (section, visible) => {
+  displayHidden.value[section.group] = visible ? [] : section.items.map((item) => item.key)
+}
+const saveDisplaySettings = async () => {
+  const res = await uiVisibilityStore.save(displayHidden.value)
+  if (res?.success) {
+    resetDisplayDraft()
+    showToast('Display settings saved', 'success')
+  } else {
+    showToast(res?.message || 'Failed to save display settings', 'error')
+  }
+}
+uiVisibilityStore.load(true).then(resetDisplayDraft)
+
 // 组件挂载状态
 const isMounted = ref(true)
 
@@ -2010,16 +2178,16 @@ const confirmModalConfig = ref({
   title: '',
   message: '',
   type: 'primary',
-  confirmText: '确认',
-  cancelText: '取消'
+  confirmText: 'Confirm',
+  cancelText: 'Cancel'
 })
 const confirmResolve = ref(null)
 
 const showConfirm = (
   title,
   message,
-  confirmText = '确认',
-  cancelText = '取消',
+  confirmText = 'Confirm',
+  cancelText = 'Cancel',
   type = 'primary'
 ) => {
   return new Promise((resolve) => {
@@ -2084,7 +2252,7 @@ const claudeConfigLoading = ref(false)
 const claudeConfig = ref({
   claudeCodeOnlyEnabled: false,
   globalSessionBindingEnabled: false,
-  sessionBindingErrorMessage: '你的本地session已污染，请清理后使用。',
+  sessionBindingErrorMessage: 'Your local session is contaminated, please clean it up before use.',
   sessionBindingTtlDays: 1,
   userMessageQueueEnabled: false, // 与后端默认值保持一致
   userMessageQueueDelayMs: 200,
@@ -2143,19 +2311,19 @@ const requestDetailRetentionError = computed(() => {
   const hours = normalizeRetentionPart(requestDetailRetentionInput.hours)
 
   if (days < 0 || days > 30) {
-    return '天数必须在 0 到 30 之间'
+    return 'Days must be between 0 and 30'
   }
 
   if (hours < 0 || hours > 23) {
-    return '小时数必须在 0 到 23 之间'
+    return 'Hours must be between 0 and 23'
   }
 
   if (requestDetailRetentionTotalHours.value < 1) {
-    return '请求明细保留时间至少需要 1 小时'
+    return 'Request detail retention must be at least 1 hour'
   }
 
   if (requestDetailRetentionTotalHours.value > REQUEST_DETAIL_RETENTION_MAX_HOURS) {
-    return '请求明细保留时间不能超过 30 天'
+    return 'Request detail retention cannot exceed 30 days'
   }
 
   return ''
@@ -2166,7 +2334,7 @@ const requestDetailRetentionWarning = computed(() => {
     !requestDetailRetentionError.value &&
     requestDetailRetentionTotalHours.value > REQUEST_DETAIL_RETENTION_WARNING_HOURS
   ) {
-    return '保留时间超过 72 小时会增加 Redis 存储压力'
+    return 'Retention over 72 hours increases Redis storage pressure'
   }
   return ''
 })
@@ -2191,7 +2359,7 @@ const handleRequestDetailBodyPreviewToggle = async () => {
     await saveClaudeConfig({ requestDetailBodyPreviewEnabled: nextValue })
   } catch (error) {
     if (error?.name === 'AbortError') return
-    showToast('更新请求体预览配置失败', 'error')
+    showToast('Failed to update request body preview setting', 'error')
     console.error(error)
   } finally {
     requestDetailBodyPreviewSaving.value = false
@@ -2389,7 +2557,7 @@ onMounted(async () => {
       await loadServiceRates()
     }
   } catch (error) {
-    showToast('加载设置失败', 'error')
+    showToast('Failed to load settings', 'error')
   }
 })
 
@@ -2440,7 +2608,7 @@ const loadWebhookConfig = async () => {
   } catch (error) {
     if (error.name === 'AbortError') return
     if (!isMounted.value) return
-    showToast('获取webhook配置失败', 'error')
+    showToast('Failed to get webhook settings', 'error')
     console.error(error)
   }
 }
@@ -2462,12 +2630,12 @@ const saveWebhookConfig = async () => {
     })
     if (response.success && isMounted.value) {
       webhookConfig.value = payload
-      showToast('配置已保存', 'success')
+      showToast('Configuration saved', 'success')
     }
   } catch (error) {
     if (error.name === 'AbortError') return
     if (!isMounted.value) return
-    showToast('保存配置失败', 'error')
+    showToast('Failed to save configuration', 'error')
     console.error(error)
   }
 }
@@ -2485,7 +2653,8 @@ const loadClaudeConfig = async () => {
         claudeCodeOnlyEnabled: response.config?.claudeCodeOnlyEnabled ?? false,
         globalSessionBindingEnabled: response.config?.globalSessionBindingEnabled ?? false,
         sessionBindingErrorMessage:
-          response.config?.sessionBindingErrorMessage || '你的本地session已污染，请清理后使用。',
+          response.config?.sessionBindingErrorMessage ||
+          'Your local session is contaminated, please clean it up before use.',
         sessionBindingTtlDays: response.config?.sessionBindingTtlDays ?? 1,
         userMessageQueueEnabled: response.config?.userMessageQueueEnabled ?? false, // 与后端默认值保持一致
         userMessageQueueDelayMs: response.config?.userMessageQueueDelayMs ?? 200,
@@ -2507,7 +2676,7 @@ const loadClaudeConfig = async () => {
   } catch (error) {
     if (error.name === 'AbortError') return
     if (!isMounted.value) return
-    showToast('获取 Claude 转发配置失败', 'error')
+    showToast('Failed to get Claude relay settings', 'error')
     console.error(error)
   } finally {
     if (isMounted.value) {
@@ -2566,22 +2735,22 @@ const saveClaudeConfig = async (options = {}) => {
       }
       syncRequestDetailRetentionInput(claudeConfig.value.requestDetailRetentionHours)
       showToast(
-        response.warning || response.message || 'Claude 转发配置已保存',
+        response.warning || response.message || 'Claude relay settings saved',
         response.warning ? 'warning' : 'success'
       )
       return response
     }
 
     if (isMounted.value) {
-      showToast(response.message || '保存 Claude 转发配置失败', 'error')
+      showToast(response.message || 'Failed to save Claude relay settings', 'error')
     }
     return response
   } catch (error) {
     if (error.name === 'AbortError') return
     if (!isMounted.value) return
-    showToast('保存 Claude 转发配置失败', 'error')
+    showToast('Failed to save Claude relay settings', 'error')
     console.error(error)
-    return { success: false, message: error.message || '保存 Claude 转发配置失败' }
+    return { success: false, message: error.message || 'Failed to save Claude relay settings' }
   }
 }
 
@@ -2604,7 +2773,7 @@ const loadServiceRates = async () => {
   } catch (error) {
     if (error.name === 'AbortError') return
     if (!isMounted.value) return
-    console.error('加载服务倍率配置失败:', error)
+    console.error('Failed to load service multiplier configuration:', error)
   } finally {
     if (isMounted.value) {
       serviceRatesLoading.value = false
@@ -2627,12 +2796,12 @@ const saveServiceRates = async () => {
     if (response.success && isMounted.value) {
       serviceRates.value.updatedAt = response.data?.updatedAt || new Date().toISOString()
       serviceRates.value.updatedBy = response.data?.updatedBy
-      showToast('服务倍率配置已保存', 'success')
+      showToast('Service multiplier configuration saved', 'success')
     }
   } catch (error) {
     if (error.name === 'AbortError') return
     if (!isMounted.value) return
-    showToast('保存服务倍率配置失败', 'error')
+    showToast('Failed to save service multiplier configuration', 'error')
     console.error(error)
   } finally {
     if (isMounted.value) {
@@ -2719,27 +2888,27 @@ const validateUrl = () => {
 const validatePlatformForm = () => {
   if (platformForm.value.type === 'bark') {
     if (!platformForm.value.deviceKey) {
-      showToast('请输入Bark设备密钥', 'error')
+      showToast('Enter Bark device key', 'error')
       return false
     }
   } else if (platformForm.value.type === 'telegram') {
     if (!platformForm.value.botToken) {
-      showToast('请输入 Telegram 机器人 Token', 'error')
+      showToast('Enter Telegram bot Token', 'error')
       return false
     }
     if (!platformForm.value.chatId) {
-      showToast('请输入 Telegram Chat ID', 'error')
+      showToast('Enter Telegram Chat ID', 'error')
       return false
     }
     if (platformForm.value.apiBaseUrl) {
       try {
         const parsed = new URL(platformForm.value.apiBaseUrl)
         if (!['http:', 'https:'].includes(parsed.protocol)) {
-          showToast('Telegram API 基础地址仅支持 http 或 https', 'error')
+          showToast('Telegram API base URL only supports http or https', 'error')
           return false
         }
       } catch (error) {
-        showToast('请输入有效的 Telegram API 基础地址', 'error')
+        showToast('Enter a valid Telegram API base URL', 'error')
         return false
       }
     }
@@ -2748,35 +2917,35 @@ const validatePlatformForm = () => {
         const parsed = new URL(platformForm.value.proxyUrl)
         const supportedProtocols = ['http:', 'https:', 'socks4:', 'socks4a:', 'socks5:']
         if (!supportedProtocols.includes(parsed.protocol)) {
-          showToast('Telegram 代理仅支持 http/https/socks 协议', 'error')
+          showToast('Telegram proxy only supports http/https/socks protocols', 'error')
           return false
         }
       } catch (error) {
-        showToast('请输入有效的 Telegram 代理地址', 'error')
+        showToast('Enter a valid Telegram proxy address', 'error')
         return false
       }
     }
   } else if (platformForm.value.type === 'smtp') {
     const requiredFields = [
-      { field: 'host', message: 'SMTP服务器' },
-      { field: 'user', message: '用户名' },
-      { field: 'pass', message: '密码' },
-      { field: 'to', message: '收件人邮箱' }
+      { field: 'host', message: 'SMTP server' },
+      { field: 'user', message: 'Username' },
+      { field: 'pass', message: 'Password' },
+      { field: 'to', message: 'Recipient email' }
     ]
 
     for (const { field, message } of requiredFields) {
       if (!platformForm.value[field]) {
-        showToast(`请输入${message}`, 'error')
+        showToast(`Please enter ${message}`, 'error')
         return false
       }
     }
   } else {
     if (!platformForm.value.url) {
-      showToast('请输入Webhook URL', 'error')
+      showToast('Enter Webhook URL', 'error')
       return false
     }
     if (urlError.value) {
-      showToast('请输入有效的Webhook URL', 'error')
+      showToast('Enter a valid Webhook URL', 'error')
       return false
     }
   }
@@ -2810,14 +2979,14 @@ const savePlatform = async () => {
     }
 
     if (response.success && isMounted.value) {
-      showToast(editingPlatform.value ? '平台已更新' : '平台已添加', 'success')
+      showToast(editingPlatform.value ? 'Platform updated' : 'Platform added', 'success')
       await loadWebhookConfig()
       closePlatformModal()
     }
   } catch (error) {
     if (error.name === 'AbortError') return
     if (!isMounted.value) return
-    showToast(error.message || '操作失败', 'error')
+    showToast(error.message || 'Operation failed', 'error')
     console.error(error)
   } finally {
     if (isMounted.value) {
@@ -2864,7 +3033,15 @@ const editPlatform = (platform) => {
 const deletePlatform = async (id) => {
   if (!isMounted.value) return
 
-  if (!(await showConfirm('删除平台', '确定要删除这个平台吗？', '删除', '取消', 'danger'))) {
+  if (
+    !(await showConfirm(
+      'Delete platform',
+      'Are you sure you want to delete this platform?',
+      'Delete',
+      'Cancel',
+      'danger'
+    ))
+  ) {
     return
   }
 
@@ -2873,13 +3050,13 @@ const deletePlatform = async (id) => {
       signal: abortController.value.signal
     })
     if (response.success && isMounted.value) {
-      showToast('平台已删除', 'success')
+      showToast('Platform deleted', 'success')
       await loadWebhookConfig()
     }
   } catch (error) {
     if (error.name === 'AbortError') return
     if (!isMounted.value) return
-    showToast('删除失败', 'error')
+    showToast('Delete failed', 'error')
     console.error(error)
   }
 }
@@ -2899,7 +3076,7 @@ const togglePlatform = async (id) => {
   } catch (error) {
     if (error.name === 'AbortError') return
     if (!isMounted.value) return
-    showToast('操作失败', 'error')
+    showToast('Operation failed', 'error')
     console.error(error)
   }
 }
@@ -2944,12 +3121,12 @@ const testPlatform = async (platform) => {
       signal: abortController.value.signal
     })
     if (response.success && isMounted.value) {
-      showToast('测试成功', 'success')
+      showToast('Test succeeded', 'success')
     }
   } catch (error) {
     if (error.name === 'AbortError') return
     if (!isMounted.value) return
-    showToast(error.error || error.message || '测试失败', 'error')
+    showToast(error.error || error.message || 'Test failed', 'error')
     console.error(error)
   }
 }
@@ -2967,12 +3144,12 @@ const testPlatformForm = async () => {
       signal: abortController.value.signal
     })
     if (response.success && isMounted.value) {
-      showToast('测试成功', 'success')
+      showToast('Test succeeded', 'success')
     }
   } catch (error) {
     if (error.name === 'AbortError') return
     if (!isMounted.value) return
-    showToast(error.error || error.message || '测试失败', 'error')
+    showToast(error.error || error.message || 'Test failed', 'error')
     console.error(error)
   } finally {
     if (isMounted.value) {
@@ -2990,13 +3167,16 @@ const sendTestNotification = async () => {
       signal: abortController.value.signal
     })
     if (response.success && isMounted.value) {
-      showToast('测试通知已发送', 'success')
+      showToast('Test notification sent', 'success')
     }
   } catch (error) {
     if (error.name === 'AbortError') return
     if (!isMounted.value) return
     const errorMessage =
-      error?.response?.data?.message || error?.response?.data?.error || error?.message || '发送失败'
+      error?.response?.data?.message ||
+      error?.response?.data?.error ||
+      error?.message ||
+      'Send failed'
     showToast(errorMessage, 'error')
     console.error(error)
   }
@@ -3050,15 +3230,15 @@ const closePlatformModal = () => {
 // 辅助函数
 const getPlatformName = (type) => {
   const names = {
-    wechat_work: '企业微信',
-    dingtalk: '钉钉',
-    feishu: '飞书',
+    wechat_work: 'WeCom',
+    dingtalk: 'DingTalk',
+    feishu: 'Feishu',
     slack: 'Slack',
     discord: 'Discord',
     telegram: 'Telegram',
     bark: 'Bark',
-    smtp: '邮件通知',
-    custom: '自定义'
+    smtp: 'Email notification',
+    custom: 'Custom'
   }
   return names[type] || type
 }
@@ -3080,15 +3260,16 @@ const getPlatformIcon = (type) => {
 
 const getWebhookHint = (type) => {
   const hints = {
-    wechat_work: '请在企业微信群机器人设置中获取Webhook地址',
-    dingtalk: '请在钉钉群机器人设置中获取Webhook地址',
-    feishu: '请在飞书群机器人设置中获取Webhook地址',
-    slack: '请在Slack应用的Incoming Webhooks中获取地址',
-    discord: '请在Discord服务器的集成设置中创建Webhook',
-    telegram: '使用 @BotFather 创建机器人并复制 Token，Chat ID 可通过 @userinfobot 或相关工具获取',
-    bark: '请在Bark App中查看您的设备密钥',
-    smtp: '请配置SMTP服务器信息，支持Gmail、QQ邮箱等',
-    custom: '请输入完整的Webhook接收地址'
+    wechat_work: 'Get the Webhook address from the WeCom group bot settings',
+    dingtalk: 'Get the Webhook address from the DingTalk group bot settings',
+    feishu: 'Get the Webhook address from the Feishu group bot settings',
+    slack: 'Get the address from Incoming Webhooks in your Slack app',
+    discord: 'Create a Webhook in the integration settings of your Discord server',
+    telegram:
+      'Create a bot with @BotFather and copy the Token; get the Chat ID via @userinfobot or similar tools',
+    bark: 'Find your device key in the Bark app',
+    smtp: 'Configure SMTP server info; Gmail, QQ Mail and others are supported',
+    custom: 'Enter the full Webhook receiving address'
   }
   return hints[type] || ''
 }
@@ -3101,24 +3282,24 @@ const formatTelegramToken = (token) => {
 
 const getNotificationTypeName = (type) => {
   const names = {
-    accountAnomaly: '账号异常',
-    quotaWarning: '配额警告',
-    systemError: '系统错误',
-    securityAlert: '安全警报',
-    rateLimitRecovery: '限流恢复',
-    test: '测试通知'
+    accountAnomaly: 'Account error',
+    quotaWarning: 'Quota warning',
+    systemError: 'System error',
+    securityAlert: 'Security alert',
+    rateLimitRecovery: 'Rate limit recovered',
+    test: 'Test notification'
   }
   return names[type] || type
 }
 
 const getNotificationTypeDescription = (type) => {
   const descriptions = {
-    accountAnomaly: '账号状态异常、认证失败等',
-    quotaWarning: 'API调用配额不足警告',
-    systemError: '系统运行错误和故障',
-    securityAlert: '安全相关的警报通知',
-    rateLimitRecovery: '限流状态恢复时发送提醒',
-    test: '用于测试Webhook连接是否正常'
+    accountAnomaly: 'Account status errors, authentication failures, etc.',
+    quotaWarning: 'API call quota low warning',
+    systemError: 'System runtime errors and failures',
+    securityAlert: 'Security-related alert notifications',
+    rateLimitRecovery: 'Send a reminder when rate limit status recovers',
+    test: 'Used to test whether the Webhook connection works'
   }
   return descriptions[type] || ''
 }
@@ -3135,12 +3316,12 @@ const saveOemSettings = async () => {
     }
     const result = await settingsStore.saveOemSettings(settings)
     if (result && result.success) {
-      showToast('OEM设置保存成功', 'success')
+      showToast('OEM settings saved successfully', 'success')
     } else {
-      showToast(result?.message || '保存失败', 'error')
+      showToast(result?.message || 'Save failed', 'error')
     }
   } catch (error) {
-    showToast('保存OEM设置失败', 'error')
+    showToast('Failed to save OEM settings', 'error')
   }
 }
 
@@ -3148,10 +3329,10 @@ const saveOemSettings = async () => {
 const resetOemSettings = async () => {
   if (
     !(await showConfirm(
-      '重置设置',
-      '确定要重置为默认设置吗？\n\n这将清除所有自定义的网站名称和图标设置。',
-      '重置',
-      '取消',
+      'Reset settings',
+      'Are you sure you want to reset to default settings?\n\n This clears all custom site name and icon settings.',
+      'Reset',
+      'Cancel',
       'warning'
     ))
   )
@@ -3160,12 +3341,12 @@ const resetOemSettings = async () => {
   try {
     const result = await settingsStore.resetOemSettings()
     if (result && result.success) {
-      showToast('已重置为默认设置', 'success')
+      showToast('Reset to default settings', 'success')
     } else {
-      showToast('重置失败', 'error')
+      showToast('Reset failed', 'error')
     }
   } catch (error) {
-    showToast('重置失败', 'error')
+    showToast('Reset failed', 'error')
   }
 }
 
@@ -3186,7 +3367,7 @@ const handleIconUpload = async (event) => {
     const base64Data = await settingsStore.fileToBase64(file)
     oemSettings.value.siteIconData = base64Data
   } catch (error) {
-    showToast('文件读取失败', 'error')
+    showToast('Failed to read file', 'error')
   }
 
   // 清除input的值，允许重复选择同一文件

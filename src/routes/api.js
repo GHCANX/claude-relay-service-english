@@ -148,8 +148,8 @@ async function handleMessagesRequest(req, res) {
           type: 'permission_error',
           message:
             requiredService === 'gemini'
-              ? '此 API Key 无权访问 Gemini 服务'
-              : '此 API Key 无权访问 Claude 服务'
+              ? 'This API Key does not have access to Gemini services'
+              : 'This API Key does not have access to Claude services'
         }
       })
     }
@@ -192,7 +192,7 @@ async function handleMessagesRequest(req, res) {
         return res.status(403).json({
           error: {
             type: 'forbidden',
-            message: '暂无该模型访问权限'
+            message: 'No access to this model'
           }
         })
       }
@@ -1484,7 +1484,7 @@ router.get('/v1/models', authenticateApiKey, async (req, res) => {
         return res.status(403).json({
           error: {
             type: 'permission_error',
-            message: '此 API Key 无权访问 Gemini 服务'
+            message: 'This API Key does not have access to Gemini services'
           }
         })
       }
@@ -1721,7 +1721,9 @@ router.post('/v1/messages/count_tokens', authenticateApiKey, async (req, res) =>
       return res.status(400).json({
         error: {
           type: 'session_binding_error',
-          message: cfg.sessionBindingErrorMessage || '你的本地session已污染，请清理后使用。'
+          message:
+            cfg.sessionBindingErrorMessage ||
+            'Your local session is contaminated, please clean it up before use.'
         }
       })
     }

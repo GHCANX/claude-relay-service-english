@@ -1,164 +1,164 @@
-# 自动版本发布指南
+# Automatic release guide
 
-## 📋 概述
+## 📋 Overview
 
-本项目配置了自动版本发布功能，每次推送到 `main` 分支时会自动递增版本号并创建 GitHub Release。
+This project releases automatically: every push to the `main` branch bumps the version number and creates a GitHub Release.
 
-## 🚀 工作原理
+## 🚀 How it works
 
-### 自动版本递增规则
+### Version bump rules
 
-- **版本格式**: `v<major>.<minor>.<patch>` （例如: v1.0.2）
-- **递增规则**: 每次推送到 main 分支，自动递增 patch 版本号
+- **Version format**: `v<major>.<minor>.<patch>` (e.g. v1.0.2)
+- **Bump rule**: every push to main increments the patch version
   - v1.0.1 → v1.0.2
   - v1.0.9 → v1.0.10
   - v1.0.99 → v1.0.100
 
-### 触发条件
+### Triggers
 
-当满足以下条件时，会自动创建新版本：
+A new version is created when:
 
-1. 推送到 `main` 分支
-2. 有实际的代码变更（不包括纯文档更新）
-3. 自上次发布以来有新的提交
+1. A push is made to `main`
+2. There are real code changes (documentation-only changes are excluded)
+3. There are new commits since the last release
 
-## 📝 使用方法
+## 📝 Usage
 
-### 1. 常规开发流程
+### 1. Normal development flow
 
 ```bash
-# 在 dev 分支开发
+# Develop on the dev branch
 git checkout dev
-# ... 进行开发 ...
+# ... develop ...
 git add .
-git commit -m "feat: 添加新功能"
+git commit -m "feat: add new feature"
 git push origin dev
 
-# 合并到 main 分支
+# Merge into main
 git checkout main
 git merge dev
-git push origin main  # 这会触发自动发布
+git push origin main  # This triggers the automatic release
 ```
 
-### 2. 跳过自动发布
+### 2. Skip the automatic release
 
-如果你的提交不想触发自动发布，在 commit 消息中添加 `[skip ci]`：
+To keep a commit from triggering a release, add `[skip ci]` to the commit message:
 
 ```bash
-git commit -m "docs: 更新文档 [skip ci]"
+git commit -m "docs: update docs [skip ci]"
 ```
 
-### 3. 手动控制版本号
+### 3. Control the version manually
 
-如果需要发布大版本或中版本更新：
+For major or minor releases:
 
 ```bash
-# 大版本更新 (1.0.x → 2.0.0)
+# Major release (1.0.x → 2.0.0)
 git tag -a v2.0.0 -m "Major release v2.0.0"
 git push origin v2.0.0
 
-# 中版本更新 (1.0.x → 1.1.0)
+# Minor release (1.0.x → 1.1.0)
 git tag -a v1.1.0 -m "Minor release v1.1.0"
 git push origin v1.1.0
 ```
 
-## 🔧 配置说明
+## 🔧 Configuration
 
-### 工作流文件
+### Workflow file
 
-- **位置**: `.github/workflows/auto-release.yml`
-- **功能**:
-  - 获取最新版本标签
-  - 计算下一个版本号
-  - 生成 changelog
-  - 创建 GitHub Release
-  - 更新 CHANGELOG.md 文件
-  - 发送 Telegram 通知（可选）
+- **Location**: `.github/workflows/auto-release.yml`
+- **What it does**:
+  - Gets the latest version tag
+  - Computes the next version number
+  - Generates the changelog
+  - Creates a GitHub Release
+  - Updates CHANGELOG.md
+  - Sends a Telegram notification (optional)
 
-### Changelog 生成
+### Changelog generation
 
-使用 [git-cliff](https://github.com/orhun/git-cliff) 自动生成更新日志：
+The changelog is generated automatically with [git-cliff](https://github.com/orhun/git-cliff):
 
-- **配置文件**: `.github/cliff.toml`
-- **提交规范**: 遵循 [Conventional Commits](https://www.conventionalcommits.org/)
-  - `feat:` 新功能
-  - `fix:` Bug 修复
-  - `docs:` 文档更新
-  - `chore:` 其他变更
-  - `refactor:` 代码重构
-  - `perf:` 性能优化
+- **Config file**: `.github/cliff.toml`
+- **Commit convention**: follows [Conventional Commits](https://www.conventionalcommits.org/)
+  - `feat:` new feature
+  - `fix:` bug fix
+  - `docs:` documentation
+  - `chore:` other changes
+  - `refactor:` refactoring
+  - `perf:` performance
 
-## 📊 查看发布历史
+## 📊 Release history
 
-1. **GitHub Releases 页面**: 
-   - 访问 `https://github.com/<owner>/<repo>/releases`
-   - 查看所有发布版本和更新内容
+1. **GitHub Releases page**:
+   - Go to `https://github.com/<owner>/<repo>/releases`
+   - See all releases and their notes
 
 2. **CHANGELOG.md**:
-   - 项目根目录的 `CHANGELOG.md` 文件
-   - 包含完整的版本历史
+   - The `CHANGELOG.md` file in the project root
+   - Contains the full version history
 
-## ❓ 常见问题
+## ❓ FAQ
 
-### Q: 如何查看当前版本？
+### Q: How do I see the current version?
 
 ```bash
-# 查看最新标签
+# Latest tag
 git describe --tags --abbrev=0
 
-# 查看所有标签
+# All tags
 git tag -l
 ```
 
-### Q: 自动发布失败怎么办？
+### Q: What if the automatic release fails?
 
-1. 检查 GitHub Actions 日志
-2. 确认是否有权限创建标签和发布
-3. 检查是否有语法错误
+1. Check the GitHub Actions logs
+2. Confirm the workflow has permission to create tags and releases
+3. Check for syntax errors
 
-### Q: 如何回滚版本？
+### Q: How do I roll back?
 
-自动发布只是创建标签和 Release，不会影响代码：
+The automatic release only creates tags and Releases; it doesn't change code:
 
 ```bash
-# 回滚到特定版本
+# Go back to a specific version
 git checkout v1.0.1
 
-# 或者使用 Docker 镜像的特定版本
+# Or use a specific Docker image version
 docker pull weishaw/claude-relay-service:v1.0.1
 ```
 
-### Q: 如何修改版本递增规则？
+### Q: How do I change the version bump rule?
 
-编辑 `.github/workflows/auto-release.yml` 中的版本计算逻辑：
+Edit the version calculation in `.github/workflows/auto-release.yml`:
 
 ```yaml
-# 当前是递增 patch 版本
+# Currently bumps the patch version
 NEW_PATCH=$((PATCH + 1))
 
-# 可以改为递增 minor 版本
+# Can be changed to bump the minor version
 NEW_MINOR=$((MINOR + 1))
 NEW_PATCH=0
 ```
 
-## 📱 Telegram 通知（可选）
+## 📱 Telegram notifications (optional)
 
-自动发布系统支持发送通知到 Telegram 频道。配置后，每次发布新版本都会自动发送通知。
+The release system can post notifications to a Telegram channel. Once configured, every new release sends a notification automatically.
 
-### 快速设置
+### Quick setup
 
-1. 创建 Telegram Bot（通过 @BotFather）
-2. 将 Bot 添加到频道作为管理员
-3. 获取频道的 Chat ID
-4. 在 GitHub 仓库添加 Secrets：
+1. Create a Telegram Bot (via @BotFather)
+2. Add the Bot to the channel as an administrator
+3. Get the channel's Chat ID
+4. Add these GitHub repository Secrets:
    - `TELEGRAM_BOT_TOKEN`
    - `TELEGRAM_CHAT_ID`
 
-详细设置步骤请参考 [Telegram 通知设置指南](./TELEGRAM_SETUP.md)
+See the [Telegram notification setup guide](./TELEGRAM_SETUP.md) for detailed steps.
 
-## 🔗 相关链接
+## 🔗 Links
 
-- [GitHub Actions 工作流使用指南](./WORKFLOW_USAGE.md)
-- [Telegram 通知设置指南](./TELEGRAM_SETUP.md)
-- [Docker Hub 设置指南](./DOCKER_HUB_SETUP.md)
-- [Git Cliff 配置文档](https://git-cliff.org/docs/configuration)
+- [GitHub Actions workflow guide](./WORKFLOW_USAGE.md)
+- [Telegram notification setup guide](./TELEGRAM_SETUP.md)
+- [Docker Hub setup guide](./DOCKER_HUB_SETUP.md)
+- [Git Cliff configuration docs](https://git-cliff.org/docs/configuration)

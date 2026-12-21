@@ -12,7 +12,7 @@
               <i class="fas fa-user-circle text-sm text-white sm:text-base" />
             </div>
             <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 sm:text-xl">
-              {{ isEdit ? '编辑账户' : '添加账户' }}
+              {{ isEdit ? 'Edit account' : 'Add account' }}
             </h3>
           </div>
           <button
@@ -40,7 +40,7 @@
               </div>
               <span
                 class="ml-1.5 text-xs font-medium text-gray-700 dark:text-gray-300 sm:ml-2 sm:text-sm"
-                >基本信息</span
+                >Basic info</span
               >
             </div>
             <div class="h-0.5 w-4 bg-gray-300 sm:w-8" />
@@ -55,7 +55,7 @@
               </div>
               <span
                 class="ml-1.5 text-xs font-medium text-gray-700 dark:text-gray-300 sm:ml-2 sm:text-sm"
-                >授权认证</span
+                >Authorization</span
               >
             </div>
           </div>
@@ -66,7 +66,7 @@
           <div class="space-y-6">
             <div v-if="!isEdit">
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >选择平台</label
+                >Select platform</label
               >
               <!-- 平台分组选择器 -->
               <div class="space-y-3">
@@ -139,7 +139,7 @@
                       <h4 class="mt-2 text-sm font-semibold text-gray-900 dark:text-gray-100">
                         OpenAI
                       </h4>
-                      <p class="text-xs text-gray-600 dark:text-gray-400">GPT 系列</p>
+                      <p class="text-xs text-gray-600 dark:text-gray-400">GPT family</p>
                     </div>
                   </div>
 
@@ -243,7 +243,7 @@
                   class="animate-fadeIn rounded-lg border border-gray-200 bg-gray-50 p-3 dark:border-gray-700 dark:bg-gray-800/50"
                 >
                   <p class="mb-2 text-xs font-medium text-gray-700 dark:text-gray-300">
-                    选择具体平台类型：
+                    Select the specific platform type:
                   </p>
                   <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
                     <!-- Claude 子选项 -->
@@ -268,7 +268,7 @@
                             <span class="block text-xs font-medium text-gray-900 dark:text-gray-100"
                               >Claude Code</span
                             >
-                            <span class="text-xs text-gray-500 dark:text-gray-400">官方</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400">Official</span>
                           </div>
                         </div>
                         <div
@@ -301,7 +301,9 @@
                             <span class="block text-xs font-medium text-gray-900 dark:text-gray-100"
                               >Claude Console</span
                             >
-                            <span class="text-xs text-gray-500 dark:text-gray-400">标准API</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400"
+                              >Standard API</span
+                            >
                           </div>
                         </div>
                         <div
@@ -398,7 +400,7 @@
                             <span class="block text-xs font-medium text-gray-900 dark:text-gray-100"
                               >Codex Cli</span
                             >
-                            <span class="text-xs text-gray-500 dark:text-gray-400">官方</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400">Official</span>
                           </div>
                         </div>
                         <div
@@ -498,7 +500,7 @@
                             <span class="block text-xs font-medium text-gray-900 dark:text-gray-100"
                               >Gemini Cli</span
                             >
-                            <span class="text-xs text-gray-500 dark:text-gray-400">官方</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400">Official</span>
                           </div>
                         </div>
                         <div
@@ -589,7 +591,7 @@
                               >Grok / xAI</span
                             >
                             <span class="text-xs text-gray-500 dark:text-gray-400"
-                              >OAuth / 官方 API / 自定义中转</span
+                              >OAuth / Official API / Custom relay</span
                             >
                           </div>
                         </div>
@@ -617,9 +619,9 @@
                           <i class="fas fa-robot text-sm text-rose-600 dark:text-rose-400"></i>
                           <div>
                             <span class="block text-xs font-medium text-gray-900 dark:text-gray-100"
-                              >Droid 专属</span
+                              >Droid dedicated</span
                             >
-                            <span class="text-xs text-gray-500 dark:text-gray-400">官方</span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400">Official</span>
                           </div>
                         </div>
                         <div
@@ -647,7 +649,7 @@
               "
             >
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >添加方式</label
+                >Add method</label
               >
               <div class="flex flex-wrap gap-4">
                 <label class="flex cursor-pointer items-center">
@@ -658,14 +660,14 @@
                     value="oauth"
                   />
                   <span class="text-sm text-gray-700 dark:text-gray-300">
-                    OAuth 授权<span
+                    OAuth authorization<span
                       v-if="
                         form.platform === 'claude' ||
                         form.platform === 'openai' ||
                         form.platform === 'grok'
                       "
                     >
-                      (用量可视化)</span
+                      (usage visualization)</span
                     >
                   </span>
                 </label>
@@ -676,7 +678,9 @@
                     type="radio"
                     value="setup-token"
                   />
-                  <span class="text-sm text-gray-700 dark:text-gray-300">Setup Token (效期长)</span>
+                  <span class="text-sm text-gray-700 dark:text-gray-300"
+                    >Setup Token (long-lived)</span
+                  >
                 </label>
                 <label class="flex cursor-pointer items-center">
                   <input
@@ -686,7 +690,7 @@
                     value="manual"
                   />
                   <span class="text-sm text-gray-700 dark:text-gray-300"
-                    >手动输入 Access Token</span
+                    >Enter Access Token manually</span
                   >
                 </label>
                 <label v-if="form.platform === 'droid'" class="flex cursor-pointer items-center">
@@ -697,7 +701,7 @@
                     value="apikey"
                   />
                   <span class="text-sm text-gray-700 dark:text-gray-300"
-                    >使用 API Key (支持多个)</span
+                    >Use API Keys (multiple supported)</span
                   >
                 </label>
                 <label v-if="form.platform === 'grok'" class="flex cursor-pointer items-center">
@@ -708,7 +712,7 @@
                     value="apikey"
                   />
                   <span class="text-sm text-gray-700 dark:text-gray-300"
-                    >官方 API Key / 自定义中转</span
+                    >Official API Key / Custom relay</span
                   >
                 </label>
               </div>
@@ -716,13 +720,13 @@
 
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >账户名称</label
+                >Account name</label
               >
               <input
                 v-model="form.name"
                 class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                 :class="{ 'border-red-500': errors.name }"
-                placeholder="为账户设置一个易识别的名称"
+                placeholder="Give the account an easily recognizable name"
                 required
                 type="text"
               />
@@ -733,19 +737,19 @@
 
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >描述 (可选)</label
+                >Description (optional)</label
               >
               <textarea
                 v-model="form.description"
                 class="form-input w-full resize-none border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                placeholder="账户用途说明..."
+                placeholder="Describe what this account is for..."
                 rows="3"
               />
             </div>
 
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >账户类型</label
+                >Account type</label
               >
               <div class="flex gap-4">
                 <label class="flex cursor-pointer items-center">
@@ -755,7 +759,7 @@
                     type="radio"
                     value="shared"
                   />
-                  <span class="text-sm text-gray-700 dark:text-gray-300">共享账户</span>
+                  <span class="text-sm text-gray-700 dark:text-gray-300">Shared account</span>
                 </label>
                 <label class="flex cursor-pointer items-center">
                   <input
@@ -764,7 +768,7 @@
                     type="radio"
                     value="dedicated"
                   />
-                  <span class="text-sm text-gray-700 dark:text-gray-300">专属账户</span>
+                  <span class="text-sm text-gray-700 dark:text-gray-300">Dedicated account</span>
                 </label>
                 <label class="flex cursor-pointer items-center">
                   <input
@@ -773,19 +777,19 @@
                     type="radio"
                     value="group"
                   />
-                  <span class="text-sm text-gray-700 dark:text-gray-300">分组调度</span>
+                  <span class="text-sm text-gray-700 dark:text-gray-300">Group scheduling</span>
                 </label>
               </div>
               <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                共享账户：供所有API Key使用；专属账户：仅供特定API
-                Key使用；分组调度：加入分组供分组内调度
+                Shared account: used by all API Keys; Dedicated account: only for specific API Key
+                use; Group scheduling: join a group for in-group scheduling
               </p>
             </div>
 
             <!-- 到期时间 - 仅在创建账户时显示，编辑时使用独立的过期时间编辑弹窗，Gemini API 不需要 -->
             <div v-if="!isEdit && form.platform !== 'gemini-api'">
               <label class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >到期时间 (可选)</label
+                >Expiry time (optional)</label
               >
               <div
                 class="rounded-lg border border-gray-200 bg-gray-50 p-3 dark:border-gray-700 dark:bg-gray-800"
@@ -795,12 +799,12 @@
                   class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                   @change="updateAccountExpireAt"
                 >
-                  <option value="">永不过期</option>
-                  <option value="30d">30 天</option>
-                  <option value="90d">90 天</option>
-                  <option value="180d">180 天</option>
-                  <option value="365d">365 天</option>
-                  <option value="custom">自定义日期</option>
+                  <option value="">Never expires</option>
+                  <option value="30d">30 days</option>
+                  <option value="90d">90 days</option>
+                  <option value="180d">180 days</option>
+                  <option value="365d">365 days</option>
+                  <option value="custom">Custom date</option>
                 </select>
                 <div v-if="form.expireDuration === 'custom'" class="mt-3">
                   <input
@@ -813,22 +817,23 @@
                 </div>
                 <p v-if="form.expiresAt" class="mt-2 text-xs text-gray-500 dark:text-gray-400">
                   <i class="fas fa-calendar-alt mr-1" />
-                  将于 {{ formatExpireDate(form.expiresAt) }} 过期
+                  Will be on {{ formatExpireDate(form.expiresAt) }} Expires
                 </p>
                 <p v-else class="mt-2 text-xs text-gray-500 dark:text-gray-400">
                   <i class="fas fa-infinity mr-1" />
-                  账户永不过期
+                  Account never expires
                 </p>
               </div>
               <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                设置 Claude Max/Pro 订阅的到期时间，到期后将停止调度此账户
+                Set the Claude Max/Pro subscription expiry; scheduling for this account stops after
+                it expires
               </p>
             </div>
 
             <!-- 分组选择器 -->
             <div v-if="form.accountType === 'group'">
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >选择分组 *</label
+                >Select group *</label
               >
               <div class="flex gap-2">
                 <div class="flex-1">
@@ -840,7 +845,7 @@
                       v-if="filteredGroups.length === 0"
                       class="text-sm text-gray-500 dark:text-gray-400"
                     >
-                      暂无可用分组
+                      No groups available
                     </div>
                     <label
                       v-for="group in filteredGroups"
@@ -854,7 +859,7 @@
                         :value="group.id"
                       />
                       <span class="text-sm text-gray-700 dark:text-gray-200">
-                        {{ group.name }} ({{ group.memberCount || 0 }} 个成员)
+                        {{ group.name }} ({{ group.memberCount || 0 }} members)
                       </span>
                     </label>
                     <!-- 新建分组选项 -->
@@ -865,7 +870,7 @@
                         @click="handleNewGroup"
                       >
                         <i class="fas fa-plus" />
-                        新建分组
+                        New group
                       </button>
                     </div>
                   </div>
@@ -883,28 +888,30 @@
             <!-- Gemini 项目 ID 字段 -->
             <div v-if="form.platform === 'gemini' || form.platform === 'gemini-antigravity'">
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >项目 ID (可选)</label
+                >Project ID (optional)</label
               >
               <input
                 v-model="form.projectId"
                 class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                placeholder="例如：verdant-wares-464411-k9"
+                placeholder="e.g.: verdant-wares-464411-k9"
                 type="text"
               />
               <div class="mt-2 rounded-lg border border-yellow-200 bg-yellow-50 p-3">
                 <div class="flex items-start gap-2">
                   <i class="fas fa-info-circle mt-0.5 text-yellow-600" />
                   <div class="text-xs text-yellow-700">
-                    <p class="mb-1 font-medium">Google Cloud/Workspace 账号需要提供项目 ID</p>
+                    <p class="mb-1 font-medium">
+                      Google Cloud/Workspace accounts require a project ID
+                    </p>
                     <p>
-                      某些 Google 账号（特别是绑定了 Google Cloud 的账号）会被识别为 Workspace
-                      账号，需要提供额外的项目 ID。
+                      Some Google accounts (especially ones linked to Google Cloud) are recognized
+                      as Workspace account, an additional project ID is required.
                     </p>
                     <div class="mt-2 rounded border border-yellow-300 bg-white p-2">
-                      <p class="mb-1 font-medium">如何获取项目 ID：</p>
+                      <p class="mb-1 font-medium">How to get the project ID:</p>
                       <ol class="ml-2 list-inside list-decimal space-y-1">
                         <li>
-                          访问
+                          Visit
                           <a
                             class="font-medium text-blue-600 hover:underline"
                             href="https://console.cloud.google.com/welcome"
@@ -913,17 +920,17 @@
                           >
                         </li>
                         <li>
-                          复制<span class="font-semibold text-red-600">项目 ID（Project ID）</span
-                          >，通常是字符串格式
+                          Copy<span class="font-semibold text-red-600">Project ID</span>, usually a
+                          string
                         </li>
                         <li class="text-red-600">
-                          ⚠️ 注意：要复制项目 ID（Project ID），不要复制项目编号（Project Number）！
+                          ⚠️ Note: copy the Project ID, not the Project Number!
                         </li>
                       </ol>
                     </div>
                     <p class="mt-2">
-                      <strong>提示：</strong>如果您的账号是普通个人账号（未绑定 Google
-                      Cloud），请留空此字段。
+                      <strong>Tip:</strong>If your account is a regular personal account (not linked
+                      to Google Cloud), leave this field blank.
                     </p>
                   </div>
                 </div>
@@ -935,7 +942,7 @@
               <!-- 凭证类型选择器 -->
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >凭证类型 *</label
+                  >Credential type *</label
                 >
                 <div v-if="!isEdit" class="flex gap-4">
                   <label class="flex cursor-pointer items-center">
@@ -945,9 +952,7 @@
                       type="radio"
                       value="access_key"
                     />
-                    <span class="text-sm text-gray-700 dark:text-gray-300"
-                      >AWS Access Key（访问密钥）</span
-                    >
+                    <span class="text-sm text-gray-700 dark:text-gray-300">AWS Access Key</span>
                   </label>
                   <label class="flex cursor-pointer items-center">
                     <input
@@ -957,7 +962,7 @@
                       value="bearer_token"
                     />
                     <span class="text-sm text-gray-700 dark:text-gray-300"
-                      >Bearer Token（长期令牌）</span
+                      >Bearer Token (long-term token)</span
                     >
                   </label>
                 </div>
@@ -970,9 +975,7 @@
                       type="radio"
                       value="access_key"
                     />
-                    <span class="text-sm text-gray-700 dark:text-gray-300"
-                      >AWS Access Key（访问密钥）</span
-                    >
+                    <span class="text-sm text-gray-700 dark:text-gray-300">AWS Access Key</span>
                   </label>
                   <label class="flex items-center opacity-60">
                     <input
@@ -983,7 +986,7 @@
                       value="bearer_token"
                     />
                     <span class="text-sm text-gray-700 dark:text-gray-300"
-                      >Bearer Token（长期令牌）</span
+                      >Bearer Token (long-term token)</span
                     >
                   </label>
                 </div>
@@ -994,14 +997,16 @@
                     <i class="fas fa-info-circle mt-0.5 text-blue-600 dark:text-blue-400" />
                     <div class="text-xs text-blue-700 dark:text-blue-300">
                       <p v-if="form.credentialType === 'access_key'" class="font-medium">
-                        使用 AWS Access Key ID 和 Secret Access Key 进行身份验证（支持临时凭证）
+                        Authenticate with AWS Access Key ID and Secret Access Key (temporary
+                        credentials supported)
                       </p>
                       <p v-else class="font-medium">
-                        使用 AWS Bedrock API Keys 生成的 Bearer Token
-                        进行身份验证，更简单、权限范围更小
+                        Bearer Token generated by AWS Bedrock API Keys for authentication; simpler,
+                        with a narrower permission scope
                       </p>
                       <p v-if="isEdit" class="mt-1 text-xs italic">
-                        💡 编辑模式下凭证类型不可更改，如需切换类型请重新创建账户
+                        💡 Credential type cannot be changed in edit mode; recreate the account to
+                        switch type
                       </p>
                     </div>
                   </div>
@@ -1012,13 +1017,17 @@
               <div v-if="form.credentialType === 'access_key'">
                 <div>
                   <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                    >AWS 访问密钥 ID {{ isEdit ? '' : '*' }}</label
+                    >AWS access key ID {{ isEdit ? '' : '*' }}</label
                   >
                   <input
                     v-model="form.accessKeyId"
                     class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                     :class="{ 'border-red-500': errors.accessKeyId }"
-                    :placeholder="isEdit ? '留空则保持原有凭证不变' : '请输入 AWS Access Key ID'"
+                    :placeholder="
+                      isEdit
+                        ? 'Leave blank to keep the existing credentials'
+                        : 'Enter AWS Access Key ID'
+                    "
                     :required="!isEdit"
                     type="text"
                   />
@@ -1026,20 +1035,22 @@
                     {{ errors.accessKeyId }}
                   </p>
                   <p v-if="isEdit" class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    💡 编辑模式下，留空则保持原有 Access Key ID 不变
+                    💡 In edit mode, leave blank to keep the existing Access Key ID
                   </p>
                 </div>
 
                 <div>
                   <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                    >AWS 秘密访问密钥 {{ isEdit ? '' : '*' }}</label
+                    >AWS secret access key {{ isEdit ? '' : '*' }}</label
                   >
                   <input
                     v-model="form.secretAccessKey"
                     class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                     :class="{ 'border-red-500': errors.secretAccessKey }"
                     :placeholder="
-                      isEdit ? '留空则保持原有凭证不变' : '请输入 AWS Secret Access Key'
+                      isEdit
+                        ? 'Leave blank to keep the existing credentials'
+                        : 'Enter AWS Secret Access Key'
                     "
                     :required="!isEdit"
                     type="password"
@@ -1048,26 +1059,26 @@
                     {{ errors.secretAccessKey }}
                   </p>
                   <p v-if="isEdit" class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    💡 编辑模式下，留空则保持原有 Secret Access Key 不变
+                    💡 In edit mode, leave blank to keep the existing Secret Access Key
                   </p>
                 </div>
 
                 <div>
                   <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                    >会话令牌 (可选)</label
+                    >Session token (optional)</label
                   >
                   <input
                     v-model="form.sessionToken"
                     class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                     :placeholder="
                       isEdit
-                        ? '留空则保持原有 Session Token 不变'
-                        : '如果使用临时凭证，请输入会话令牌'
+                        ? 'Leave blank to keep the existing Session Token'
+                        : 'If using temporary credentials, enter the session token'
                     "
                     type="password"
                   />
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    仅在使用临时 AWS 凭证时需要填写
+                    Only required when using temporary AWS credentials
                   </p>
                 </div>
               </div>
@@ -1082,7 +1093,9 @@
                   class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                   :class="{ 'border-red-500': errors.bearerToken }"
                   :placeholder="
-                    isEdit ? '留空则保持原有 Bearer Token 不变' : '请输入 AWS Bearer Token'
+                    isEdit
+                      ? 'Leave blank to keep the existing Bearer Token'
+                      : 'Enter AWS Bearer Token'
                   "
                   :required="!isEdit"
                   type="password"
@@ -1091,7 +1104,7 @@
                   {{ errors.bearerToken }}
                 </p>
                 <p v-if="isEdit" class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  💡 编辑模式下，留空则保持原有 Bearer Token 不变
+                  💡 In edit mode, leave blank to keep the existing Bearer Token
                 </p>
                 <div
                   class="mt-2 rounded-lg border border-green-200 bg-green-50 p-3 dark:border-green-700 dark:bg-green-900/30"
@@ -1099,17 +1112,19 @@
                   <div class="flex items-start gap-2">
                     <i class="fas fa-key mt-0.5 text-green-600 dark:text-green-400" />
                     <div class="text-xs text-green-700 dark:text-green-300">
-                      <p class="mb-1 font-medium">Bearer Token 说明：</p>
+                      <p class="mb-1 font-medium">Bearer Token notes:</p>
                       <ul class="list-inside list-disc space-y-1 text-xs">
-                        <li>输入 AWS Bedrock API Keys 生成的 Bearer Token</li>
-                        <li>Bearer Token 仅限 Bedrock 服务访问，权限范围更小</li>
-                        <li>相比 Access Key 更简单，无需 Secret Key</li>
+                        <li>Enter the Bearer Token generated by AWS Bedrock API Keys</li>
                         <li>
-                          参考：<a
+                          Bearer Token only allows Bedrock access, with a narrower permission scope
+                        </li>
+                        <li>Simpler than an Access Key, no Secret Key needed</li>
+                        <li>
+                          Reference:<a
                             class="text-green-600 underline dark:text-green-400"
                             href="https://aws.amazon.com/cn/blogs/machine-learning/accelerate-ai-development-with-amazon-bedrock-api-keys/"
                             target="_blank"
-                            >AWS 官方文档</a
+                            >AWS official docs</a
                           >
                         </li>
                       </ul>
@@ -1121,13 +1136,13 @@
               <!-- AWS 区域（两种凭证类型都需要）-->
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >AWS 区域 *</label
+                  >AWS region *</label
                 >
                 <input
                   v-model="form.region"
                   class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                   :class="{ 'border-red-500': errors.region }"
-                  placeholder="例如：us-east-1"
+                  placeholder="e.g.: us-east-1"
                   required
                   type="text"
                 />
@@ -1140,17 +1155,17 @@
                   <div class="flex items-start gap-2">
                     <i class="fas fa-info-circle mt-0.5 text-blue-600 dark:text-blue-400" />
                     <div class="text-xs text-blue-700 dark:text-blue-300">
-                      <p class="mb-1 font-medium">常用 AWS 区域参考：</p>
+                      <p class="mb-1 font-medium">Common AWS regions:</p>
                       <div class="grid grid-cols-2 gap-1 text-xs">
-                        <span>• us-east-1 (美国东部)</span>
-                        <span>• us-west-2 (美国西部)</span>
-                        <span>• eu-west-1 (欧洲爱尔兰)</span>
-                        <span>• ap-southeast-1 (新加坡)</span>
-                        <span>• ap-northeast-1 (东京)</span>
-                        <span>• eu-central-1 (法兰克福)</span>
+                        <span>• us-east-1 (US East)</span>
+                        <span>• us-west-2 (US West)</span>
+                        <span>• eu-west-1 (Ireland, Europe)</span>
+                        <span>• ap-southeast-1 (Singapore)</span>
+                        <span>• ap-northeast-1 (Tokyo)</span>
+                        <span>• eu-central-1 (Frankfurt)</span>
                       </div>
                       <p class="mt-2 text-blue-600 dark:text-blue-400">
-                        💡 请输入完整的区域代码，如 us-east-1
+                        💡 Enter the full region code, e.g. us-east-1
                       </p>
                     </div>
                   </div>
@@ -1159,27 +1174,27 @@
 
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >默认主模型 (可选)</label
+                  >Default main model (optional)</label
                 >
                 <input
                   v-model="form.defaultModel"
                   class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                  placeholder="例如：us.anthropic.claude-sonnet-4-20250514-v1:0"
+                  placeholder="e.g.: us.anthropic.claude-sonnet-4-20250514-v1:0"
                   type="text"
                 />
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  留空将使用系统默认模型。支持 inference profile ID 或 ARN
+                  Leave blank to use the system default model. Supports inference profile ID or ARN
                 </p>
                 <div class="mt-2 rounded-lg border border-amber-200 bg-amber-50 p-3">
                   <div class="flex items-start gap-2">
                     <i class="fas fa-info-circle mt-0.5 text-amber-600" />
                     <div class="text-xs text-amber-700">
-                      <p class="mb-1 font-medium">Bedrock 模型配置说明：</p>
+                      <p class="mb-1 font-medium">Bedrock model configuration notes:</p>
                       <ul class="list-inside list-disc space-y-1 text-xs">
-                        <li>支持 Inference Profile ID（推荐）</li>
-                        <li>支持 Application Inference Profile ARN</li>
-                        <li>常用模型：us.anthropic.claude-sonnet-4-20250514-v1:0</li>
-                        <li>留空将使用系统配置的默认模型</li>
+                        <li>Supports Inference Profile ID (recommended)</li>
+                        <li>Supports Application Inference Profile ARN</li>
+                        <li>Common model: us.anthropic.claude-sonnet-4-20250514-v1:0</li>
+                        <li>Leave blank to use the system default model</li>
                       </ul>
                     </div>
                   </div>
@@ -1188,16 +1203,16 @@
 
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >小快速模型 (可选)</label
+                  >Small fast model (optional)</label
                 >
                 <input
                   v-model="form.smallFastModel"
                   class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                  placeholder="例如：us.anthropic.claude-3-5-haiku-20241022-v1:0"
+                  placeholder="e.g.: us.anthropic.claude-3-5-haiku-20241022-v1:0"
                   type="text"
                 />
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  用于快速响应的轻量级模型，留空将使用系统默认
+                  Lightweight model for quick responses; leave blank to use the system default
                 </p>
               </div>
             </div>
@@ -1220,13 +1235,13 @@
                   {{ errors.azureEndpoint }}
                 </p>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  Azure OpenAI 资源的终结点 URL，格式：https://your-resource.openai.azure.com
+                  Azure OpenAI resource endpoint URL, format: https://your-resource.openai.azure.com
                 </p>
               </div>
 
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >API 版本</label
+                  >API version</label
                 >
                 <input
                   v-model="form.apiVersion"
@@ -1235,13 +1250,13 @@
                   type="text"
                 />
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  Azure OpenAI API 版本，默认使用最新稳定版本 2024-02-01
+                  Azure OpenAI API version, defaults to the latest stable version 2024-02-01
                 </p>
               </div>
 
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >部署名称 *</label
+                  >Deployment name *</label
                 >
                 <input
                   v-model="form.deploymentName"
@@ -1255,7 +1270,7 @@
                   {{ errors.deploymentName }}
                 </p>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  在 Azure OpenAI Studio 中创建的部署名称
+                  Deployment name created in Azure OpenAI Studio
                 </p>
               </div>
 
@@ -1267,7 +1282,7 @@
                   v-model="form.apiKey"
                   class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                   :class="{ 'border-red-500': errors.apiKey }"
-                  placeholder="请输入 Azure OpenAI API Key"
+                  placeholder="Enter Azure OpenAI API Key"
                   required
                   type="password"
                 />
@@ -1275,13 +1290,13 @@
                   {{ errors.apiKey }}
                 </p>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  从 Azure 门户获取的 API 密钥
+                  API key from the Azure portal
                 </p>
               </div>
 
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >支持的模型</label
+                  >Supported models</label
                 >
                 <div class="flex flex-wrap gap-2">
                   <label
@@ -1309,7 +1324,7 @@
                   </label>
                 </div>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  选择此部署支持的模型类型
+                  Select the model type this deployment supports
                 </p>
               </div>
             </div>
@@ -1317,7 +1332,7 @@
             <div v-if="form.platform === 'bedrock' && !isEdit">
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >限流机制</label
+                  >Rate limiting</label
                 >
                 <div class="mb-3">
                   <label class="inline-flex cursor-pointer items-center">
@@ -1326,26 +1341,29 @@
                       class="mr-2 rounded border-gray-300 text-blue-600 focus:border-blue-500 focus:ring focus:ring-blue-200 dark:border-gray-600 dark:bg-gray-700"
                       type="checkbox"
                     />
-                    <span class="text-sm text-gray-700 dark:text-gray-300">启用限流机制</span>
+                    <span class="text-sm text-gray-700 dark:text-gray-300"
+                      >Enable rate limiting</span
+                    >
                   </label>
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    启用后，当账号返回429错误时将暂停调度一段时间
+                    When enabled, scheduling is paused for a while when the account returns a 429
+                    error
                   </p>
                 </div>
 
                 <div v-if="form.enableRateLimit">
                   <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                    >限流时间 (分钟)</label
+                    >Rate limit duration (minutes)</label
                   >
                   <input
                     v-model.number="form.rateLimitDuration"
                     class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                     min="1"
-                    placeholder="默认60分钟"
+                    placeholder="Default 60 minutes"
                     type="number"
                   />
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    账号被限流后暂停调度的时间（分钟）
+                    How long scheduling is paused after an account is rate limited (minutes)
                   </p>
                 </div>
               </div>
@@ -1364,7 +1382,7 @@
                   v-model="form.apiUrl"
                   class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                   :class="{ 'border-red-500': errors.apiUrl }"
-                  placeholder="例如：https://api.example.com"
+                  placeholder="e.g.: https://api.example.com"
                   required
                   type="text"
                 />
@@ -1381,7 +1399,7 @@
                   v-model="form.apiKey"
                   class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                   :class="{ 'border-red-500': errors.apiKey }"
-                  placeholder="请输入API Key"
+                  placeholder="Enter API Key"
                   required
                   type="password"
                 />
@@ -1394,24 +1412,24 @@
               <div class="grid grid-cols-2 gap-4">
                 <div>
                   <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">
-                    每日额度限制 ($)
+                    Daily quota limit ($)
                   </label>
                   <input
                     v-model.number="form.dailyQuota"
                     class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                     min="0"
-                    placeholder="0 表示不限制"
+                    placeholder="0 means unlimited"
                     step="0.01"
                     type="number"
                   />
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    设置每日使用额度，0 表示不限制
+                    Set the daily usage quota, 0 means unlimited
                   </p>
                 </div>
 
                 <div>
                   <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">
-                    额度重置时间
+                    Quota reset time
                   </label>
                   <input
                     v-model="form.quotaResetTime"
@@ -1420,7 +1438,7 @@
                     type="time"
                   />
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    每日自动重置额度的时间
+                    Time when the daily quota resets automatically
                   </p>
                 </div>
               </div>
@@ -1428,23 +1446,23 @@
               <!-- 并发控制字段 -->
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">
-                  最大并发任务数
+                  Max concurrent tasks
                 </label>
                 <input
                   v-model.number="form.maxConcurrentTasks"
                   class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                   min="0"
-                  placeholder="0 表示不限制"
+                  placeholder="0 means unlimited"
                   type="number"
                 />
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  限制该账户的并发请求数量，0 表示不限制
+                  Limit the number of concurrent requests for this account, 0 means unlimited
                 </p>
               </div>
 
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >模型限制 (可选)</label
+                  >Model restriction (optional)</label
                 >
 
                 <!-- 模式切换 -->
@@ -1460,7 +1478,7 @@
                     @click="modelRestrictionMode = 'whitelist'"
                   >
                     <i class="fas fa-check-circle mr-2" />
-                    模型白名单
+                    Model allowlist
                   </button>
                   <button
                     class="flex-1 rounded-lg px-4 py-2 text-sm font-medium transition-all"
@@ -1473,7 +1491,7 @@
                     @click="modelRestrictionMode = 'mapping'"
                   >
                     <i class="fas fa-random mr-2" />
-                    模型映射
+                    Model mapping
                   </button>
                 </div>
 
@@ -1482,7 +1500,7 @@
                   <div class="mb-3 rounded-lg bg-blue-50 p-3 dark:bg-blue-900/30">
                     <p class="text-xs text-blue-700 dark:text-blue-400">
                       <i class="fas fa-info-circle mr-1" />
-                      选择允许使用此账户的模型。留空表示支持所有模型。
+                      Select the models this account may use. Leave blank to support all models.
                     </p>
                   </div>
 
@@ -1511,8 +1529,8 @@
                   </div>
 
                   <p class="text-xs text-gray-500 dark:text-gray-400">
-                    已选择 {{ allowedModels.length }} 个模型
-                    <span v-if="allowedModels.length === 0">（支持所有模型）</span>
+                    Selected {{ allowedModels.length }} models
+                    <span v-if="allowedModels.length === 0">(all models supported)</span>
                   </p>
                 </div>
 
@@ -1521,7 +1539,8 @@
                   <div class="mb-3 rounded-lg bg-purple-50 p-3 dark:bg-purple-900/30">
                     <p class="text-xs text-purple-700 dark:text-purple-400">
                       <i class="fas fa-info-circle mr-1" />
-                      配置模型映射关系。左侧是客户端请求的模型，右侧是实际发送给API的模型。
+                      Configure model mappings. The left side is the model the client requests; the
+                      right side is the model actually sent to the API.
                     </p>
                   </div>
 
@@ -1535,14 +1554,14 @@
                       <input
                         v-model="mapping.from"
                         class="form-input flex-1 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                        placeholder="原始模型名称"
+                        placeholder="Original model name"
                         type="text"
                       />
                       <i class="fas fa-arrow-right text-gray-400 dark:text-gray-500" />
                       <input
                         v-model="mapping.to"
                         class="form-input flex-1 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                        placeholder="映射后的模型名称"
+                        placeholder="Mapped model name"
                         type="text"
                       />
                       <button
@@ -1562,7 +1581,7 @@
                     @click="addModelMapping"
                   >
                     <i class="fas fa-plus mr-2" />
-                    添加模型映射
+                    Add model mapping
                   </button>
 
                   <!-- 快捷添加按钮 -->
@@ -1644,22 +1663,23 @@
 
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >自定义 User-Agent (可选)</label
+                  >Custom User-Agent (optional)</label
                 >
                 <input
                   v-model="form.userAgent"
                   class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                  placeholder="留空则透传客户端 User-Agent"
+                  placeholder="Leave blank to pass through the client User-Agent"
                   type="text"
                 />
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  留空时将自动使用客户端的 User-Agent，仅在需要固定特定 UA 时填写
+                  When blank, the client User-Agent is used automatically; only fill in if you need
+                  a fixed UA
                 </p>
               </div>
 
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >限流机制</label
+                  >Rate limiting</label
                 >
                 <div class="mb-3">
                   <label class="inline-flex cursor-pointer items-center">
@@ -1668,26 +1688,29 @@
                       class="mr-2 rounded border-gray-300 text-blue-600 focus:border-blue-500 focus:ring focus:ring-blue-200 dark:border-gray-600 dark:bg-gray-700"
                       type="checkbox"
                     />
-                    <span class="text-sm text-gray-700 dark:text-gray-300">启用限流机制</span>
+                    <span class="text-sm text-gray-700 dark:text-gray-300"
+                      >Enable rate limiting</span
+                    >
                   </label>
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    启用后，当账号返回429错误时将暂停调度一段时间
+                    When enabled, scheduling is paused for a while when the account returns a 429
+                    error
                   </p>
                 </div>
 
                 <div v-if="form.enableRateLimit">
                   <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                    >限流时间 (分钟)</label
+                    >Rate limit duration (minutes)</label
                   >
                   <input
                     v-model.number="form.rateLimitDuration"
                     class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                     min="1"
-                    placeholder="默认60分钟"
+                    placeholder="Default 60 minutes"
                     type="number"
                   />
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    账号被限流后暂停调度的时间（分钟）
+                    How long scheduling is paused after an account is rate limited (minutes)
                   </p>
                 </div>
               </div>
@@ -1695,7 +1718,7 @@
               <!-- 上游错误处理 -->
               <div v-if="autoProtectionPlatforms.includes(form.platform)">
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >上游错误处理</label
+                  >Upstream error handling</label
                 >
                 <label class="inline-flex cursor-pointer items-center">
                   <input
@@ -1704,11 +1727,12 @@
                     type="checkbox"
                   />
                   <span class="text-sm text-gray-700 dark:text-gray-300">
-                    上游错误不自动暂停调度
+                    Do not auto-pause scheduling on upstream errors
                   </span>
                 </label>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  勾选后遇到 401/400/429/529 等上游错误仅记录日志并透传，不自动禁用或限流
+                  When checked, upstream errors such as 401/400/429/529 are only logged and passed
+                  through, without auto-disabling or rate limiting
                 </p>
               </div>
 
@@ -1724,7 +1748,7 @@
             <div v-if="form.platform === 'openai-responses' && !isEdit" class="space-y-4">
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >API 基础地址 *</label
+                  >API base URL *</label
                 >
                 <input
                   v-model="form.baseApi"
@@ -1734,13 +1758,13 @@
                   type="url"
                 />
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  第三方 OpenAI 兼容 API 的基础地址，不要包含具体路径
+                  Base URL of the third-party OpenAI-compatible API; do not include a specific path
                 </p>
               </div>
 
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >API 密钥 *</label
+                  >API key *</label
                 >
                 <div class="relative">
                   <input
@@ -1759,39 +1783,41 @@
                   </button>
                 </div>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  第三方服务提供的 API 密钥
+                  API key provided by the third-party service
                 </p>
               </div>
 
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >自定义 User-Agent (可选)</label
+                  >Custom User-Agent (optional)</label
                 >
                 <input
                   v-model="form.userAgent"
                   class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                  placeholder="留空则透传原始请求的 User-Agent"
+                  placeholder="Leave blank to pass through the original request User-Agent"
                   type="text"
                 />
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  可选项。如果设置，所有请求将使用此 User-Agent；否则透传客户端的 User-Agent
+                  Optional. If set, all requests use this User-Agent; otherwise the client
+                  User-Agent is passed through
                 </p>
               </div>
 
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >Provider 端点类型</label
+                  >Provider endpoint type</label
                 >
                 <select
                   v-model="form.providerEndpoint"
                   class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                 >
-                  <option value="responses">Responses（推荐）</option>
-                  <option value="auto">自动（保持原始路径）</option>
+                  <option value="responses">Responses (recommended)</option>
+                  <option value="auto">Auto (keep original path)</option>
                 </select>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  指定 Provider 支持的端点类型。Responses 会将所有请求路由到（包括来自
-                  /v1/chat/completions 的请求会自动转换）；自动则保持客户端请求的原始路径
+                  Endpoint types supported by the Provider. Responses routes all requests to it
+                  (including those from /v1/chat/completions are converted automatically); Auto
+                  keeps the client request original path
                 </p>
               </div>
 
@@ -1803,7 +1829,7 @@
             <div v-if="form.platform === 'gemini-api' && !isEdit" class="space-y-4">
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >API 基础地址 *</label
+                  >API base URL *</label
                 >
                 <input
                   v-model="form.baseUrl"
@@ -1817,32 +1843,32 @@
                   {{ errors.baseUrl }}
                 </p>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  支持三种格式，系统自动识别：
+                  Three formats are supported and detected automatically:
                 </p>
                 <p class="mt-0.5 text-xs text-gray-400 dark:text-gray-500">
-                  以 /models 结尾:
+                  Ends with /models:
                   <code class="rounded bg-gray-100 px-1 dark:bg-gray-600"
                     >https://proxy.com/v1beta/models</code
                   >
                 </p>
                 <p class="mt-0.5 text-xs text-gray-400 dark:text-gray-500">
-                  模板模式:
+                  Template mode:
                   <code class="rounded bg-gray-100 px-1 dark:bg-gray-600"
                     >https://proxy.com/api/{model}:{action}</code
                   >
                 </p>
                 <p class="mt-0.5 text-xs text-gray-400 dark:text-gray-500">
-                  域名:
+                  Domain:
                   <code class="rounded bg-gray-100 px-1 dark:bg-gray-600"
                     >https://generativelanguage.googleapis.com</code
                   >
-                  (自动拼接 /v1beta/models)
+                  (/v1beta/models is appended automatically)
                 </p>
               </div>
 
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >API 密钥 *</label
+                  >API key *</label
                 >
                 <div class="relative">
                   <input
@@ -1861,7 +1887,7 @@
                   </button>
                 </div>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  从 Google AI Studio 获取的 API 密钥
+                  API key from Google AI Studio
                 </p>
               </div>
             </div>
@@ -1869,7 +1895,7 @@
             <!-- Claude 订阅类型选择 -->
             <div v-if="form.platform === 'claude'">
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >订阅类型</label
+                >Subscription type</label
               >
               <div class="flex gap-4">
                 <label class="flex cursor-pointer items-center">
@@ -1893,7 +1919,7 @@
               </div>
               <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
                 <i class="fas fa-info-circle mr-1" />
-                Pro 账号不支持 Claude Opus 4 模型
+                Pro accounts do not support the Claude Opus 4 model
               </p>
             </div>
 
@@ -1907,10 +1933,12 @@
                 />
                 <div class="ml-3">
                   <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    5小时使用量接近限制时自动停止调度
+                    Automatically stop scheduling when 5-hour usage nears the limit
                   </span>
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    当系统检测到账户接近5小时使用限制时，自动暂停调度该账户。进入新的时间窗口后会自动恢复调度。
+                    When the system detects an account nearing its 5-hour usage limit, scheduling
+                    for that account is paused automatically. It resumes automatically in the next
+                    time window.
                   </p>
                 </div>
               </label>
@@ -1926,10 +1954,12 @@
                 />
                 <div class="ml-3">
                   <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    启用账户级串行队列
+                    Enable per-account serial queue
                   </span>
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    开启后强制该账户的用户消息串行处理，忽略全局串行队列设置。适用于并发限制较低的账户。
+                    When enabled, forces serial processing of user messages for this account,
+                    ignoring the global serial queue setting. Suitable for accounts with low
+                    concurrency limits.
                   </p>
                 </div>
               </label>
@@ -1948,10 +1978,11 @@
                 />
                 <div class="ml-3">
                   <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    拦截预热请求
+                    Intercept warmup requests
                   </span>
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    启用后，对标题生成、Warmup 等低价值请求直接返回模拟响应，不消耗上游 API 额度
+                    When enabled, low-value requests such as title generation and Warmup get a mock
+                    response directly, without using upstream API quota
                   </p>
                 </div>
               </label>
@@ -1967,15 +1998,16 @@
                 />
                 <div class="ml-3">
                   <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    使用统一 Claude Code 版本
+                    Use unified Claude Code version
                   </span>
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    开启后将使用从真实 Claude Code 客户端捕获的统一 User-Agent，提高兼容性
+                    When enabled, uses a unified User-Agent captured from a real Claude Code client
+                    for better compatibility
                   </p>
                   <div v-if="unifiedUserAgent" class="mt-1">
                     <div class="flex items-center justify-between">
                       <p class="text-xs text-green-600 dark:text-green-400">
-                        💡 当前统一版本：{{ unifiedUserAgent }}
+                        💡 Current unified version: {{ unifiedUserAgent }}
                       </p>
                       <button
                         class="ml-2 text-xs text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
@@ -1985,17 +2017,18 @@
                       >
                         <i v-if="!clearingCache" class="fas fa-trash-alt mr-1"></i>
                         <div v-else class="loading-spinner mr-1"></div>
-                        {{ clearingCache ? '清除中...' : '清除缓存' }}
+                        {{ clearingCache ? 'Clearing...' : 'Clear cache' }}
                       </button>
                     </div>
                   </div>
                   <div v-else class="mt-1">
                     <p class="text-xs text-gray-500 dark:text-gray-400">
-                      ⏳ 等待从 Claude Code 客户端捕获 User-Agent
+                      ⏳ Waiting to capture User-Agent from a Claude Code client
                     </p>
                     <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">
-                      💡 提示：如果长时间未能捕获，请确认有 Claude Code 客户端正在使用此账户，
-                      或联系开发者检查 User-Agent 格式是否发生变化
+                      💡 Tip: if nothing is captured for a long time, make sure a Claude Code client
+                      is using this account, Or ask the developer to check whether the User-Agent
+                      format has changed
                     </p>
                   </div>
                 </div>
@@ -2013,10 +2046,11 @@
                 />
                 <div class="ml-3 flex-1">
                   <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    使用统一的客户端标识
+                    Use unified client identifier
                   </span>
                   <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                    开启后将使用固定的客户端标识，使所有请求看起来来自同一个客户端，减少特征
+                    When enabled, uses a fixed client identifier so all requests appear to come from
+                    the same client, reducing fingerprinting
                   </p>
                   <div v-if="form.useUnifiedClientId" class="mt-3">
                     <div
@@ -2024,7 +2058,7 @@
                     >
                       <div class="mb-2 flex items-center justify-between">
                         <span class="text-xs font-medium text-gray-600 dark:text-gray-400"
-                          >客户端标识 ID</span
+                          >Client identifier ID</span
                         >
                         <button
                           class="rounded-md bg-blue-100 px-2.5 py-1 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-200 dark:bg-blue-900/30 dark:text-blue-400 dark:hover:bg-blue-900/50"
@@ -2032,7 +2066,7 @@
                           @click="regenerateClientId"
                         >
                           <i class="fas fa-sync-alt mr-1" />
-                          重新生成
+                          Regenerate
                         </button>
                       </div>
                       <div class="flex items-center gap-2">
@@ -2052,7 +2086,8 @@
                       </div>
                       <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
                         <i class="fas fa-info-circle mr-1 text-blue-500" />
-                        此ID将替换请求中的user_id客户端部分，保留session部分用于粘性会话
+                        This ID replaces the client part of user_id in requests, keeping the session
+                        part for sticky sessions
                       </p>
                     </div>
                   </div>
@@ -2063,18 +2098,18 @@
             <!-- 所有平台的优先级设置 -->
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >调度优先级 (1-100)</label
+                >Scheduling priority (1-100)</label
               >
               <input
                 v-model.number="form.priority"
                 class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                 max="100"
                 min="1"
-                placeholder="数字越小优先级越高，默认50"
+                placeholder="Lower numbers have higher priority, default 50"
                 type="number"
               />
               <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                数字越小优先级越高，建议范围：1-100
+                Lower numbers have higher priority, recommended range: 1-100
               </p>
             </div>
 
@@ -2098,58 +2133,60 @@
                 </div>
                 <div>
                   <h5 class="mb-2 font-semibold text-blue-900 dark:text-blue-300">
-                    手动输入 Token
+                    Enter token manually
                   </h5>
                   <p
                     v-if="form.platform === 'claude'"
                     class="mb-2 text-sm text-blue-800 dark:text-blue-300"
                   >
-                    请输入有效的 Claude Access Token。如果您有 Refresh
-                    Token，建议也一并填写以支持自动刷新。
+                    Enter a valid Claude Access Token. If you have a Refresh Token; it is
+                    recommended to fill it in too to support automatic refresh.
                   </p>
                   <p
                     v-else-if="form.platform === 'gemini' || form.platform === 'gemini-antigravity'"
                     class="mb-2 text-sm text-blue-800 dark:text-blue-300"
                   >
-                    请输入有效的 Gemini Access Token。如果您有 Refresh
-                    Token，建议也一并填写以支持自动刷新。
+                    Enter a valid Gemini Access Token. If you have a Refresh Token; it is
+                    recommended to fill it in too to support automatic refresh.
                   </p>
                   <p
                     v-else-if="form.platform === 'openai'"
                     class="mb-2 text-sm text-blue-800 dark:text-blue-300"
                   >
-                    请输入有效的 OpenAI Access Token。如果您有 Refresh
-                    Token，建议也一并填写以支持自动刷新。
+                    Enter a valid OpenAI Access Token. If you have a Refresh Token; it is
+                    recommended to fill it in too to support automatic refresh.
                   </p>
                   <p
                     v-else-if="form.platform === 'droid'"
                     class="mb-2 text-sm text-blue-800 dark:text-blue-300"
                   >
-                    请输入有效的 Droid Access Token，并同时提供 Refresh Token 以支持自动刷新。
+                    Enter a valid Droid Access Token, and also provide the Refresh Token to support
+                    automatic refresh.
                   </p>
                   <p
                     v-else-if="form.platform === 'grok'"
                     class="mb-2 text-sm text-blue-800 dark:text-blue-300"
                   >
-                    请输入 xAI OAuth Access Token。建议同时填写 Refresh
-                    Token，以便自动刷新订阅凭证。
+                    Enter the xAI OAuth Access Token. Also providing the Refresh Token so
+                    subscription credentials can be refreshed automatically.
                   </p>
                   <div
                     class="mb-2 mt-2 rounded-lg border border-blue-300 bg-white/80 p-3 dark:border-blue-600 dark:bg-gray-800/80"
                   >
                     <p class="mb-1 text-sm font-medium text-blue-900 dark:text-blue-300">
                       <i class="fas fa-folder-open mr-1" />
-                      获取 Access Token 的方法：
+                      How to get an Access Token:
                     </p>
                     <p
                       v-if="form.platform === 'claude'"
                       class="text-xs text-blue-800 dark:text-blue-300"
                     >
-                      请从已登录 Claude Code 的机器上获取
+                      Get it from a machine already signed in to Claude Code
                       <code class="rounded bg-blue-100 px-1 py-0.5 font-mono dark:bg-blue-900/50"
                         >~/.claude/.credentials.json</code
                       >
-                      文件中的凭证， 请勿使用 Claude 官网 API Keys 页面的密钥。
+                      file credentials. Do not use keys from the API Keys page of the Claude
+                      website.
                     </p>
                     <p
                       v-else-if="
@@ -2157,61 +2194,62 @@
                       "
                       class="text-xs text-blue-800 dark:text-blue-300"
                     >
-                      请从已登录 Gemini CLI 的机器上获取
+                      Get it from a machine already signed in to Gemini CLI
                       <code class="rounded bg-blue-100 px-1 py-0.5 font-mono dark:bg-blue-900/50"
                         >~/.config/.gemini/oauth_creds.json</code
                       >
-                      文件中的凭证。
+                      file credentials.
                     </p>
                     <p
                       v-else-if="form.platform === 'openai'"
                       class="text-xs text-blue-800 dark:text-blue-300"
                     >
-                      请从已登录 OpenAI 账户的机器上获取认证凭证， 或通过 OAuth 授权流程获取 Access
-                      Token。
+                      Get the auth credentials from a machine signed in to the OpenAI account, or
+                      obtain the Access Token.
                     </p>
                     <p
                       v-else-if="form.platform === 'droid'"
                       class="text-xs text-blue-800 dark:text-blue-300"
                     >
-                      请从已完成授权的 Droid CLI 或 Factory.ai 导出的凭证中获取 Access Token 与
-                      Refresh Token。
+                      Get the Access Token and Refresh Token.
                     </p>
                     <p
                       v-else-if="form.platform === 'grok'"
                       class="text-xs text-blue-800 dark:text-blue-300"
                     >
-                      请粘贴 xAI OAuth Access Token / Refresh Token。OAuth 流量默认发往
+                      Paste the xAI OAuth Access Token / Refresh Token. OAuth traffic goes to
                       <code class="rounded bg-blue-100 px-1 py-0.5 font-mono dark:bg-blue-900/50"
                         >https://cli-chat-proxy.grok.com/v1</code
-                      >。
+                      >.
                     </p>
                   </div>
                   <p
                     v-if="form.platform !== 'droid'"
                     class="text-xs text-blue-600 dark:text-blue-400"
                   >
-                    💡 如果未填写 Refresh Token，Token 过期后需要手动更新。
+                    💡 Without a Refresh Token, you must update the token manually after it expires.
                   </p>
                   <p v-else class="text-xs text-red-600 dark:text-red-400">
-                    ⚠️ Droid 账户必须填写 Refresh Token，缺失将导致无法自动刷新 Access Token。
+                    ⚠️ Droid accounts require a Refresh Token; without it the Access Token cannot be
+                    refreshed automatically.
                   </p>
                 </div>
               </div>
 
               <div v-if="form.platform === 'openai'">
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >Access Token (可选)</label
+                  >Access Token (optional)</label
                 >
                 <textarea
                   v-model="form.accessToken"
                   class="form-input w-full resize-none border-gray-300 font-mono text-xs dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                  placeholder="可选：如果不填写，系统会自动通过 Refresh Token 获取..."
+                  placeholder="Optional: if left blank, the system obtains it automatically via the Refresh Token..."
                   rows="4"
                 />
                 <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
                   <i class="fas fa-info-circle mr-1" />
-                  Access Token 可选填。如果不提供，系统会通过 Refresh Token 自动获取。
+                  Access Token is optional. If not provided, the system obtains it automatically via
+                  the Refresh Token.
                 </p>
               </div>
 
@@ -2223,7 +2261,7 @@
                   v-model="form.accessToken"
                   class="form-input w-full resize-none border-gray-300 font-mono text-xs dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                   :class="{ 'border-red-500': errors.accessToken }"
-                  placeholder="请输入 Access Token..."
+                  placeholder="Enter Access Token..."
                   required
                   rows="4"
                 />
@@ -2246,7 +2284,7 @@
                   v-model="form.refreshToken"
                   class="form-input w-full resize-none border-gray-300 font-mono text-xs dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                   :class="{ 'border-red-500': errors.refreshToken }"
-                  placeholder="请输入 Refresh Token（必填）..."
+                  placeholder="Enter Refresh Token (required)..."
                   required
                   rows="4"
                 />
@@ -2256,25 +2294,28 @@
                 <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
                   <i class="fas fa-info-circle mr-1" />
                   <template v-if="form.platform === 'openai'">
-                    系统将使用 Refresh Token 自动获取 Access Token 和用户信息
+                    The system uses the Refresh Token to obtain the Access Token and user info
+                    automatically
                   </template>
                   <template v-else-if="form.platform === 'grok'">
-                    系统将使用 Refresh Token 向官方 auth.x.ai 刷新 Grok CLI 订阅凭证。
+                    The system uses the Refresh Token to refresh the Grok CLI subscription
+                    credentials with the official auth.x.ai.
                   </template>
                   <template v-else>
-                    系统将使用 Refresh Token 自动刷新 Factory.ai 访问令牌，确保账户保持可用。
+                    The system uses the Refresh Token to refresh the Factory.ai access token
+                    automatically, keeping the account available.
                   </template>
                 </p>
               </div>
 
               <div v-else>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >Refresh Token (可选)</label
+                  >Refresh Token (optional)</label
                 >
                 <textarea
                   v-model="form.refreshToken"
                   class="form-input w-full resize-none border-gray-300 font-mono text-xs dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                  placeholder="请输入 Refresh Token..."
+                  placeholder="Enter Refresh Token..."
                   rows="4"
                 />
               </div>
@@ -2282,7 +2323,7 @@
               <!-- Droid User-Agent 配置 (OAuth/Manual 模式) -->
               <div v-if="form.platform === 'droid'">
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >自定义 User-Agent (可选)</label
+                  >Custom User-Agent (optional)</label
                 >
                 <input
                   v-model="form.userAgent"
@@ -2291,7 +2332,7 @@
                   type="text"
                 />
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  留空使用默认值 factory-cli/0.32.1，可根据需要自定义
+                  Leave blank to use the default factory-cli/0.32.1, customize as needed
                 </p>
               </div>
             </div>
@@ -2312,34 +2353,34 @@
                 </div>
                 <div>
                   <h5 class="mb-2 font-semibold text-zinc-900 dark:text-zinc-100">
-                    官方 xAI API 或自定义中转
+                    Official xAI API or custom relay
                   </h5>
                   <p class="text-sm text-zinc-700 dark:text-zinc-300">
-                    官方模式使用 <code class="font-mono">xai-...</code> 密钥访问
-                    api.x.ai；自定义中转则填写第三方 OpenAI 形态的 Grok 端点与对应密钥。
+                    Official mode uses <code class="font-mono">xai-...</code> Key access api.x.ai;
+                    for a custom relay, enter a third-party OpenAI-style Grok endpoint and its key.
                   </p>
                 </div>
               </div>
 
               <div>
                 <label class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >上游模式</label
+                  >Upstream mode</label
                 >
                 <select
                   v-model="form.grokBaseUrlMode"
                   class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                 >
-                  <option value="api">官方 xAI API (api.x.ai)</option>
-                  <option value="us-east-1">区域 API (us-east-1)</option>
-                  <option value="us-west-2">区域 API (us-west-2)</option>
-                  <option value="eu-west-1">区域 API (eu-west-1)</option>
-                  <option value="custom">自定义中转</option>
+                  <option value="api">Official xAI API (api.x.ai)</option>
+                  <option value="us-east-1">Regional API (us-east-1)</option>
+                  <option value="us-west-2">Regional API (us-west-2)</option>
+                  <option value="eu-west-1">Regional API (eu-west-1)</option>
+                  <option value="custom">Custom relay</option>
                 </select>
               </div>
 
               <div v-if="form.grokBaseUrlMode === 'custom'">
                 <label class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >自定义 Base URL *</label
+                  >Custom Base URL *</label
                 >
                 <input
                   v-model="form.baseUrl"
@@ -2348,7 +2389,8 @@
                   type="url"
                 />
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  保留路径前缀（如 /xai/v1）。上游需提供 /responses、/chat/completions。
+                  Keeps the path prefix (e.g. /xai/v1). Upstream must provide /responses and
+                  /chat/completions.
                 </p>
               </div>
 
@@ -2359,7 +2401,7 @@
                 <input
                   v-model="form.apiKey"
                   class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
-                  placeholder="xai-... 或中转站密钥"
+                  placeholder="xai-... or relay key"
                   :type="showApiKey ? 'text' : 'password'"
                 />
               </div>
@@ -2374,11 +2416,11 @@
                 <input v-model="form.customUpstream" class="mt-1" type="checkbox" />
                 <span>
                   <span class="block text-sm font-semibold text-gray-800 dark:text-gray-200"
-                    >OAuth + 自定义上游 URL</span
+                    >OAuth + custom upstream URL</span
                   >
                   <span class="text-xs text-gray-600 dark:text-gray-400">
-                    仍使用 OAuth 订阅凭证，但把 chat/media 发到自定义中转。授权与刷新始终走官方
-                    auth.x.ai。
+                    Still uses OAuth subscription credentials, but sends chat/media to a custom
+                    relay. Authorization and refresh always go to the official auth.x.ai.
                   </span>
                 </span>
               </label>
@@ -2404,24 +2446,24 @@
                 </div>
                 <div>
                   <h5 class="mb-2 font-semibold text-purple-900 dark:text-purple-200">
-                    使用 API Key 调度 Droid
+                    Schedule Droid with API Keys
                   </h5>
                   <p class="text-sm text-purple-800 dark:text-purple-200">
-                    请填写一个或多个 Factory.ai API
-                    Key，系统会自动在请求时随机挑选并结合会话哈希维持粘性，确保对话上下文保持稳定。
+                    Enter one or more Factory.ai API Key; the system randomly picks one per request
+                    and keeps stickiness via the session hash so conversation context stays stable.
                   </p>
                 </div>
               </div>
 
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >API Key 列表 *</label
+                  >API Key list *</label
                 >
                 <textarea
                   v-model="form.apiKeysInput"
                   class="form-input w-full resize-none border-gray-300 font-mono text-xs dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                   :class="{ 'border-red-500': errors.apiKeys }"
-                  placeholder="每行一个 API Key，可粘贴多行"
+                  placeholder="One API Key per line, multiple lines can be pasted"
                   required
                   rows="6"
                 />
@@ -2430,14 +2472,15 @@
                 </p>
                 <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
                   <i class="fas fa-info-circle mr-1" />
-                  建议为每条 Key 提供独立额度；系统会自动去重并忽略空白行。
+                  Give each Key its own quota; duplicates are removed and blank lines ignored
+                  automatically.
                 </p>
               </div>
 
               <!-- Droid User-Agent 配置 -->
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >自定义 User-Agent (可选)</label
+                  >Custom User-Agent (optional)</label
                 >
                 <input
                   v-model="form.userAgent"
@@ -2446,20 +2489,25 @@
                   type="text"
                 />
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  留空使用默认值 factory-cli/0.32.1，可根据需要自定义
+                  Leave blank to use the default factory-cli/0.32.1, customize as needed
                 </p>
               </div>
 
               <div
                 class="rounded-lg border border-purple-200 bg-white/70 p-3 text-xs text-purple-800 dark:border-purple-700 dark:bg-purple-800/20 dark:text-purple-100"
               >
-                <p class="font-medium"><i class="fas fa-random mr-1" />分配策略说明</p>
+                <p class="font-medium"><i class="fas fa-random mr-1" />Allocation strategy notes</p>
                 <ul class="mt-1 list-disc space-y-1 pl-4">
-                  <li>新会话将随机命中一个 Key，并在会话有效期内保持粘性。</li>
-                  <li>若某 Key 失效，会自动切换到剩余可用 Key，最大化成功率。</li>
                   <li>
-                    若上游返回 4xx 错误码，该 Key 会被自动标记为异常；全部 Key
-                    异常后账号将暂停调度。
+                    New sessions randomly hit one Key and stay sticky for the session lifetime.
+                  </li>
+                  <li>
+                    If a Key becomes invalid, it switches to the remaining available Keys
+                    automatically to maximize success rate.
+                  </li>
+                  <li>
+                    If upstream returns a 4xx error code, the Key is automatically marked abnormal;
+                    all Keys After an error the account will pause scheduling.
                   </li>
                 </ul>
               </div>
@@ -2474,7 +2522,7 @@
                 type="button"
                 @click="$emit('close')"
               >
-                取消
+                Cancel
               </button>
               <button
                 v-if="
@@ -2491,7 +2539,7 @@
                 type="button"
                 @click="nextStep"
               >
-                下一步
+                Next
               </button>
               <button
                 v-else
@@ -2501,7 +2549,7 @@
                 @click="createAccount"
               >
                 <div v-if="loading" class="loading-spinner mr-2" />
-                {{ loading ? '创建中...' : '创建' }}
+                {{ loading ? 'Creating...' : 'Create' }}
               </button>
             </div>
           </div>
@@ -2532,13 +2580,13 @@
                 </div>
                 <div class="flex-1">
                   <h4 class="mb-3 font-semibold text-blue-900 dark:text-blue-200">
-                    Claude Setup Token 授权
+                    Claude Setup Token authorization
                   </h4>
 
                   <!-- 授权方式选择 -->
                   <div class="mb-4">
                     <p class="mb-3 text-sm font-medium text-blue-800 dark:text-blue-300">
-                      选择授权方式：
+                      Select authorization method:
                     </p>
                     <div class="flex flex-wrap gap-4">
                       <label class="flex cursor-pointer items-center">
@@ -2550,7 +2598,7 @@
                           @change="onAuthMethodChange"
                         />
                         <span class="text-sm text-blue-800 dark:text-blue-300">
-                          <i class="fas fa-link mr-1" />手动授权
+                          <i class="fas fa-link mr-1" />Manual authorization
                         </span>
                       </label>
                       <label class="flex cursor-pointer items-center">
@@ -2562,7 +2610,7 @@
                           @change="onAuthMethodChange"
                         />
                         <span class="text-sm text-blue-800 dark:text-blue-300">
-                          <i class="fas fa-cookie mr-1" />Cookie 自动授权
+                          <i class="fas fa-cookie mr-1" />Cookie auto-authorization
                         </span>
                       </label>
                     </div>
@@ -2571,7 +2619,7 @@
                   <!-- 手动授权流程 -->
                   <div v-if="authMethod === 'manual'" class="space-y-4">
                     <p class="mb-4 text-sm text-blue-800 dark:text-blue-300">
-                      请按照以下步骤通过 Setup Token 完成 Claude 账户的授权：
+                      Follow these steps to authorize your Claude account via Setup Token:
                     </p>
                     <!-- 步骤1: 生成授权链接 -->
                     <div
@@ -2585,7 +2633,7 @@
                         </div>
                         <div class="flex-1">
                           <p class="mb-2 font-medium text-blue-900 dark:text-blue-200">
-                            点击下方按钮生成授权链接
+                            Click the button below to generate an authorization link
                           </p>
                           <button
                             v-if="!setupTokenAuthUrl"
@@ -2595,7 +2643,11 @@
                           >
                             <i v-if="!setupTokenLoading" class="fas fa-link mr-2" />
                             <div v-else class="loading-spinner mr-2" />
-                            {{ setupTokenLoading ? '生成中...' : '生成 Setup Token 授权链接' }}
+                            {{
+                              setupTokenLoading
+                                ? 'Generating...'
+                                : 'Generate Setup Token authorization link'
+                            }}
                           </button>
                           <div v-else class="space-y-3">
                             <div class="flex items-center gap-2">
@@ -2607,7 +2659,7 @@
                               />
                               <button
                                 class="rounded-lg bg-gray-100 px-3 py-2 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
-                                title="复制链接"
+                                title="Copy link"
                                 @click="copySetupTokenAuthUrl"
                               >
                                 <i
@@ -2621,7 +2673,7 @@
                               class="text-xs text-blue-600 hover:text-blue-700"
                               @click="regenerateSetupTokenAuthUrl"
                             >
-                              <i class="fas fa-sync-alt mr-1" />重新生成
+                              <i class="fas fa-sync-alt mr-1" />Regenerate
                             </button>
                           </div>
                         </div>
@@ -2640,18 +2692,19 @@
                         </div>
                         <div class="flex-1">
                           <p class="mb-2 font-medium text-blue-900 dark:text-blue-200">
-                            在浏览器中打开链接并完成授权
+                            Open the link in your browser and complete authorization
                           </p>
                           <p class="mb-2 text-sm text-blue-700 dark:text-blue-300">
-                            请在新标签页中打开授权链接，登录您的 Claude 账户并授权 Claude Code。
+                            Open the authorization link in a new tab, sign in to your Claude account
+                            and authorize Claude Code.
                           </p>
                           <div
                             class="rounded border border-yellow-300 bg-yellow-50 p-3 dark:border-yellow-700 dark:bg-yellow-900/30"
                           >
                             <p class="text-xs text-yellow-800 dark:text-yellow-300">
                               <i class="fas fa-exclamation-triangle mr-1" />
-                              <strong>注意：</strong
-                              >如果您设置了代理，请确保浏览器也使用相同的代理访问授权页面。
+                              <strong>Note:</strong>If you configured a proxy, make sure your
+                              browser uses the same proxy to open the authorization page.
                             </p>
                           </div>
                         </div>
@@ -2670,10 +2723,11 @@
                         </div>
                         <div class="flex-1">
                           <p class="mb-2 font-medium text-blue-900 dark:text-blue-200">
-                            输入 Authorization Code
+                            Enter Authorization Code
                           </p>
                           <p class="mb-3 text-sm text-blue-700 dark:text-blue-300">
-                            授权完成后，从返回页面复制 Authorization Code，并粘贴到下方输入框：
+                            After authorizing, copy the Authorization Code from the result page and
+                            paste it below:
                           </p>
                           <div class="space-y-3">
                             <div>
@@ -2685,13 +2739,14 @@
                               <textarea
                                 v-model="setupTokenAuthCode"
                                 class="form-input w-full resize-none border-gray-300 font-mono text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                                placeholder="粘贴从Claude Code授权页面获取的Authorization Code..."
+                                placeholder="Paste the Authorization Code from the Claude Code authorization page..."
                                 rows="3"
                               />
                             </div>
                             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
                               <i class="fas fa-info-circle mr-1" />
-                              请粘贴从Claude Code授权页面复制的Authorization Code
+                              Paste the Authorization Code copied from the Claude Code authorization
+                              page
                             </p>
                           </div>
                         </div>
@@ -2702,7 +2757,8 @@
                   <!-- Cookie自动授权流程 -->
                   <div v-if="authMethod === 'cookie'" class="space-y-4">
                     <p class="mb-4 text-sm text-blue-800 dark:text-blue-300">
-                      使用 sessionKey 自动完成授权，无需手动打开链接。
+                      Completes authorization automatically with the sessionKey, no need to open the
+                      link manually.
                     </p>
 
                     <div
@@ -2718,14 +2774,14 @@
                               v-if="parsedSessionKeyCount > 1"
                               class="rounded-full bg-blue-500 px-2 py-0.5 text-xs text-white"
                             >
-                              {{ parsedSessionKeyCount }} 个
+                              {{ parsedSessionKeyCount }}
                             </span>
                           </label>
                           <textarea
                             v-model="sessionKey"
                             class="form-input w-full resize-y border-gray-300 font-mono text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                             :class="{ 'border-red-500': cookieAuthError }"
-                            placeholder="每行一个 sessionKey，例如：&#10;sk-ant-sid01-xxxxx...&#10;sk-ant-sid01-yyyyy..."
+                            placeholder="One sessionKey per line, e.g.:&#10;sk-ant-sid01-xxxxx...&#10;sk-ant-sid01-yyyyy..."
                             rows="3"
                           />
                           <p
@@ -2733,7 +2789,7 @@
                             class="mt-1 text-xs text-blue-600 dark:text-blue-400"
                           >
                             <i class="fas fa-info-circle mr-1" />
-                            将批量创建 {{ parsedSessionKeyCount }} 个账户
+                            Will batch create {{ parsedSessionKeyCount }} accounts
                           </p>
                           <p v-if="cookieAuthError" class="mt-1 text-xs text-red-500">
                             {{ cookieAuthError }}
@@ -2754,26 +2810,28 @@
                                   : 'fas fa-chevron-right mr-1'
                               "
                             />
-                            如何获取 sessionKey？
+                            How to get the sessionKey?
                           </button>
                           <div
                             v-if="showSessionKeyHelp"
                             class="mt-3 rounded border border-gray-200 bg-gray-50 p-3 dark:border-gray-600 dark:bg-gray-700"
                           >
                             <ol class="space-y-2 text-xs text-gray-600 dark:text-gray-300">
-                              <li>1. 在浏览器中登录 <strong>claude.ai</strong></li>
-                              <li>2. 按 <strong>F12</strong> 打开开发者工具</li>
-                              <li>3. 切换到 <strong>"Application"</strong> (应用) 标签页</li>
+                              <li>1. Sign in in your browser <strong>claude.ai</strong></li>
+                              <li>2. Press <strong>F12</strong> Open developer tools</li>
                               <li>
-                                4. 在左侧选择 <strong>"Cookies"</strong> →
+                                3. Switch to <strong>"Application"</strong> (Applications) tab
+                              </li>
+                              <li>
+                                4. On the left, select <strong>"Cookies"</strong> →
                                 <strong>"https://claude.ai"</strong>
                               </li>
-                              <li>5. 找到键为 <strong>"sessionKey"</strong> 的那一行</li>
-                              <li>6. 复制其 <strong>"Value"</strong> (值) 列的内容</li>
+                              <li>5. Find the key named <strong>"sessionKey"</strong> line</li>
+                              <li>6. Copy its <strong>"Value"</strong> (Value) column content</li>
                             </ol>
                             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
                               <i class="fas fa-info-circle mr-1" />
-                              sessionKey 通常以 "sk-ant-" 开头
+                              sessionKey usually starts with "sk-ant-" prefix
                             </p>
                           </div>
                         </div>
@@ -2788,10 +2846,10 @@
                           <div v-if="cookieAuthLoading" class="loading-spinner mr-2" />
                           <i v-else class="fas fa-magic mr-2" />
                           <template v-if="cookieAuthLoading && batchProgress.total > 1">
-                            正在授权 {{ batchProgress.current }}/{{ batchProgress.total }}...
+                            Authorizing {{ batchProgress.current }}/{{ batchProgress.total }}...
                           </template>
-                          <template v-else-if="cookieAuthLoading"> 授权中... </template>
-                          <template v-else> 开始自动授权 </template>
+                          <template v-else-if="cookieAuthLoading"> Authorizing... </template>
+                          <template v-else> Start automatic authorization </template>
                         </button>
                       </div>
                     </div>
@@ -2801,7 +2859,8 @@
                     >
                       <p class="text-xs text-yellow-800 dark:text-yellow-300">
                         <i class="fas fa-exclamation-triangle mr-1" />
-                        <strong>提示：</strong>如果您设置了代理，Cookie授权也会使用相同的代理配置。
+                        <strong>Tip:</strong>If you configured a proxy, Cookie authorization uses
+                        the same proxy configuration.
                       </p>
                     </div>
                   </div>
@@ -2816,7 +2875,7 @@
               type="button"
               @click="oauthStep = 1"
             >
-              上一步
+              Previous
             </button>
             <button
               v-if="authMethod === 'manual'"
@@ -2826,7 +2885,7 @@
               @click="exchangeSetupTokenCode"
             >
               <div v-if="setupTokenExchanging" class="loading-spinner mr-2" />
-              {{ setupTokenExchanging ? '验证中...' : '完成授权' }}
+              {{ setupTokenExchanging ? 'Verifying...' : 'Complete authorization' }}
             </button>
           </div>
         </div>
@@ -2836,12 +2895,12 @@
           <!-- 基本信息 -->
           <div>
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >账户名称</label
+              >Account name</label
             >
             <input
               v-model="form.name"
               class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-              placeholder="为账户设置一个易识别的名称"
+              placeholder="Give the account an easily recognizable name"
               required
               type="text"
             />
@@ -2849,19 +2908,19 @@
 
           <div>
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >描述 (可选)</label
+              >Description (optional)</label
             >
             <textarea
               v-model="form.description"
               class="form-input w-full resize-none border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-              placeholder="账户用途说明..."
+              placeholder="Describe what this account is for..."
               rows="3"
             />
           </div>
 
           <div>
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >账户类型</label
+              >Account type</label
             >
             <div class="flex gap-4">
               <label class="flex cursor-pointer items-center">
@@ -2871,7 +2930,7 @@
                   type="radio"
                   value="shared"
                 />
-                <span class="text-sm text-gray-700 dark:text-gray-300">共享账户</span>
+                <span class="text-sm text-gray-700 dark:text-gray-300">Shared account</span>
               </label>
               <label class="flex cursor-pointer items-center">
                 <input
@@ -2880,7 +2939,7 @@
                   type="radio"
                   value="dedicated"
                 />
-                <span class="text-sm text-gray-700 dark:text-gray-300">专属账户</span>
+                <span class="text-sm text-gray-700 dark:text-gray-300">Dedicated account</span>
               </label>
               <label class="flex cursor-pointer items-center">
                 <input
@@ -2889,19 +2948,19 @@
                   type="radio"
                   value="group"
                 />
-                <span class="text-sm text-gray-700 dark:text-gray-300">分组调度</span>
+                <span class="text-sm text-gray-700 dark:text-gray-300">Group scheduling</span>
               </label>
             </div>
             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-              共享账户：供所有API Key使用；专属账户：仅供特定API
-              Key使用；分组调度：加入分组供分组内调度
+              Shared account: used by all API Keys; Dedicated account: only for specific API Key
+              use; Group scheduling: join a group for in-group scheduling
             </p>
           </div>
 
           <!-- 到期时间 - 仅在创建账户时显示，编辑时使用独立的过期时间编辑弹窗 -->
           <div v-if="!isEdit">
             <label class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >到期时间 (可选)</label
+              >Expiry time (optional)</label
             >
             <div
               class="rounded-lg border border-gray-200 bg-gray-50 p-3 dark:border-gray-700 dark:bg-gray-800"
@@ -2911,12 +2970,12 @@
                 class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                 @change="updateAccountExpireAt"
               >
-                <option value="">永不过期</option>
-                <option value="30d">30 天</option>
-                <option value="90d">90 天</option>
-                <option value="180d">180 天</option>
-                <option value="365d">365 天</option>
-                <option value="custom">自定义日期</option>
+                <option value="">Never expires</option>
+                <option value="30d">30 days</option>
+                <option value="90d">90 days</option>
+                <option value="180d">180 days</option>
+                <option value="365d">365 days</option>
+                <option value="custom">Custom date</option>
               </select>
               <div v-if="form.expireDuration === 'custom'" class="mt-3">
                 <input
@@ -2929,22 +2988,23 @@
               </div>
               <p v-if="form.expiresAt" class="mt-2 text-xs text-gray-500 dark:text-gray-400">
                 <i class="fas fa-calendar-alt mr-1" />
-                将于 {{ formatExpireDate(form.expiresAt) }} 过期
+                Will be on {{ formatExpireDate(form.expiresAt) }} Expires
               </p>
               <p v-else class="mt-2 text-xs text-gray-500 dark:text-gray-400">
                 <i class="fas fa-infinity mr-1" />
-                账户永不过期
+                Account never expires
               </p>
             </div>
             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-              设置 Claude Max/Pro 订阅的到期时间，到期后将停止调度此账户
+              Set the Claude Max/Pro subscription expiry; scheduling for this account stops after it
+              expires
             </p>
           </div>
 
           <!-- 分组选择器 -->
           <div v-if="form.accountType === 'group'">
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >选择分组 *</label
+              >Select group *</label
             >
             <div class="flex gap-2">
               <div class="flex-1">
@@ -2956,7 +3016,7 @@
                     v-if="filteredGroups.length === 0"
                     class="text-sm text-gray-500 dark:text-gray-400"
                   >
-                    暂无可用分组
+                    No groups available
                   </div>
                   <label
                     v-for="group in filteredGroups"
@@ -2970,7 +3030,7 @@
                       :value="group.id"
                     />
                     <span class="text-sm text-gray-700 dark:text-gray-200">
-                      {{ group.name }} ({{ group.memberCount || 0 }} 个成员)
+                      {{ group.name }} ({{ group.memberCount || 0 }} members)
                     </span>
                   </label>
                   <!-- 新建分组选项 -->
@@ -2981,7 +3041,7 @@
                       @click="handleNewGroup"
                     >
                       <i class="fas fa-plus" />
-                      新建分组
+                      New group
                     </button>
                   </div>
                 </div>
@@ -2999,23 +3059,23 @@
           <!-- Gemini 项目 ID 字段 -->
           <div v-if="form.platform === 'gemini' || form.platform === 'gemini-antigravity'">
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >项目 ID (可选)</label
+              >Project ID (optional)</label
             >
             <input
               v-model="form.projectId"
               class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-              placeholder="例如：verdant-wares-464411-k9"
+              placeholder="e.g.: verdant-wares-464411-k9"
               type="text"
             />
             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-              Google Cloud/Workspace 账号可能需要提供项目 ID
+              Google Cloud/Workspace accounts may need a project ID
             </p>
           </div>
 
           <!-- Claude 订阅类型选择（编辑模式） -->
           <div v-if="form.platform === 'claude'">
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >订阅类型</label
+              >Subscription type</label
             >
             <div class="flex gap-4">
               <label class="flex cursor-pointer items-center">
@@ -3039,7 +3099,7 @@
             </div>
             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
               <i class="fas fa-info-circle mr-1" />
-              Pro 账号不支持 Claude Opus 4 模型
+              Pro accounts do not support the Claude Opus 4 model
             </p>
           </div>
 
@@ -3053,10 +3113,12 @@
               />
               <div class="ml-3">
                 <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                  5小时使用量接近限制时自动停止调度
+                  Automatically stop scheduling when 5-hour usage nears the limit
                 </span>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  当系统检测到账户接近5小时使用限制时，自动暂停调度该账户。进入新的时间窗口后会自动恢复调度。
+                  When the system detects an account nearing its 5-hour usage limit, scheduling for
+                  that account is paused automatically. It resumes automatically in the next time
+                  window.
                 </p>
               </div>
             </label>
@@ -3072,10 +3134,12 @@
               />
               <div class="ml-3">
                 <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                  启用账户级串行队列
+                  Enable per-account serial queue
                 </span>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  开启后强制该账户的用户消息串行处理，忽略全局串行队列设置。适用于并发限制较低的账户。
+                  When enabled, forces serial processing of user messages for this account, ignoring
+                  the global serial queue setting. Suitable for accounts with low concurrency
+                  limits.
                 </p>
               </div>
             </label>
@@ -3091,10 +3155,11 @@
               />
               <div class="ml-3">
                 <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                  拦截预热请求
+                  Intercept warmup requests
                 </span>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  启用后，对标题生成、Warmup 等低价值请求直接返回模拟响应，不消耗上游 API 额度
+                  When enabled, low-value requests such as title generation and Warmup get a mock
+                  response directly, without using upstream API quota
                 </p>
               </div>
             </label>
@@ -3110,15 +3175,16 @@
               />
               <div class="ml-3">
                 <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                  使用统一 Claude Code 版本
+                  Use unified Claude Code version
                 </span>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  开启后将使用从真实 Claude Code 客户端捕获的统一 User-Agent，提高兼容性
+                  When enabled, uses a unified User-Agent captured from a real Claude Code client
+                  for better compatibility
                 </p>
                 <div v-if="unifiedUserAgent" class="mt-1">
                   <div class="flex items-center justify-between">
                     <p class="text-xs text-green-600 dark:text-green-400">
-                      💡 当前统一版本：{{ unifiedUserAgent }}
+                      💡 Current unified version: {{ unifiedUserAgent }}
                     </p>
                     <button
                       class="ml-2 text-xs text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
@@ -3128,17 +3194,18 @@
                     >
                       <i v-if="!clearingCache" class="fas fa-trash-alt mr-1"></i>
                       <div v-else class="loading-spinner mr-1"></div>
-                      {{ clearingCache ? '清除中...' : '清除缓存' }}
+                      {{ clearingCache ? 'Clearing...' : 'Clear cache' }}
                     </button>
                   </div>
                 </div>
                 <div v-else class="mt-1">
                   <p class="text-xs text-gray-500 dark:text-gray-400">
-                    ⏳ 等待从 Claude Code 客户端捕获 User-Agent
+                    ⏳ Waiting to capture User-Agent from a Claude Code client
                   </p>
                   <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">
-                    💡 提示：如果长时间未能捕获，请确认有 Claude Code 客户端正在使用此账户，
-                    或联系开发者检查 User-Agent 格式是否发生变化
+                    💡 Tip: if nothing is captured for a long time, make sure a Claude Code client
+                    is using this account, Or ask the developer to check whether the User-Agent
+                    format has changed
                   </p>
                 </div>
               </div>
@@ -3156,10 +3223,11 @@
               />
               <div class="ml-3 flex-1">
                 <span class="text-sm font-medium text-gray-700 dark:text-gray-300">
-                  使用统一的客户端标识
+                  Use unified client identifier
                 </span>
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  开启后将使用固定的客户端标识，使所有请求看起来来自同一个客户端，减少特征
+                  When enabled, uses a fixed client identifier so all requests appear to come from
+                  the same client, reducing fingerprinting
                 </p>
                 <div v-if="form.useUnifiedClientId" class="mt-3">
                   <div
@@ -3167,7 +3235,7 @@
                   >
                     <div class="mb-2 flex items-center justify-between">
                       <span class="text-xs font-medium text-gray-600 dark:text-gray-400"
-                        >客户端标识 ID</span
+                        >Client identifier ID</span
                       >
                       <button
                         class="rounded-md bg-blue-100 px-2.5 py-1 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-200 dark:bg-blue-900/30 dark:text-blue-400 dark:hover:bg-blue-900/50"
@@ -3175,7 +3243,7 @@
                         @click="regenerateClientId"
                       >
                         <i class="fas fa-sync-alt mr-1" />
-                        重新生成
+                        Regenerate
                       </button>
                     </div>
                     <div class="flex items-center gap-2">
@@ -3195,7 +3263,8 @@
                     </div>
                     <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
                       <i class="fas fa-info-circle mr-1 text-blue-500" />
-                      此ID将替换请求中的user_id客户端部分，保留session部分用于粘性会话
+                      This ID replaces the client part of user_id in requests, keeping the session
+                      part for sticky sessions
                     </p>
                   </div>
                 </div>
@@ -3206,18 +3275,18 @@
           <!-- 所有平台的优先级设置（编辑模式） -->
           <div>
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >调度优先级 (1-100)</label
+              >Scheduling priority (1-100)</label
             >
             <input
               v-model.number="form.priority"
               class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
               max="100"
               min="1"
-              placeholder="数字越小优先级越高"
+              placeholder="Lower numbers have higher priority"
               type="number"
             />
             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-              数字越小优先级越高，建议范围：1-100
+              Lower numbers have higher priority, recommended range: 1-100
             </p>
           </div>
 
@@ -3231,7 +3300,7 @@
               <input
                 v-model="form.apiUrl"
                 class="form-input w-full"
-                placeholder="例如：https://api.example.com"
+                placeholder="e.g.: https://api.example.com"
                 required
                 type="text"
               />
@@ -3242,34 +3311,34 @@
               <input
                 v-model="form.apiKey"
                 class="form-input w-full"
-                placeholder="留空表示不更新"
+                placeholder="Leave blank to keep unchanged"
                 type="password"
               />
-              <p class="mt-1 text-xs text-gray-500">留空表示不更新 API Key</p>
+              <p class="mt-1 text-xs text-gray-500">Leave blank to keep the API Key unchanged</p>
             </div>
 
             <!-- 额度管理字段 -->
             <div class="grid grid-cols-2 gap-4">
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">
-                  每日额度限制 ($)
+                  Daily quota limit ($)
                 </label>
                 <input
                   v-model.number="form.dailyQuota"
                   class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                   min="0"
-                  placeholder="0 表示不限制"
+                  placeholder="0 means unlimited"
                   step="0.01"
                   type="number"
                 />
                 <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                  设置每日使用额度，0 表示不限制
+                  Set the daily usage quota, 0 means unlimited
                 </p>
               </div>
 
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">
-                  额度重置时间
+                  Quota reset time
                 </label>
                 <input
                   v-model="form.quotaResetTime"
@@ -3277,7 +3346,9 @@
                   placeholder="00:00"
                   type="time"
                 />
-                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">每日自动重置额度的时间</p>
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                  Time when the daily quota resets automatically
+                </p>
               </div>
             </div>
 
@@ -3288,7 +3359,7 @@
             >
               <div class="mb-2 flex items-center justify-between">
                 <span class="text-sm font-semibold text-gray-700 dark:text-gray-300">
-                  今日使用情况
+                  Today usage
                 </span>
                 <span class="text-sm text-gray-500 dark:text-gray-400">
                   ${{ calculateCurrentUsage().toFixed(4) }} / ${{ form.dailyQuota.toFixed(2) }}
@@ -3309,10 +3380,12 @@
               </div>
               <div class="mt-2 flex items-center justify-between text-xs">
                 <span class="text-gray-500 dark:text-gray-400">
-                  剩余: ${{ Math.max(0, form.dailyQuota - calculateCurrentUsage()).toFixed(2) }}
+                  Remaining: ${{
+                    Math.max(0, form.dailyQuota - calculateCurrentUsage()).toFixed(2)
+                  }}
                 </span>
                 <span class="text-gray-500 dark:text-gray-400">
-                  {{ usagePercentage.toFixed(1) }}% 已使用
+                  {{ usagePercentage.toFixed(1) }}% used
                 </span>
               </div>
             </div>
@@ -3320,23 +3393,23 @@
             <!-- 并发控制字段（编辑模式）-->
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">
-                最大并发任务数
+                Max concurrent tasks
               </label>
               <input
                 v-model.number="form.maxConcurrentTasks"
                 class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                 min="0"
-                placeholder="0 表示不限制"
+                placeholder="0 means unlimited"
                 type="number"
               />
               <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                限制该账户的并发请求数量，0 表示不限制
+                Limit the number of concurrent requests for this account, 0 means unlimited
               </p>
             </div>
 
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >模型限制 (可选)</label
+                >Model restriction (optional)</label
               >
 
               <!-- 模式切换 -->
@@ -3352,7 +3425,7 @@
                   @click="modelRestrictionMode = 'whitelist'"
                 >
                   <i class="fas fa-check-circle mr-2" />
-                  模型白名单
+                  Model allowlist
                 </button>
                 <button
                   class="flex-1 rounded-lg px-4 py-2 text-sm font-medium transition-all"
@@ -3365,7 +3438,7 @@
                   @click="modelRestrictionMode = 'mapping'"
                 >
                   <i class="fas fa-random mr-2" />
-                  模型映射
+                  Model mapping
                 </button>
               </div>
 
@@ -3374,7 +3447,7 @@
                 <div class="mb-3 rounded-lg bg-blue-50 p-3 dark:bg-blue-900/30">
                   <p class="text-xs text-blue-700 dark:text-blue-400">
                     <i class="fas fa-info-circle mr-1" />
-                    选择允许使用此账户的模型。留空表示支持所有模型。
+                    Select the models this account may use. Leave blank to support all models.
                   </p>
                 </div>
 
@@ -3403,8 +3476,8 @@
                 </div>
 
                 <p class="text-xs text-gray-500 dark:text-gray-400">
-                  已选择 {{ allowedModels.length }} 个模型
-                  <span v-if="allowedModels.length === 0">（支持所有模型）</span>
+                  Selected {{ allowedModels.length }} models
+                  <span v-if="allowedModels.length === 0">(all models supported)</span>
                 </p>
               </div>
 
@@ -3413,7 +3486,8 @@
                 <div class="mb-3 rounded-lg bg-purple-50 p-3 dark:bg-purple-900/30">
                   <p class="text-xs text-purple-700 dark:text-purple-400">
                     <i class="fas fa-info-circle mr-1" />
-                    配置模型映射关系。左侧是客户端请求的模型，右侧是实际发送给API的模型。
+                    Configure model mappings. The left side is the model the client requests; the
+                    right side is the model actually sent to the API.
                   </p>
                 </div>
 
@@ -3427,14 +3501,14 @@
                     <input
                       v-model="mapping.from"
                       class="form-input flex-1 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
-                      placeholder="原始模型名称"
+                      placeholder="Original model name"
                       type="text"
                     />
                     <i class="fas fa-arrow-right text-gray-400 dark:text-gray-500" />
                     <input
                       v-model="mapping.to"
                       class="form-input flex-1 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
-                      placeholder="映射后的模型名称"
+                      placeholder="Mapped model name"
                       type="text"
                     />
                     <button
@@ -3454,7 +3528,7 @@
                   @click="addModelMapping"
                 >
                   <i class="fas fa-plus mr-2" />
-                  添加模型映射
+                  Add model mapping
                 </button>
 
                 <!-- 快捷添加按钮 -->
@@ -3554,21 +3628,22 @@
 
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700"
-                >自定义 User-Agent (可选)</label
+                >Custom User-Agent (optional)</label
               >
               <input
                 v-model="form.userAgent"
                 class="form-input w-full"
-                placeholder="留空则透传客户端 User-Agent"
+                placeholder="Leave blank to pass through the client User-Agent"
                 type="text"
               />
               <p class="mt-1 text-xs text-gray-500">
-                留空时将自动使用客户端的 User-Agent，仅在需要固定特定 UA 时填写
+                When blank, the client User-Agent is used automatically; only fill in if you need a
+                fixed UA
               </p>
             </div>
 
             <div>
-              <label class="mb-3 block text-sm font-semibold text-gray-700">限流机制</label>
+              <label class="mb-3 block text-sm font-semibold text-gray-700">Rate limiting</label>
               <div class="mb-3">
                 <label class="inline-flex cursor-pointer items-center">
                   <input
@@ -3576,16 +3651,17 @@
                     class="mr-2 rounded border-gray-300 text-blue-600 focus:border-blue-500 focus:ring focus:ring-blue-200"
                     type="checkbox"
                   />
-                  <span class="text-sm text-gray-700">启用限流机制</span>
+                  <span class="text-sm text-gray-700">Enable rate limiting</span>
                 </label>
                 <p class="mt-1 text-xs text-gray-500">
-                  启用后，当账号返回429错误时将暂停调度一段时间
+                  When enabled, scheduling is paused for a while when the account returns a 429
+                  error
                 </p>
               </div>
 
               <div v-if="form.enableRateLimit">
                 <label class="mb-3 block text-sm font-semibold text-gray-700"
-                  >限流时间 (分钟)</label
+                  >Rate limit duration (minutes)</label
                 >
                 <input
                   v-model.number="form.rateLimitDuration"
@@ -3593,7 +3669,9 @@
                   min="1"
                   type="number"
                 />
-                <p class="mt-1 text-xs text-gray-500">账号被限流后暂停调度的时间（分钟）</p>
+                <p class="mt-1 text-xs text-gray-500">
+                  How long scheduling is paused after an account is rate limited (minutes)
+                </p>
               </div>
             </div>
           </div>
@@ -3601,7 +3679,7 @@
           <!-- 上游错误处理（编辑模式）-->
           <div v-if="autoProtectionPlatforms.includes(form.platform)">
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">
-              上游错误处理
+              Upstream error handling
             </label>
             <label class="inline-flex cursor-pointer items-center">
               <input
@@ -3609,10 +3687,13 @@
                 class="mr-2 rounded border-gray-300 text-blue-600 focus:border-blue-500 focus:ring focus:ring-blue-200 dark:border-gray-600 dark:bg-gray-700"
                 type="checkbox"
               />
-              <span class="text-sm text-gray-700 dark:text-gray-300"> 上游错误不自动暂停调度 </span>
+              <span class="text-sm text-gray-700 dark:text-gray-300">
+                Do not auto-pause scheduling on upstream errors
+              </span>
             </label>
             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-              勾选后遇到 401/400/429/529 等上游错误仅记录日志并透传，不自动禁用或限流
+              When checked, upstream errors such as 401/400/429/529 are only logged and passed
+              through, without auto-disabling or rate limiting
             </p>
           </div>
 
@@ -3626,7 +3707,7 @@
           <!-- OpenAI-Responses 特定字段（编辑模式）-->
           <div v-if="form.platform === 'openai-responses'" class="space-y-4">
             <div>
-              <label class="mb-3 block text-sm font-semibold text-gray-700">API 基础地址</label>
+              <label class="mb-3 block text-sm font-semibold text-gray-700">API base URL</label>
               <input
                 v-model="form.baseApi"
                 class="form-input w-full"
@@ -3636,12 +3717,12 @@
             </div>
 
             <div>
-              <label class="mb-3 block text-sm font-semibold text-gray-700">API 密钥</label>
+              <label class="mb-3 block text-sm font-semibold text-gray-700">API key</label>
               <div class="relative">
                 <input
                   v-model="form.apiKey"
                   class="form-input w-full pr-10"
-                  placeholder="留空表示不更新"
+                  placeholder="Leave blank to keep unchanged"
                   :type="showApiKey ? 'text' : 'password'"
                 />
                 <button
@@ -3652,39 +3733,41 @@
                   <i :class="showApiKey ? 'fas fa-eye-slash' : 'fas fa-eye'" />
                 </button>
               </div>
-              <p class="mt-1 text-xs text-gray-500">留空表示不更新 API Key</p>
+              <p class="mt-1 text-xs text-gray-500">Leave blank to keep the API Key unchanged</p>
             </div>
 
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700"
-                >自定义 User-Agent</label
+                >Custom User-Agent</label
               >
               <input
                 v-model="form.userAgent"
                 class="form-input w-full"
-                placeholder="留空则透传客户端 User-Agent"
+                placeholder="Leave blank to pass through the client User-Agent"
                 type="text"
               />
               <p class="mt-1 text-xs text-gray-500">
-                留空时将自动使用客户端的 User-Agent，仅在需要固定特定 UA 时填写
+                When blank, the client User-Agent is used automatically; only fill in if you need a
+                fixed UA
               </p>
             </div>
 
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >Provider 端点类型</label
+                >Provider endpoint type</label
               >
               <select
                 v-model="form.providerEndpoint"
                 class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
               >
-                <option value="responses">Responses（推荐）</option>
+                <option value="responses">Responses (recommended)</option>
                 <option value="completions">Chat Completions</option>
-                <option value="auto">自动（保持原始路径）</option>
+                <option value="auto">Auto (keep original path)</option>
               </select>
               <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                指定 Provider 支持的端点类型。Responses 会将所有请求路由到（包括来自
-                /v1/chat/completions 的请求会自动转换）；自动则保持原始路径
+                Endpoint types supported by the Provider. Responses routes all requests to it
+                (including those from /v1/chat/completions are converted automatically); Auto keeps
+                the original path
               </p>
             </div>
 
@@ -3695,20 +3778,20 @@
             <div class="grid grid-cols-2 gap-4">
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">
-                  每日额度限制 ($)
+                  Daily quota limit ($)
                 </label>
                 <input
                   v-model.number="form.dailyQuota"
                   class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                   min="0"
-                  placeholder="0 表示不限制"
+                  placeholder="0 means unlimited"
                   step="0.01"
                   type="number"
                 />
               </div>
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">
-                  额度重置时间
+                  Quota reset time
                 </label>
                 <input
                   v-model="form.quotaResetTime"
@@ -3721,17 +3804,17 @@
             <!-- 并发控制字段 -->
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300">
-                最大并发任务数
+                Max concurrent tasks
               </label>
               <input
                 v-model.number="form.maxConcurrentTasks"
                 class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                 min="0"
-                placeholder="0 表示不限制"
+                placeholder="0 means unlimited"
                 type="number"
               />
               <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                限制该账户的并发请求数量，0 表示不限制
+                Limit the number of concurrent requests for this account, 0 means unlimited
               </p>
             </div>
           </div>
@@ -3740,7 +3823,7 @@
           <div v-if="form.platform === 'gemini-api'" class="space-y-4">
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >API 基础地址</label
+                >API base URL</label
               >
               <input
                 v-model="form.baseUrl"
@@ -3753,38 +3836,38 @@
                 {{ errors.baseUrl }}
               </p>
               <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                支持三种格式，系统自动识别：
+                Three formats are supported and detected automatically:
               </p>
               <p class="mt-0.5 text-xs text-gray-400 dark:text-gray-500">
-                以 /models 结尾:
+                Ends with /models:
                 <code class="rounded bg-gray-100 px-1 dark:bg-gray-600"
                   >https://proxy.com/v1beta/models</code
                 >
               </p>
               <p class="mt-0.5 text-xs text-gray-400 dark:text-gray-500">
-                模板模式:
+                Template mode:
                 <code class="rounded bg-gray-100 px-1 dark:bg-gray-600"
                   >https://proxy.com/api/{model}:{action}</code
                 >
               </p>
               <p class="mt-0.5 text-xs text-gray-400 dark:text-gray-500">
-                域名:
+                Domain:
                 <code class="rounded bg-gray-100 px-1 dark:bg-gray-600"
                   >https://generativelanguage.googleapis.com</code
                 >
-                (自动拼接 /v1beta/models)
+                (/v1beta/models is appended automatically)
               </p>
             </div>
 
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >API 密钥</label
+                >API key</label
               >
               <div class="relative">
                 <input
                   v-model="form.apiKey"
                   class="form-input w-full border-gray-300 pr-10 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
-                  placeholder="留空表示不更新"
+                  placeholder="Leave blank to keep unchanged"
                   :type="showApiKey ? 'text' : 'password'"
                 />
                 <button
@@ -3795,54 +3878,64 @@
                   <i :class="showApiKey ? 'fas fa-eye-slash' : 'fas fa-eye'" />
                 </button>
               </div>
-              <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">留空表示不更新 API Key</p>
+              <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                Leave blank to keep the API Key unchanged
+              </p>
             </div>
           </div>
 
           <!-- Bedrock 特定字段（编辑模式）-->
           <div v-if="form.platform === 'bedrock'" class="space-y-4">
             <div>
-              <label class="mb-3 block text-sm font-semibold text-gray-700">AWS 访问密钥 ID</label>
+              <label class="mb-3 block text-sm font-semibold text-gray-700"
+                >AWS access key ID</label
+              >
               <input
                 v-model="form.accessKeyId"
                 class="form-input w-full"
-                placeholder="留空表示不更新"
+                placeholder="Leave blank to keep unchanged"
                 type="text"
               />
-              <p class="mt-1 text-xs text-gray-500">留空表示不更新 AWS Access Key ID</p>
+              <p class="mt-1 text-xs text-gray-500">
+                Leave blank to keep the AWS Access Key ID unchanged
+              </p>
             </div>
 
             <div>
-              <label class="mb-3 block text-sm font-semibold text-gray-700">AWS 秘密访问密钥</label>
+              <label class="mb-3 block text-sm font-semibold text-gray-700"
+                >AWS secret access key</label
+              >
               <input
                 v-model="form.secretAccessKey"
                 class="form-input w-full"
-                placeholder="留空表示不更新"
+                placeholder="Leave blank to keep unchanged"
                 type="password"
               />
-              <p class="mt-1 text-xs text-gray-500">留空表示不更新 AWS Secret Access Key</p>
+              <p class="mt-1 text-xs text-gray-500">
+                Leave blank to keep the AWS Secret Access Key unchanged
+              </p>
             </div>
 
             <div>
-              <label class="mb-3 block text-sm font-semibold text-gray-700">AWS 区域</label>
+              <label class="mb-3 block text-sm font-semibold text-gray-700">AWS region</label>
               <input
                 v-model="form.region"
                 class="form-input w-full"
-                placeholder="例如：us-east-1"
+                placeholder="e.g.: us-east-1"
                 type="text"
               />
               <div class="mt-2 rounded-lg border border-blue-200 bg-blue-50 p-3">
                 <div class="flex items-start gap-2">
                   <i class="fas fa-info-circle mt-0.5 text-blue-600" />
                   <div class="text-xs text-blue-700">
-                    <p class="mb-1 font-medium">常用 AWS 区域参考：</p>
+                    <p class="mb-1 font-medium">Common AWS regions:</p>
                     <div class="grid grid-cols-2 gap-1 text-xs">
-                      <span>• us-east-1 (美国东部)</span>
-                      <span>• us-west-2 (美国西部)</span>
-                      <span>• eu-west-1 (欧洲爱尔兰)</span>
-                      <span>• ap-southeast-1 (新加坡)</span>
-                      <span>• ap-northeast-1 (东京)</span>
-                      <span>• eu-central-1 (法兰克福)</span>
+                      <span>• us-east-1 (US East)</span>
+                      <span>• us-west-2 (US West)</span>
+                      <span>• eu-west-1 (Ireland, Europe)</span>
+                      <span>• ap-southeast-1 (Singapore)</span>
+                      <span>• ap-northeast-1 (Tokyo)</span>
+                      <span>• eu-central-1 (Frankfurt)</span>
                     </div>
                   </div>
                 </div>
@@ -3850,45 +3943,49 @@
             </div>
 
             <div>
-              <label class="mb-3 block text-sm font-semibold text-gray-700">会话令牌 (可选)</label>
+              <label class="mb-3 block text-sm font-semibold text-gray-700"
+                >Session token (optional)</label
+              >
               <input
                 v-model="form.sessionToken"
                 class="form-input w-full"
-                placeholder="留空表示不更新"
+                placeholder="Leave blank to keep unchanged"
                 type="password"
               />
             </div>
 
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700"
-                >默认主模型 (可选)</label
+                >Default main model (optional)</label
               >
               <input
                 v-model="form.defaultModel"
                 class="form-input w-full"
-                placeholder="例如：us.anthropic.claude-sonnet-4-20250514-v1:0"
+                placeholder="e.g.: us.anthropic.claude-sonnet-4-20250514-v1:0"
                 type="text"
               />
               <p class="mt-1 text-xs text-gray-500">
-                留空将使用系统默认模型。支持 inference profile ID 或 ARN
+                Leave blank to use the system default model. Supports inference profile ID or ARN
               </p>
             </div>
 
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >小快速模型 (可选)</label
+                >Small fast model (optional)</label
               >
               <input
                 v-model="form.smallFastModel"
                 class="form-input w-full"
-                placeholder="例如：us.anthropic.claude-3-5-haiku-20241022-v1:0"
+                placeholder="e.g.: us.anthropic.claude-3-5-haiku-20241022-v1:0"
                 type="text"
               />
-              <p class="mt-1 text-xs text-gray-500">用于快速响应的轻量级模型，留空将使用系统默认</p>
+              <p class="mt-1 text-xs text-gray-500">
+                Lightweight model for quick responses; leave blank to use the system default
+              </p>
             </div>
 
             <div>
-              <label class="mb-3 block text-sm font-semibold text-gray-700">限流机制</label>
+              <label class="mb-3 block text-sm font-semibold text-gray-700">Rate limiting</label>
               <div class="mb-3">
                 <label class="inline-flex cursor-pointer items-center">
                   <input
@@ -3896,16 +3993,17 @@
                     class="mr-2 rounded border-gray-300 text-blue-600 focus:border-blue-500 focus:ring focus:ring-blue-200"
                     type="checkbox"
                   />
-                  <span class="text-sm text-gray-700">启用限流机制</span>
+                  <span class="text-sm text-gray-700">Enable rate limiting</span>
                 </label>
                 <p class="mt-1 text-xs text-gray-500">
-                  启用后，当账号返回429错误时将暂停调度一段时间
+                  When enabled, scheduling is paused for a while when the account returns a 429
+                  error
                 </p>
               </div>
 
               <div v-if="form.enableRateLimit">
                 <label class="mb-3 block text-sm font-semibold text-gray-700"
-                  >限流时间 (分钟)</label
+                  >Rate limit duration (minutes)</label
                 >
                 <input
                   v-model.number="form.rateLimitDuration"
@@ -3913,7 +4011,9 @@
                   min="1"
                   type="number"
                 />
-                <p class="mt-1 text-xs text-gray-500">账号被限流后暂停调度的时间（分钟）</p>
+                <p class="mt-1 text-xs text-gray-500">
+                  How long scheduling is paused after an account is rate limited (minutes)
+                </p>
               </div>
             </div>
           </div>
@@ -3938,7 +4038,7 @@
 
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >API 版本</label
+                >API version</label
               >
               <input
                 v-model="form.apiVersion"
@@ -3947,13 +4047,13 @@
                 type="text"
               />
               <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-                Azure OpenAI API 版本，默认使用最新稳定版本 2024-02-01
+                Azure OpenAI API version, defaults to the latest stable version 2024-02-01
               </p>
             </div>
 
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >部署名称</label
+                >Deployment name</label
               >
               <input
                 v-model="form.deploymentName"
@@ -3975,18 +4075,20 @@
                 v-model="form.apiKey"
                 class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                 :class="{ 'border-red-500': errors.apiKey }"
-                placeholder="留空表示不更新"
+                placeholder="Leave blank to keep unchanged"
                 type="password"
               />
               <p v-if="errors.apiKey" class="mt-1 text-xs text-red-500">
                 {{ errors.apiKey }}
               </p>
-              <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">留空表示不更新 API Key</p>
+              <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                Leave blank to keep the API Key unchanged
+              </p>
             </div>
 
             <div>
               <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >支持的模型</label
+                >Supported models</label
               >
               <div class="flex flex-wrap gap-2">
                 <label
@@ -4013,7 +4115,9 @@
                   <span class="text-sm text-gray-700 dark:text-gray-300">{{ model }}</span>
                 </label>
               </div>
-              <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">选择此部署支持的模型类型</p>
+              <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                Select the model type this deployment supports
+              </p>
             </div>
           </div>
 
@@ -4030,22 +4134,24 @@
               </div>
               <div class="flex-1">
                 <div class="mb-2 flex items-center justify-between">
-                  <h5 class="font-semibold text-purple-900 dark:text-purple-200">更新 API Key</h5>
+                  <h5 class="font-semibold text-purple-900 dark:text-purple-200">Update API Key</h5>
                   <button
                     class="flex items-center gap-1.5 rounded-lg bg-purple-600 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-purple-700 dark:bg-purple-500 dark:hover:bg-purple-600"
                     type="button"
                     @click="showApiKeyManagement = true"
                   >
                     <i class="fas fa-list-ul" />
-                    <span>管理 API Key</span>
+                    <span>Manage API Keys</span>
                   </button>
                 </div>
                 <p class="mb-1 text-sm text-purple-800 dark:text-purple-200">
-                  当前已保存 <strong>{{ existingApiKeyCount }}</strong> 条 API Key。您可以追加新的
-                  Key，或通过下方模式快速覆盖、删除指定 Key。
+                  Currently saved <strong>{{ existingApiKeyCount }}</strong> API Keys. You can
+                  append new Key, or use the modes below to quickly overwrite or delete specific
+                  Keys.
                 </p>
                 <p class="text-xs text-purple-700 dark:text-purple-300">
-                  留空表示保留现有 Key 不变；根据所选模式决定是追加、覆盖还是删除输入的 Key。
+                  Leave blank to keep existing Keys; the selected mode decides whether the entered
+                  Keys are appended, overwritten or deleted.
                 </p>
               </div>
             </div>
@@ -4053,13 +4159,13 @@
             <div class="space-y-4">
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >新的 API Key 列表</label
+                  >New API Key list</label
                 >
                 <textarea
                   v-model="form.apiKeysInput"
                   class="form-input w-full resize-none border-gray-300 font-mono text-xs dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                   :class="{ 'border-red-500': errors.apiKeys }"
-                  placeholder="根据模式填写；每行一个 API Key"
+                  placeholder="Fill in according to the mode; one API Key per line"
                   rows="6"
                 />
                 <p v-if="errors.apiKeys" class="mt-1 text-xs text-red-500">
@@ -4070,7 +4176,7 @@
               <div class="space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="text-sm font-semibold text-purple-800 dark:text-purple-100"
-                    >API Key 更新模式</span
+                    >API Key update mode</span
                   >
                   <span class="text-xs text-purple-600 dark:text-purple-300">
                     {{ currentApiKeyModeLabel }}
@@ -4106,12 +4212,18 @@
               <div
                 class="rounded-lg border border-purple-200 bg-white/70 p-3 text-xs text-purple-800 dark:border-purple-700 dark:bg-purple-800/20 dark:text-purple-100"
               >
-                <p class="font-medium"><i class="fas fa-lightbulb mr-1" />小提示</p>
+                <p class="font-medium"><i class="fas fa-lightbulb mr-1" />Tip</p>
                 <ul class="mt-1 list-disc space-y-1 pl-4">
-                  <li>系统会为新的 Key 自动建立粘性映射，保持同一会话命中同一个 Key。</li>
-                  <li>追加模式会保留现有 Key 并在末尾追加新的 Key。</li>
-                  <li>覆盖模式会先清空旧 Key 再写入上方的新列表。</li>
-                  <li>删除模式会根据输入精准移除指定 Key，适合快速处理失效或被封禁的 Key。</li>
+                  <li>
+                    The system automatically creates sticky mappings for new Keys so the same
+                    session keeps hitting the same Key.
+                  </li>
+                  <li>Append mode keeps existing Keys and appends the new Keys at the end.</li>
+                  <li>Overwrite mode clears old Keys first, then writes the new list above.</li>
+                  <li>
+                    Delete mode removes exactly the Keys you enter, useful for quickly handling
+                    invalid or banned Keys.
+                  </li>
                 </ul>
               </div>
             </div>
@@ -4135,35 +4247,38 @@
                 <i class="fas fa-key text-sm text-white" />
               </div>
               <div>
-                <h5 class="mb-2 font-semibold text-amber-900 dark:text-amber-300">更新 Token</h5>
+                <h5 class="mb-2 font-semibold text-amber-900 dark:text-amber-300">Update token</h5>
                 <p class="mb-2 text-sm text-amber-800 dark:text-amber-300">
-                  可以更新 Access Token 和 Refresh Token。为了安全起见，不会显示当前的 Token 值。
+                  You can update the Access Token and Refresh Token. For security, current token
+                  values are not shown.
                 </p>
-                <p class="text-xs text-amber-600 dark:text-amber-400">💡 留空表示不更新该字段。</p>
+                <p class="text-xs text-amber-600 dark:text-amber-400">
+                  💡 Leave blank to keep this field unchanged.
+                </p>
               </div>
             </div>
 
             <div class="space-y-4">
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >新的 Access Token</label
+                  >New Access Token</label
                 >
                 <textarea
                   v-model="form.accessToken"
                   class="form-input w-full resize-none border-gray-300 font-mono text-xs dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                  placeholder="留空表示不更新..."
+                  placeholder="Leave blank to keep unchanged..."
                   rows="4"
                 />
               </div>
 
               <div>
                 <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-                  >新的 Refresh Token</label
+                  >New Refresh Token</label
                 >
                 <textarea
                   v-model="form.refreshToken"
                   class="form-input w-full resize-none border-gray-300 font-mono text-xs dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                  placeholder="留空表示不更新..."
+                  placeholder="Leave blank to keep unchanged..."
                   rows="4"
                 />
               </div>
@@ -4173,7 +4288,7 @@
           <!-- Droid User-Agent 配置 (编辑模式) -->
           <div v-if="form.platform === 'droid'">
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >自定义 User-Agent (可选)</label
+              >Custom User-Agent (optional)</label
             >
             <input
               v-model="form.userAgent"
@@ -4182,7 +4297,7 @@
               type="text"
             />
             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-              留空使用默认值 factory-cli/0.32.1，可根据需要自定义
+              Leave blank to use the default factory-cli/0.32.1, customize as needed
             </p>
           </div>
 
@@ -4195,7 +4310,7 @@
               type="button"
               @click="$emit('close')"
             >
-              取消
+              Cancel
             </button>
             <button
               class="btn btn-primary flex-1 px-6 py-3 font-semibold"
@@ -4204,7 +4319,7 @@
               @click="updateAccount"
             >
               <div v-if="loading" class="loading-spinner mr-2" />
-              {{ loading ? '更新中...' : '更新' }}
+              {{ loading ? 'Updating...' : 'Update' }}
             </button>
           </div>
         </div>
@@ -4266,9 +4381,14 @@ const accountsStore = useAccountsStore()
 
 // 确认弹窗状态
 const showConfirmModal = ref(false)
-const confirmOptions = ref({ title: '', message: '', confirmText: '继续', cancelText: '取消' })
+const confirmOptions = ref({
+  title: '',
+  message: '',
+  confirmText: 'Continue',
+  cancelText: 'Cancel'
+})
 let confirmResolve = null
-const showConfirm = (title, message, confirmText = '继续', cancelText = '取消') => {
+const showConfirm = (title, message, confirmText = 'Continue', cancelText = 'Cancel') => {
   return new Promise((resolve) => {
     confirmOptions.value = { title, message, confirmText, cancelText }
     confirmResolve = resolve
@@ -4759,18 +4879,18 @@ const parseApiKeysInput = (input) => {
 const apiKeyModeOptions = [
   {
     value: 'append',
-    label: '追加模式',
-    description: '保留现有 Key，并在末尾追加新 Key 列表。'
+    label: 'Append mode',
+    description: 'Keep existing Keys and append the new Key list at the end.'
   },
   {
     value: 'replace',
-    label: '覆盖模式',
-    description: '先清空旧 Key，再写入上方的新 Key 列表。'
+    label: 'Overwrite mode',
+    description: 'Clear old Keys first, then write the new Key list above.'
   },
   {
     value: 'delete',
-    label: '删除模式',
-    description: '输入要移除的 Key，可精准删除失效或被封禁的 Key。'
+    label: 'Delete mode',
+    description: 'Enter the Keys to remove to precisely delete invalid or banned Keys.'
   }
 ]
 
@@ -4944,7 +5064,7 @@ const nextStep = async () => {
 
   if (!canProceed.value) {
     if (!form.value.name || form.value.name.trim() === '') {
-      errors.value.name = '请填写账户名称'
+      errors.value.name = 'Enter an account name'
     }
     return
   }
@@ -4954,7 +5074,7 @@ const nextStep = async () => {
     form.value.accountType === 'group' &&
     (!form.value.groupIds || form.value.groupIds.length === 0)
   ) {
-    showToast('请选择一个分组', 'error')
+    showToast('Select a group', 'error')
     return
   }
 
@@ -4976,10 +5096,10 @@ const nextStep = async () => {
     if (!form.value.projectId || form.value.projectId.trim() === '') {
       // 使用自定义确认弹窗
       const confirmed = await showConfirm(
-        '项目 ID 未填写',
-        '您尚未填写项目 ID。\n\n如果您的Google账号绑定了Google Cloud或被识别为Workspace账号，需要提供项目 ID。\n如果您使用的是普通个人账号，可以继续不填写。',
-        '继续',
-        '返回填写'
+        'Project ID not provided',
+        'You have not entered a project ID.\n\n If your Google account is linked to Google Cloud or recognized as a Workspace account, a project ID is required.\n If you use a regular personal account, you can leave it blank.',
+        'Continue',
+        'Back to form'
       )
       if (!confirmed) {
         return
@@ -5002,7 +5122,7 @@ const generateSetupTokenAuthUrl = async () => {
     setupTokenAuthUrl.value = result.authUrl
     setupTokenSessionId.value = result.sessionId
   } catch (error) {
-    showToast(error.message || '生成Setup Token授权链接失败', 'error')
+    showToast(error.message || 'Failed to generate Setup Token authorization link', 'error')
   } finally {
     setupTokenLoading.value = false
   }
@@ -5020,7 +5140,7 @@ const copySetupTokenAuthUrl = async () => {
   try {
     await navigator.clipboard.writeText(setupTokenAuthUrl.value)
     setupTokenCopied.value = true
-    showToast('链接已复制', 'success')
+    showToast('Link copied', 'success')
     setTimeout(() => {
       setupTokenCopied.value = false
     }, 2000)
@@ -5038,12 +5158,12 @@ const copySetupTokenAuthUrl = async () => {
       const successful = document.execCommand('copy')
       if (successful) {
         setupTokenCopied.value = true
-        showToast('链接已复制', 'success')
+        showToast('Link copied', 'success')
       } else {
-        showToast('复制失败，请手动复制', 'error')
+        showToast('Copy failed, please copy manually', 'error')
       }
     } catch (err) {
-      showToast('复制失败，请手动复制', 'error')
+      showToast('Copy failed, please copy manually', 'error')
     }
 
     document.body.removeChild(textarea)
@@ -5080,7 +5200,11 @@ const exchangeSetupTokenCode = async () => {
     // 调用相同的成功处理函数
     await handleOAuthSuccess(tokenInfo)
   } catch (error) {
-    showToast(error.message || 'Setup Token授权失败，请检查授权码是否正确', 'error')
+    showToast(
+      error.message ||
+        'Setup Token authorization failed, check that the authorization code is correct',
+      'error'
+    )
   } finally {
     setupTokenExchanging.value = false
   }
@@ -5099,7 +5223,7 @@ const handleCookieAuth = async () => {
     .filter((s) => s.length > 0)
 
   if (sessionKeys.length === 0) {
-    cookieAuthError.value = '请输入至少一个 sessionKey'
+    cookieAuthError.value = 'Enter at least one sessionKey'
     return
   }
 
@@ -5152,9 +5276,9 @@ const handleCookieAuth = async () => {
   }
 
   if (errors.length > 0 && results.length === 0) {
-    cookieAuthError.value = '全部授权失败，请检查 sessionKey 是否有效'
+    cookieAuthError.value = 'All authorizations failed, check that the sessionKey is valid'
   } else if (errors.length > 0) {
-    cookieAuthError.value = `${errors.length} 个授权失败`
+    cookieAuthError.value = `${errors.length} authorizations failed`
   }
 }
 
@@ -5266,13 +5390,13 @@ const handleOAuthSuccess = async (tokenInfoOrList) => {
       // 处理结果
       if (results.length > 0) {
         const msg = isBatch
-          ? `成功创建 ${results.length}/${tokenInfoList.length} 个账户`
-          : '账户创建成功'
+          ? `Created successfully ${results.length}/${tokenInfoList.length} accounts`
+          : 'Account created successfully'
         showToast(msg, 'success')
         emit('success', results[0]) // 兼容单个创建的返回
       }
       if (errors.length > 0) {
-        showToast(`${errors.length} 个账户创建失败`, 'error')
+        showToast(`${errors.length} accounts failed to create`, 'error')
       }
       return
     }
@@ -5392,7 +5516,10 @@ const handleOAuthSuccess = async (tokenInfoOrList) => {
 
       if (!normalizedTokens.refreshToken) {
         loading.value = false
-        showToast('授权成功但未返回 Refresh Token，请确认已授予离线访问权限后重试。', 'error')
+        showToast(
+          'Authorization succeeded but no Refresh Token was returned; make sure offline access was granted and retry.',
+          'error'
+        )
         return
       }
 
@@ -5460,7 +5587,7 @@ const handleOAuthSuccess = async (tokenInfoOrList) => {
     emit('success', result)
   } catch (error) {
     // 显示详细的错误信息
-    const errorMessage = error.response?.data?.error || error.message || '账户创建失败'
+    const errorMessage = error.response?.data?.error || error.message || 'Account creation failed'
     const suggestion = error.response?.data?.suggestion || ''
     const errorDetails = error.response?.data?.errorDetails || null
 
@@ -5472,10 +5599,10 @@ const handleOAuthSuccess = async (tokenInfoOrList) => {
 
     // 如果有详细的 OAuth 错误信息，也显示出来
     if (errorDetails && errorDetails.error_description) {
-      fullMessage += `\n详细信息: ${errorDetails.error_description}`
+      fullMessage += `\n Details: ${errorDetails.error_description}`
     } else if (errorDetails && errorDetails.error && errorDetails.error.message) {
       // 处理 OpenAI 格式的错误
-      fullMessage += `\n详细信息: ${errorDetails.error.message}`
+      fullMessage += `\n Details: ${errorDetails.error.message}`
     }
 
     showToast(fullMessage, 'error', '', 8000)
@@ -5501,18 +5628,18 @@ const createAccount = async () => {
   let hasError = false
 
   if (!form.value.name || form.value.name.trim() === '') {
-    errors.value.name = '请填写账户名称'
+    errors.value.name = 'Enter an account name'
     hasError = true
   }
 
   // Claude Console 验证
   if (form.value.platform === 'claude-console') {
     if (!form.value.apiUrl || form.value.apiUrl.trim() === '') {
-      errors.value.apiUrl = '请填写 API URL'
+      errors.value.apiUrl = 'Enter an API URL'
       hasError = true
     }
     if (!form.value.apiKey || form.value.apiKey.trim() === '') {
-      errors.value.apiKey = '请填写 API Key'
+      errors.value.apiKey = 'Enter an API Key'
       hasError = true
     }
   }
@@ -5520,11 +5647,11 @@ const createAccount = async () => {
   // CCR (Claude Code Router) 验证 - 使用与 Claude Console 相同的字段
   if (form.value.platform === 'ccr') {
     if (!form.value.apiUrl || form.value.apiUrl.trim() === '') {
-      errors.value.apiUrl = '请填写 API URL'
+      errors.value.apiUrl = 'Enter an API URL'
       hasError = true
     }
     if (!form.value.apiKey || form.value.apiKey.trim() === '') {
-      errors.value.apiKey = '请填写 API Key'
+      errors.value.apiKey = 'Enter an API Key'
       hasError = true
     }
   }
@@ -5532,11 +5659,11 @@ const createAccount = async () => {
   // OpenAI-Responses 验证
   if (form.value.platform === 'openai-responses') {
     if (!form.value.baseApi || form.value.baseApi.trim() === '') {
-      errors.value.baseApi = '请填写 API 基础地址'
+      errors.value.baseApi = 'Enter the API base URL'
       hasError = true
     }
     if (!form.value.apiKey || form.value.apiKey.trim() === '') {
-      errors.value.apiKey = '请填写 API 密钥'
+      errors.value.apiKey = 'Enter the API key'
       hasError = true
     }
   } else if (form.value.platform === 'bedrock') {
@@ -5545,11 +5672,11 @@ const createAccount = async () => {
       // Access Key 模式：创建时必填，编辑时可选（留空则保持原有凭证）
       if (!isEdit.value) {
         if (!form.value.accessKeyId || form.value.accessKeyId.trim() === '') {
-          errors.value.accessKeyId = '请填写 AWS 访问密钥 ID'
+          errors.value.accessKeyId = 'Enter the AWS access key ID'
           hasError = true
         }
         if (!form.value.secretAccessKey || form.value.secretAccessKey.trim() === '') {
-          errors.value.secretAccessKey = '请填写 AWS 秘密访问密钥'
+          errors.value.secretAccessKey = 'Enter the AWS secret access key'
           hasError = true
         }
       }
@@ -5557,27 +5684,27 @@ const createAccount = async () => {
       // Bearer Token 模式：创建时必填，编辑时可选（留空则保持原有凭证）
       if (!isEdit.value) {
         if (!form.value.bearerToken || form.value.bearerToken.trim() === '') {
-          errors.value.bearerToken = '请填写 Bearer Token'
+          errors.value.bearerToken = 'Enter the Bearer Token'
           hasError = true
         }
       }
     }
     if (!form.value.region || form.value.region.trim() === '') {
-      errors.value.region = '请选择 AWS 区域'
+      errors.value.region = 'Select AWS region'
       hasError = true
     }
   } else if (form.value.platform === 'azure_openai') {
     // Azure OpenAI 验证
     if (!form.value.azureEndpoint || form.value.azureEndpoint.trim() === '') {
-      errors.value.azureEndpoint = '请填写 Azure Endpoint'
+      errors.value.azureEndpoint = 'Enter the Azure Endpoint'
       hasError = true
     }
     if (!form.value.deploymentName || form.value.deploymentName.trim() === '') {
-      errors.value.deploymentName = '请填写部署名称'
+      errors.value.deploymentName = 'Enter the deployment name'
       hasError = true
     }
     if (!form.value.apiKey || form.value.apiKey.trim() === '') {
-      errors.value.apiKey = '请填写 API Key'
+      errors.value.apiKey = 'Enter an API Key'
       hasError = true
     }
   } else if (form.value.addType === 'manual') {
@@ -5585,34 +5712,34 @@ const createAccount = async () => {
     if (form.value.platform === 'openai') {
       // OpenAI 平台必须有 Refresh Token
       if (!form.value.refreshToken || form.value.refreshToken.trim() === '') {
-        errors.value.refreshToken = '请填写 Refresh Token'
+        errors.value.refreshToken = 'Enter the Refresh Token'
         hasError = true
       }
       // Access Token 可选，如果没有会通过 Refresh Token 获取
     } else if (form.value.platform === 'gemini') {
       // Gemini 平台需要 Access Token
       if (!form.value.accessToken || form.value.accessToken.trim() === '') {
-        errors.value.accessToken = '请填写 Access Token'
+        errors.value.accessToken = 'Enter the Access Token'
         hasError = true
       }
     } else if (form.value.platform === 'grok') {
       if (!form.value.accessToken || form.value.accessToken.trim() === '') {
-        errors.value.accessToken = '请填写 Access Token'
+        errors.value.accessToken = 'Enter the Access Token'
         hasError = true
       }
     } else if (form.value.platform === 'droid') {
       if (!form.value.accessToken || form.value.accessToken.trim() === '') {
-        errors.value.accessToken = '请填写 Access Token'
+        errors.value.accessToken = 'Enter the Access Token'
         hasError = true
       }
       if (!form.value.refreshToken || form.value.refreshToken.trim() === '') {
-        errors.value.refreshToken = '请填写 Refresh Token'
+        errors.value.refreshToken = 'Enter the Refresh Token'
         hasError = true
       }
     } else if (form.value.platform === 'claude') {
       // Claude 平台需要 Access Token
       if (!form.value.accessToken || form.value.accessToken.trim() === '') {
-        errors.value.accessToken = '请填写 Access Token'
+        errors.value.accessToken = 'Enter the Access Token'
         hasError = true
       }
     }
@@ -5621,27 +5748,27 @@ const createAccount = async () => {
     // Gemini API 使用单个 apiKey 字段
     if (form.value.platform === 'gemini-api') {
       if (!form.value.apiKey || form.value.apiKey.trim() === '') {
-        errors.value.apiKey = '请填写 API Key'
+        errors.value.apiKey = 'Enter an API Key'
         hasError = true
       }
       if (!form.value.baseUrl || form.value.baseUrl.trim() === '') {
-        errors.value.baseUrl = '请填写 API 基础地址'
+        errors.value.baseUrl = 'Enter the API base URL'
         hasError = true
       }
     } else if (form.value.platform === 'grok') {
       if (!form.value.apiKey || form.value.apiKey.trim() === '') {
-        errors.value.apiKey = '请填写 API Key'
+        errors.value.apiKey = 'Enter an API Key'
         hasError = true
       }
       if (form.value.grokBaseUrlMode === 'custom' && !form.value.baseUrl?.trim()) {
-        errors.value.baseUrl = '请填写自定义 Base URL'
+        errors.value.baseUrl = 'Enter a custom Base URL'
         hasError = true
       }
     } else {
       // 其他平台（如 Droid）使用多 API Key 输入
       const apiKeys = parseApiKeysInput(form.value.apiKeysInput)
       if (apiKeys.length === 0) {
-        errors.value.apiKeys = '请至少填写一个 API Key'
+        errors.value.apiKeys = 'Enter at least one API Key'
         hasError = true
       }
     }
@@ -5652,7 +5779,7 @@ const createAccount = async () => {
     form.value.accountType === 'group' &&
     (!form.value.groupIds || form.value.groupIds.length === 0)
   ) {
-    showToast('请选择一个分组', 'error')
+    showToast('Select a group', 'error')
     hasError = true
   }
 
@@ -5904,13 +6031,13 @@ const createAccount = async () => {
     } else if (form.value.platform === 'gemini-api') {
       result = await accountsStore.createGeminiApiAccount(data)
     } else {
-      throw new Error(`不支持的平台: ${form.value.platform}`)
+      throw new Error(`Unsupported platform: ${form.value.platform}`)
     }
 
     emit('success', result)
   } catch (error) {
     // 显示详细的错误信息
-    const errorMessage = error.response?.data?.error || error.message || '账户创建失败'
+    const errorMessage = error.response?.data?.error || error.message || 'Account creation failed'
     const suggestion = error.response?.data?.suggestion || ''
     const errorDetails = error.response?.data?.errorDetails || null
 
@@ -5922,10 +6049,10 @@ const createAccount = async () => {
 
     // 如果有详细的 OAuth 错误信息，也显示出来
     if (errorDetails && errorDetails.error_description) {
-      fullMessage += `\n详细信息: ${errorDetails.error_description}`
+      fullMessage += `\n Details: ${errorDetails.error_description}`
     } else if (errorDetails && errorDetails.error && errorDetails.error.message) {
       // 处理 OpenAI 格式的错误
-      fullMessage += `\n详细信息: ${errorDetails.error.message}`
+      fullMessage += `\n Details: ${errorDetails.error.message}`
     }
 
     showToast(fullMessage, 'error', '', 8000)
@@ -5945,7 +6072,7 @@ const updateAccount = async () => {
 
   // 验证账户名称
   if (!form.value.name || form.value.name.trim() === '') {
-    errors.value.name = '请填写账户名称'
+    errors.value.name = 'Enter an account name'
     return
   }
 
@@ -5953,7 +6080,7 @@ const updateAccount = async () => {
   if (form.value.platform === 'gemini-api') {
     const baseUrl = form.value.baseUrl?.trim() || ''
     if (!baseUrl) {
-      errors.value.baseUrl = '请填写 API 基础地址'
+      errors.value.baseUrl = 'Enter the API base URL'
       return
     }
   }
@@ -5963,7 +6090,7 @@ const updateAccount = async () => {
     form.value.accountType === 'group' &&
     (!form.value.groupIds || form.value.groupIds.length === 0)
   ) {
-    showToast('请选择一个分组', 'error')
+    showToast('Select a group', 'error')
     return
   }
 
@@ -5981,10 +6108,10 @@ const updateAccount = async () => {
     if (!form.value.projectId || form.value.projectId.trim() === '') {
       // 使用自定义确认弹窗
       const confirmed = await showConfirm(
-        '项目 ID 未填写',
-        '您尚未填写项目 ID。\n\n如果您的Google账号绑定了Google Cloud或被识别为Workspace账号，需要提供项目 ID。\n如果您使用的是普通个人账号，可以继续不填写。',
-        '继续保存',
-        '返回填写'
+        'Project ID not provided',
+        'You have not entered a project ID.\n\n If your Google account is linked to Google Cloud or recognized as a Workspace account, a project ID is required.\n If you use a regular personal account, you can leave it blank.',
+        'Save anyway',
+        'Back to form'
       )
       if (!confirmed) {
         return
@@ -6077,14 +6204,14 @@ const updateAccount = async () => {
 
       if (apiKeyUpdateMode === 'delete') {
         if (!trimmedApiKeysInput) {
-          errors.value.apiKeys = '请填写需要删除的 API Key'
+          errors.value.apiKeys = 'Enter the API Keys to delete'
           loading.value = false
           return
         }
 
         const removeApiKeys = parseApiKeysInput(trimmedApiKeysInput)
         if (removeApiKeys.length === 0) {
-          errors.value.apiKeys = '请填写需要删除的 API Key'
+          errors.value.apiKeys = 'Enter the API Keys to delete'
           loading.value = false
           return
         }
@@ -6095,7 +6222,7 @@ const updateAccount = async () => {
         if (trimmedApiKeysInput) {
           const apiKeys = parseApiKeysInput(trimmedApiKeysInput)
           if (apiKeys.length === 0) {
-            errors.value.apiKeys = '请至少填写一个 API Key'
+            errors.value.apiKeys = 'Enter at least one API Key'
             loading.value = false
             return
           }
@@ -6298,13 +6425,13 @@ const updateAccount = async () => {
     } else if (props.account.platform === 'grok') {
       await accountsStore.updateGrokAccount(props.account.id, data)
     } else {
-      throw new Error(`不支持的平台: ${props.account.platform}`)
+      throw new Error(`Unsupported platform: ${props.account.platform}`)
     }
 
     emit('success')
   } catch (error) {
     // 显示详细的错误信息
-    const errorMessage = error.response?.data?.error || error.message || '账户更新失败'
+    const errorMessage = error.response?.data?.error || error.message || 'Account update failed'
     const suggestion = error.response?.data?.suggestion || ''
     const errorDetails = error.response?.data?.errorDetails || null
 
@@ -6316,10 +6443,10 @@ const updateAccount = async () => {
 
     // 如果有详细的 OAuth 错误信息，也显示出来
     if (errorDetails && errorDetails.error_description) {
-      fullMessage += `\n详细信息: ${errorDetails.error_description}`
+      fullMessage += `\n Details: ${errorDetails.error_description}`
     } else if (errorDetails && errorDetails.error && errorDetails.error.message) {
       // 处理 OpenAI 格式的错误
-      fullMessage += `\n详细信息: ${errorDetails.error.message}`
+      fullMessage += `\n Details: ${errorDetails.error.message}`
     }
 
     showToast(fullMessage, 'error', '', 8000)
@@ -6430,7 +6557,7 @@ const loadGroups = async () => {
     const response = await httpApis.getAccountGroupsApi()
     groups.value = response.data || []
   } catch (error) {
-    showToast('加载分组列表失败', 'error')
+    showToast('Failed to load group list', 'error')
     groups.value = []
   } finally {
     loadingGroups.value = false
@@ -6440,7 +6567,7 @@ const loadGroups = async () => {
 // 刷新分组列表
 const refreshGroups = async () => {
   await loadGroups()
-  showToast('分组列表已刷新', 'success')
+  showToast('Group list refreshed', 'success')
 }
 
 // 处理新建分组
@@ -6472,7 +6599,7 @@ const handleApiKeyRefresh = async () => {
       await refresher()
       return
     } catch (error) {
-      console.error('刷新账户列表失败:', error)
+      console.error('Failed to refresh account list:', error)
     }
   }
 }
@@ -6637,20 +6764,23 @@ watch(setupTokenAuthCode, (newValue) => {
         if (code) {
           // 成功提取授权码
           setupTokenAuthCode.value = code
-          showToast('成功提取授权码！', 'success')
+          showToast('Authorization code extracted successfully!', 'success')
           // Successfully extracted authorization code from URL
         } else {
           // URL 中没有 code 参数
-          showToast('URL 中未找到授权码参数，请检查链接是否正确', 'error')
+          showToast(
+            'Authorization code parameter not found in URL, check that the link is correct',
+            'error'
+          )
         }
       } catch (error) {
         // URL 解析失败
         // Failed to parse URL
-        showToast('链接格式错误，请检查是否为完整的 URL', 'error')
+        showToast('Invalid link format, check that it is a complete URL', 'error')
       }
     } else {
       // 错误的 URL（不是 localhost:45462 开头）
-      showToast('请粘贴以 http://localhost:45462 开头的链接', 'error')
+      showToast('Paste a link starting with http://localhost:45462', 'error')
     }
   }
   // 如果不是 URL，保持原值（兼容直接输入授权码）
@@ -6707,12 +6837,12 @@ const addPresetMapping = (from, to) => {
   // 检查是否已存在相同的映射
   const exists = modelMappings.value.some((mapping) => mapping.from === from)
   if (exists) {
-    showToast(`模型 ${from} 的映射已存在`, 'info')
+    showToast(`Model ${from} mapping already exists`, 'info')
     return
   }
 
   modelMappings.value.push({ from, to })
-  showToast(`已添加映射: ${from} → ${to}`, 'success')
+  showToast(`Mapping added: ${from} → ${to}`, 'success')
 }
 
 // 将模型映射表转换为对象格式（根据当前模式）
@@ -6954,13 +7084,13 @@ const clearUnifiedCache = async () => {
     const response = await httpApis.clearClaudeCodeVersionApi()
     if (response.success) {
       unifiedUserAgent.value = ''
-      showToast('统一User-Agent缓存已清除', 'success')
+      showToast('Unified User-Agent cache cleared', 'success')
     } else {
-      showToast('清除缓存失败', 'error')
+      showToast('Failed to clear cache', 'error')
     }
   } catch (error) {
     // Failed to clear unified User-Agent cache
-    showToast('清除缓存失败：' + (error.message || '未知错误'), 'error')
+    showToast('Failed to clear cache:' + (error.message || 'Unknown error'), 'error')
   } finally {
     clearingCache.value = false
   }
@@ -6977,7 +7107,7 @@ const generateClientId = () => {
 // 重新生成客户端标识
 const regenerateClientId = () => {
   form.value.unifiedClientId = generateClientId()
-  showToast('已生成新的客户端标识', 'success')
+  showToast('New client identifier generated', 'success')
 }
 
 // 处理统一客户端标识复选框变化

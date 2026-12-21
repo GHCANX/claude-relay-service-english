@@ -33,24 +33,24 @@ class WebhookService {
 
       // 检查是否启用webhook
       if (!config.enabled) {
-        logger.debug('Webhook通知已禁用')
+        logger.debug('Webhook notifications disabled')
         return
       }
 
       // 检查通知类型是否启用（test类型始终允许发送）
       if (type !== 'test' && config.notificationTypes && !config.notificationTypes[type]) {
-        logger.debug(`通知类型 ${type} 已禁用`)
+        logger.debug(`Notification type ${type} Disabled`)
         return
       }
 
       // 获取启用的平台
       const enabledPlatforms = await webhookConfigService.getEnabledPlatforms()
       if (enabledPlatforms.length === 0) {
-        logger.debug('没有启用的webhook平台')
+        logger.debug('No enabled webhook platforms')
         return
       }
 
-      logger.info(`📢 发送 ${type} 通知到 ${enabledPlatforms.length} 个平台`)
+      logger.info(`📢 Send ${type} Notify ${enabledPlatforms.length} platforms`)
 
       // 并发发送到所有平台
       const promises = enabledPlatforms.map((platform) =>
@@ -64,14 +64,14 @@ class WebhookService {
       const failed = results.filter((r) => r.status === 'rejected').length
 
       if (failed > 0) {
-        logger.warn(`⚠️ Webhook通知: ${succeeded}成功, ${failed}失败`)
+        logger.warn(`⚠️ Webhook notification: ${succeeded} succeeded, ${failed} Failed`)
       } else {
-        logger.info(`✅ 所有webhook通知发送成功`)
+        logger.info(`✅ All webhook notifications sent successfully`)
       }
 
       return { succeeded, failed }
     } catch (error) {
-      logger.error('发送webhook通知失败:', error)
+      logger.error('Failed to send webhook notification:', error)
       throw error
     }
   }
@@ -83,7 +83,7 @@ class WebhookService {
     try {
       const handler = this.platformHandlers[platform.type]
       if (!handler) {
-        throw new Error(`不支持的平台类型: ${platform.type}`)
+        throw new Error(`Unsupported platform type: ${platform.type}`)
       }
 
       // 使用平台特定的处理器
@@ -93,9 +93,9 @@ class WebhookService {
         retrySettings?.retryDelay || 1000
       )
 
-      logger.info(`✅ 成功发送到 ${platform.name || platform.type}`)
+      logger.info(`✅ Sent successfully to ${platform.name || platform.type}`)
     } catch (error) {
-      logger.error(`❌ 发送到 ${platform.name || platform.type} 失败:`, error.message)
+      logger.error(`❌ Send to ${platform.name || platform.type} Failed:`, error.message)
       throw error
     }
   }
@@ -226,10 +226,10 @@ class WebhookService {
    */
   async sendToTelegram(platform, type, data) {
     if (!platform.botToken) {
-      throw new Error('缺少 Telegram 机器人 Token')
+      throw new Error('Missing Telegram bot Token')
     }
     if (!platform.chatId) {
-      throw new Error('缺少 Telegram Chat ID')
+      throw new Error('Missing Telegram Chat ID')
     }
 
     const baseUrl = this.normalizeTelegramApiBase(platform.apiBaseUrl)
@@ -249,7 +249,7 @@ class WebhookService {
       axiosOptions
     )
     if (!response || response.ok !== true) {
-      throw new Error(`Telegram API 错误: ${response?.description || '未知错误'}`)
+      throw new Error(`Telegram API error: ${response?.description || 'Unknown error'}`)
     }
   }
 
@@ -316,11 +316,11 @@ class WebhookService {
 
       // 发送邮件
       const info = await transporter.sendMail(mailOptions)
-      logger.info(`✅ 邮件发送成功: ${info.messageId}`)
+      logger.info(`✅ Email sent successfully: ${info.messageId}`)
 
       return info
     } catch (error) {
-      logger.error('SMTP邮件发送失败:', error)
+      logger.error('SMTP email sending failed:', error)
       throw error
     }
   }
@@ -362,7 +362,7 @@ class WebhookService {
 
         if (i < maxRetries - 1) {
           const delay = baseDelay * Math.pow(2, i) // 指数退避
-          logger.debug(`🔄 重试 ${i + 1}/${maxRetries}，等待 ${delay}ms`)
+          logger.debug(`🔄 Retry ${i + 1}/${maxRetries}, waiting ${delay}ms`)
           await new Promise((resolve) => setTimeout(resolve, delay))
         }
       }
@@ -399,8 +399,8 @@ class WebhookService {
     const details = this.formatNotificationDetails(data)
     return (
       `## ${title}\n\n` +
-      `> **服务**: Claude Relay Service\n` +
-      `> **时间**: ${new Date().toLocaleString('zh-CN', { timeZone: this.timezone })}\n\n${details}`
+      `> **Service**: Claude Relay Service\n` +
+      `> **Time**: ${new Date().toLocaleString('zh-CN', { timeZone: this.timezone })}\n\n${details}`
     )
   }
 
@@ -411,8 +411,8 @@ class WebhookService {
     const details = this.formatNotificationDetails(data)
 
     return (
-      `#### 服务: Claude Relay Service\n` +
-      `#### 时间: ${new Date().toLocaleString('zh-CN', { timeZone: this.timezone })}\n\n${details}`
+      `#### Service: Claude Relay Service\n` +
+      `#### Time: ${new Date().toLocaleString('zh-CN', { timeZone: this.timezone })}\n\n${details}`
     )
   }
 
@@ -445,13 +445,13 @@ class WebhookService {
     try {
       const parsed = new URL(baseUrl)
       if (!['http:', 'https:'].includes(parsed.protocol)) {
-        throw new Error('Telegram API 基础地址必须使用 http 或 https 协议')
+        throw new Error('Telegram API base URL must use the http or https protocol')
       }
 
       // 移除结尾的 /
       return parsed.href.replace(/\/$/, '')
     } catch (error) {
-      logger.warn(`⚠️ Telegram API 基础地址无效，将使用默认值: ${error.message}`)
+      logger.warn(`⚠️ Invalid Telegram API base URL, using the default: ${error.message}`)
       return defaultBase
     }
   }
@@ -478,10 +478,10 @@ class WebhookService {
           options.httpsAgent = agent
           options.proxy = false
         } else {
-          logger.warn(`⚠️ 不支持的Telegram代理协议: ${protocol}`)
+          logger.warn(`⚠️ Unsupported Telegram proxy protocol: ${protocol}`)
         }
       } catch (error) {
-        logger.warn(`⚠️ Telegram代理配置无效，将忽略: ${error.message}`)
+        logger.warn(`⚠️ Invalid Telegram proxy configuration, ignoring: ${error.message}`)
       }
     }
 
@@ -496,7 +496,7 @@ class WebhookService {
     const timestamp = new Date().toLocaleString('zh-CN', { timeZone: this.timezone })
     const details = this.buildNotificationDetails(data)
 
-    const lines = [`${title}`, '服务: Claude Relay Service']
+    const lines = [`${title}`, 'Service: Claude Relay Service']
 
     if (details.length > 0) {
       lines.push('')
@@ -505,7 +505,7 @@ class WebhookService {
       }
     }
 
-    lines.push('', `时间: ${timestamp}`)
+    lines.push('', `Time: ${timestamp}`)
 
     return lines.join('\n')
   }
@@ -534,15 +534,15 @@ class WebhookService {
    */
   getNotificationTitle(type) {
     const titles = {
-      accountAnomaly: '⚠️ 账号异常通知',
-      quotaWarning: '📊 配额警告',
-      systemError: '❌ 系统错误',
-      securityAlert: '🔒 安全警报',
-      rateLimitRecovery: '🎉 限流恢复通知',
-      test: '🧪 测试通知'
+      accountAnomaly: '⚠️ Account error notification',
+      quotaWarning: '📊 Quota warning',
+      systemError: '❌ System error',
+      securityAlert: '🔒 Security alert',
+      rateLimitRecovery: '🎉 Rate limit recovery notification',
+      test: '🧪 Test notification'
     }
 
-    return titles[type] || '📢 系统通知'
+    return titles[type] || '📢 System notification'
   }
 
   /**
@@ -584,40 +584,40 @@ class WebhookService {
     const lines = []
 
     if (data.accountName) {
-      lines.push(`账号: ${data.accountName}`)
+      lines.push(`Account: ${data.accountName}`)
     }
 
     if (data.platform) {
-      lines.push(`平台: ${data.platform}`)
+      lines.push(`Platform: ${data.platform}`)
     }
 
     if (data.status) {
-      lines.push(`状态: ${data.status}`)
+      lines.push(`Status: ${data.status}`)
     }
 
     if (data.errorCode) {
-      lines.push(`错误: ${data.errorCode}`)
+      lines.push(`Error: ${data.errorCode}`)
     }
 
     if (data.reason) {
-      lines.push(`原因: ${data.reason}`)
+      lines.push(`Reason: ${data.reason}`)
     }
 
     if (data.message) {
-      lines.push(`消息: ${data.message}`)
+      lines.push(`Message: ${data.message}`)
     }
 
     if (data.quota) {
-      lines.push(`剩余配额: ${data.quota.remaining}/${data.quota.total}`)
+      lines.push(`Remaining quota: ${data.quota.remaining}/${data.quota.total}`)
     }
 
     if (data.usage) {
-      lines.push(`使用率: ${data.usage}%`)
+      lines.push(`Usage rate: ${data.usage}%`)
     }
 
     // 添加服务标识和时间戳
-    lines.push(`\n服务: Claude Relay Service`)
-    lines.push(`时间: ${new Date().toLocaleString('zh-CN', { timeZone: this.timezone })}`)
+    lines.push(`\n Service: Claude Relay Service`)
+    lines.push(`Time: ${new Date().toLocaleString('zh-CN', { timeZone: this.timezone })}`)
 
     return lines.join('\n')
   }
@@ -629,28 +629,28 @@ class WebhookService {
     const details = []
 
     if (data.accountName) {
-      details.push({ label: '账号', value: data.accountName })
+      details.push({ label: 'Account', value: data.accountName })
     }
     if (data.platform) {
-      details.push({ label: '平台', value: data.platform })
+      details.push({ label: 'Platform', value: data.platform })
     }
     if (data.status) {
-      details.push({ label: '状态', value: data.status, color: this.getStatusColor(data.status) })
+      details.push({ label: 'Status', value: data.status, color: this.getStatusColor(data.status) })
     }
     if (data.errorCode) {
-      details.push({ label: '错误代码', value: data.errorCode, isCode: true })
+      details.push({ label: 'Error code', value: data.errorCode, isCode: true })
     }
     if (data.reason) {
-      details.push({ label: '原因', value: data.reason })
+      details.push({ label: 'Reason', value: data.reason })
     }
     if (data.message) {
-      details.push({ label: '消息', value: data.message })
+      details.push({ label: 'Message', value: data.message })
     }
     if (data.quota) {
-      details.push({ label: '配额', value: `${data.quota.remaining}/${data.quota.total}` })
+      details.push({ label: 'Quota', value: `${data.quota.remaining}/${data.quota.total}` })
     }
     if (data.usage) {
-      details.push({ label: '使用率', value: `${data.usage}%` })
+      details.push({ label: 'Usage rate', value: `${data.usage}%` })
     }
 
     return details
@@ -688,8 +688,8 @@ class WebhookService {
     content += `
           </div>
           <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid #e9ecef; font-size: 14px; color: #6c757d; text-align: center;">
-            <p>发送时间: ${timestamp}</p>
-            <p style="margin: 0;">此邮件由 Claude Relay Service 自动发送</p>
+            <p>Sent at: ${timestamp}</p>
+            <p style="margin: 0;">This email was sent automatically by Claude Relay Service</p>
           </div>
         </div>
       </div>
@@ -714,10 +714,10 @@ class WebhookService {
       content += `${detail.label}: ${detail.value}\n`
     })
 
-    content += `\n发送时间: ${timestamp}\n`
-    content += `服务: Claude Relay Service\n`
+    content += `\n Sent at: ${timestamp}\n`
+    content += `Service: Claude Relay Service\n`
     content += `=====================================\n`
-    content += `此邮件由系统自动发送，请勿回复。`
+    content += `This email was sent automatically by the system, please do not reply.`
 
     return content
   }
@@ -744,43 +744,43 @@ class WebhookService {
     const lines = []
 
     if (data.accountName) {
-      lines.push(`**账号**: ${data.accountName}`)
+      lines.push(`**Account**: ${data.accountName}`)
     }
 
     if (data.platform) {
-      lines.push(`**平台**: ${data.platform}`)
+      lines.push(`**Platform**: ${data.platform}`)
     }
 
     if (data.platforms) {
-      lines.push(`**涉及平台**: ${data.platforms.join(', ')}`)
+      lines.push(`**Platforms involved**: ${data.platforms.join(', ')}`)
     }
 
     if (data.totalAccounts) {
-      lines.push(`**恢复账户数**: ${data.totalAccounts}`)
+      lines.push(`**Recovered accounts**: ${data.totalAccounts}`)
     }
 
     if (data.status) {
-      lines.push(`**状态**: ${data.status}`)
+      lines.push(`**Status**: ${data.status}`)
     }
 
     if (data.errorCode) {
-      lines.push(`**错误代码**: ${data.errorCode}`)
+      lines.push(`**Error code**: ${data.errorCode}`)
     }
 
     if (data.reason) {
-      lines.push(`**原因**: ${data.reason}`)
+      lines.push(`**Reason**: ${data.reason}`)
     }
 
     if (data.message) {
-      lines.push(`**消息**: ${data.message}`)
+      lines.push(`**Message**: ${data.message}`)
     }
 
     if (data.quota) {
-      lines.push(`**剩余配额**: ${data.quota.remaining}/${data.quota.total}`)
+      lines.push(`**Remaining quota**: ${data.quota.remaining}/${data.quota.total}`)
     }
 
     if (data.usage) {
-      lines.push(`**使用率**: ${data.usage}%`)
+      lines.push(`**Usage**: ${data.usage}%`)
     }
 
     return lines.join('\n')
@@ -793,27 +793,27 @@ class WebhookService {
     const fields = []
 
     if (data.accountName) {
-      fields.push({ name: '账号', value: data.accountName, inline: true })
+      fields.push({ name: 'Account', value: data.accountName, inline: true })
     }
 
     if (data.platform) {
-      fields.push({ name: '平台', value: data.platform, inline: true })
+      fields.push({ name: 'Platform', value: data.platform, inline: true })
     }
 
     if (data.status) {
-      fields.push({ name: '状态', value: data.status, inline: true })
+      fields.push({ name: 'Status', value: data.status, inline: true })
     }
 
     if (data.errorCode) {
-      fields.push({ name: '错误代码', value: data.errorCode, inline: false })
+      fields.push({ name: 'Error code', value: data.errorCode, inline: false })
     }
 
     if (data.reason) {
-      fields.push({ name: '原因', value: data.reason, inline: false })
+      fields.push({ name: 'Reason', value: data.reason, inline: false })
     }
 
     if (data.message) {
-      fields.push({ name: '消息', value: data.message, inline: false })
+      fields.push({ name: 'Message', value: data.message, inline: false })
     }
 
     return fields
@@ -873,7 +873,7 @@ class WebhookService {
   async testWebhook(platform) {
     try {
       const testData = {
-        message: 'Claude Relay Service webhook测试',
+        message: 'Claude Relay Service webhook test',
         timestamp: getISOStringWithTimezone(new Date())
       }
 

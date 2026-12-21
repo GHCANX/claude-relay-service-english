@@ -11,25 +11,25 @@ class InputValidator {
    */
   validateUsername(username) {
     if (!username || typeof username !== 'string') {
-      throw new Error('用户名必须是非空字符串')
+      throw new Error('Username must be a non-empty string')
     }
 
     const trimmed = username.trim()
 
     // 长度检查
     if (trimmed.length < 3 || trimmed.length > 64) {
-      throw new Error('用户名长度必须在3-64个字符之间')
+      throw new Error('Username must be 3-64 characters long')
     }
 
     // 格式检查：只允许字母、数字、下划线、连字符
     const usernameRegex = /^[a-zA-Z0-9_-]+$/
     if (!usernameRegex.test(trimmed)) {
-      throw new Error('用户名只能包含字母、数字、下划线和连字符')
+      throw new Error('Username can only contain letters, numbers, underscores and hyphens')
     }
 
     // 不能以连字符开头或结尾
     if (trimmed.startsWith('-') || trimmed.endsWith('-')) {
-      throw new Error('用户名不能以连字符开头或结尾')
+      throw new Error('Username cannot start or end with a hyphen')
     }
 
     return trimmed
@@ -43,7 +43,7 @@ class InputValidator {
    */
   validateEmail(email) {
     if (!email || typeof email !== 'string') {
-      throw new Error('电子邮件必须是非空字符串')
+      throw new Error('Email must be a non-empty string')
     }
 
     const trimmed = email.trim().toLowerCase()
@@ -52,12 +52,12 @@ class InputValidator {
     const emailRegex =
       /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/
     if (!emailRegex.test(trimmed)) {
-      throw new Error('电子邮件格式无效')
+      throw new Error('Invalid email format')
     }
 
     // 长度限制
     if (trimmed.length > 254) {
-      throw new Error('电子邮件地址过长')
+      throw new Error('Email address is too long')
     }
 
     return trimmed
@@ -70,17 +70,17 @@ class InputValidator {
    */
   validatePassword(password) {
     if (!password || typeof password !== 'string') {
-      throw new Error('密码必须是非空字符串')
+      throw new Error('Password must be a non-empty string')
     }
 
     // 最小长度
     if (password.length < 8) {
-      throw new Error('密码至少需要8个字符')
+      throw new Error('Password must be at least 8 characters')
     }
 
     // 最大长度（防止DoS攻击）
     if (password.length > 128) {
-      throw new Error('密码不能超过128个字符')
+      throw new Error('Password cannot exceed 128 characters')
     }
 
     return true
@@ -96,13 +96,13 @@ class InputValidator {
     const validRoles = ['admin', 'user', 'viewer']
 
     if (!role || typeof role !== 'string') {
-      throw new Error('角色必须是非空字符串')
+      throw new Error('Role must be a non-empty string')
     }
 
     const trimmed = role.trim().toLowerCase()
 
     if (!validRoles.includes(trimmed)) {
-      throw new Error(`角色必须是以下之一: ${validRoles.join(', ')}`)
+      throw new Error(`Role must be one of: ${validRoles.join(', ')}`)
     }
 
     return trimmed
@@ -116,7 +116,7 @@ class InputValidator {
    */
   validateWebhookUrl(url) {
     if (!url || typeof url !== 'string') {
-      throw new Error('Webhook URL必须是非空字符串')
+      throw new Error('Webhook URL must be a non-empty string')
     }
 
     const trimmed = url.trim()
@@ -127,7 +127,7 @@ class InputValidator {
 
       // 只允许HTTP和HTTPS协议
       if (!['http:', 'https:'].includes(urlObj.protocol)) {
-        throw new Error('Webhook URL必须使用HTTP或HTTPS协议')
+        throw new Error('Webhook URL must use HTTP or HTTPS')
       }
 
       // 防止SSRF攻击：禁止访问内网地址
@@ -142,7 +142,7 @@ class InputValidator {
       ]
 
       if (dangerousHosts.includes(hostname)) {
-        throw new Error('Webhook URL不能指向内部服务')
+        throw new Error('Webhook URL cannot point to an internal service')
       }
 
       // 检查是否是内网IP
@@ -156,7 +156,7 @@ class InputValidator {
           (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) || // 172.16.0.0/12
           (parts[0] === 192 && parts[1] === 168) // 192.168.0.0/16
         ) {
-          throw new Error('Webhook URL不能指向私有IP地址')
+          throw new Error('Webhook URL cannot point to a private IP address')
         }
       }
 
@@ -165,7 +165,7 @@ class InputValidator {
       if (error.message.includes('Webhook URL')) {
         throw error
       }
-      throw new Error('Webhook URL格式无效')
+      throw new Error('Invalid Webhook URL format')
     }
   }
 
@@ -177,21 +177,21 @@ class InputValidator {
    */
   validateDisplayName(displayName) {
     if (!displayName || typeof displayName !== 'string') {
-      throw new Error('显示名称必须是非空字符串')
+      throw new Error('Display name must be a non-empty string')
     }
 
     const trimmed = displayName.trim()
 
     // 长度检查
     if (trimmed.length < 1 || trimmed.length > 100) {
-      throw new Error('显示名称长度必须在1-100个字符之间')
+      throw new Error('Display name must be 1-100 characters long')
     }
 
     // 禁止特殊控制字符（排除常见的换行和制表符）
     // eslint-disable-next-line no-control-regex
     const controlCharRegex = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/
     if (controlCharRegex.test(trimmed)) {
-      throw new Error('显示名称不能包含控制字符')
+      throw new Error('Display name cannot contain control characters')
     }
 
     return trimmed
@@ -224,21 +224,21 @@ class InputValidator {
    */
   validateApiKeyName(name) {
     if (!name || typeof name !== 'string') {
-      throw new Error('API Key名称必须是非空字符串')
+      throw new Error('API Key name must be a non-empty string')
     }
 
     const trimmed = name.trim()
 
     // 长度检查
     if (trimmed.length < 1 || trimmed.length > 100) {
-      throw new Error('API Key名称长度必须在1-100个字符之间')
+      throw new Error('API Key name must be 1-100 characters long')
     }
 
     // 禁止特殊控制字符（排除常见的换行和制表符）
     // eslint-disable-next-line no-control-regex
     const controlCharRegex = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/
     if (controlCharRegex.test(trimmed)) {
-      throw new Error('API Key名称不能包含控制字符')
+      throw new Error('API Key name cannot contain control characters')
     }
 
     return trimmed
@@ -255,11 +255,11 @@ class InputValidator {
     const limitNum = parseInt(limit, 10) || 20
 
     if (pageNum < 1) {
-      throw new Error('页码必须大于0')
+      throw new Error('Page number must be greater than 0')
     }
 
     if (limitNum < 1 || limitNum > 100) {
-      throw new Error('每页数量必须在1-100之间')
+      throw new Error('Page size must be between 1 and 100')
     }
 
     return {
@@ -276,12 +276,12 @@ class InputValidator {
    */
   validateUuid(uuid) {
     if (!uuid || typeof uuid !== 'string') {
-      throw new Error('UUID必须是非空字符串')
+      throw new Error('UUID must be a non-empty string')
     }
 
     const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
     if (!uuidRegex.test(uuid)) {
-      throw new Error('UUID格式无效')
+      throw new Error('Invalid UUID format')
     }
 
     return uuid.toLowerCase()

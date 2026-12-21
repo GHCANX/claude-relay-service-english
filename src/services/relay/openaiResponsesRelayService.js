@@ -258,7 +258,9 @@ class OpenAIResponsesRelayService {
         })
 
         if (response.status === 401) {
-          logger.warn(`🚫 OpenAI Responses账号认证失败（401错误）for account ${account?.id}`)
+          logger.warn(
+            `🚫 OpenAI Responses account authentication failed (401 error) for account ${account?.id}`
+          )
 
           try {
             // 仅临时暂停，不永久禁用
@@ -415,7 +417,7 @@ class OpenAIResponsesRelayService {
 
         if (status === 401) {
           logger.warn(
-            `🚫 OpenAI Responses账号认证失败（401错误）for account ${account?.id} (catch handler)`
+            `🚫 OpenAI Responses account authentication failed (401 error) for account ${account?.id} (catch handler)`
           )
 
           try {

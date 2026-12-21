@@ -8,7 +8,7 @@
         isOpen &&
           'border-blue-400 bg-blue-50 text-blue-600 dark:border-blue-500 dark:bg-blue-900/30 dark:text-blue-400'
       ]"
-      title="更多操作"
+      title="More actions"
       @click.stop="toggleDropdown"
     >
       <i class="fas fa-ellipsis-v text-sm"></i>

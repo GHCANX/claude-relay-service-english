@@ -257,7 +257,7 @@ router.put('/claude-relay-config', authenticateAdmin, async (req, res) => {
         requestDetailBodyPreviewPurge = await requestDetailService.purgeRequestBodySnapshots()
       } catch (purgeError) {
         logger.error('❌ Failed to purge request body previews after config update:', purgeError)
-        warning = `配置已保存，但历史请求体预览清理失败：${purgeError.message}`
+        warning = `Configuration saved, but cleaning up historical request body previews failed: ${purgeError.message}`
       }
     }
 

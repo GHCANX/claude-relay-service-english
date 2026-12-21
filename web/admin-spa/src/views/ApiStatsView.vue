@@ -13,10 +13,10 @@
           :logo-src="oemSettings.siteIconData || oemSettings.siteIcon"
           :subtitle="
             currentTab === 'stats'
-              ? 'API Key 使用统计'
+              ? 'API Key usage statistics'
               : currentTab === 'quota'
-                ? '额度卡'
-                : '使用教程'
+                ? 'Quota card'
+                : 'Tutorial'
           "
           :title="oemSettings.siteName"
         />
@@ -39,7 +39,7 @@
             to="/user-login"
           >
             <i class="fas fa-user text-sm md:text-base" />
-            <span class="text-xs font-semibold tracking-wide md:text-sm">用户登录</span>
+            <span class="text-xs font-semibold tracking-wide md:text-sm">User login</span>
           </router-link>
           <!-- 管理后台按钮 -->
           <router-link
@@ -48,7 +48,7 @@
             to="/dashboard"
           >
             <i class="fas fa-shield-alt text-sm md:text-base" />
-            <span class="text-xs font-semibold tracking-wide md:text-sm">管理后台</span>
+            <span class="text-xs font-semibold tracking-wide md:text-sm">Admin Panel</span>
           </router-link>
         </div>
       </div>
@@ -65,21 +65,21 @@
             @click="currentTab = 'stats'"
           >
             <i class="fas fa-chart-line mr-1 md:mr-2" />
-            <span class="text-sm md:text-base">统计查询</span>
+            <span class="text-sm md:text-base">Stats lookup</span>
           </button>
           <button
             :class="['tab-pill-button', currentTab === 'quota' ? 'active' : '']"
             @click="switchToQuota"
           >
             <i class="fas fa-ticket-alt mr-1 md:mr-2" />
-            <span class="text-sm md:text-base">额度卡</span>
+            <span class="text-sm md:text-base">Quota card</span>
           </button>
           <button
             :class="['tab-pill-button', currentTab === 'tutorial' ? 'active' : '']"
             @click="currentTab = 'tutorial'"
           >
             <i class="fas fa-graduation-cap mr-1 md:mr-2" />
-            <span class="text-sm md:text-base">使用教程</span>
+            <span class="text-sm md:text-base">Tutorial</span>
           </button>
         </div>
       </div>
@@ -113,7 +113,7 @@
               <div class="flex items-center gap-2 md:gap-3">
                 <i class="fas fa-clock text-base text-blue-500 md:text-lg" />
                 <span class="text-base font-medium text-gray-700 dark:text-gray-200 md:text-lg"
-                  >统计时间范围</span
+                  >Stats time range</span
                 >
               </div>
               <div class="flex w-full items-center gap-2 md:w-auto">
@@ -124,7 +124,7 @@
                   @click="switchPeriod('daily')"
                 >
                   <i class="fas fa-calendar-day text-xs md:text-sm" />
-                  今日
+                  Today
                 </button>
                 <button
                   class="flex flex-1 items-center justify-center gap-1 px-4 py-2 text-xs font-medium md:flex-none md:gap-2 md:px-6 md:text-sm"
@@ -133,7 +133,7 @@
                   @click="switchPeriod('monthly')"
                 >
                   <i class="fas fa-calendar-alt text-xs md:text-sm" />
-                  本月
+                  This month
                 </button>
                 <button
                   class="flex flex-1 items-center justify-center gap-1 px-4 py-2 text-xs font-medium md:flex-none md:gap-2 md:px-6 md:text-sm"
@@ -142,7 +142,7 @@
                   @click="switchPeriod('alltime')"
                 >
                   <i class="fas fa-infinity text-xs md:text-sm" />
-                  全部
+                  All
                 </button>
                 <!-- 测试按钮下拉菜单 - 仅在单Key模式下显示 -->
                 <div v-if="!multiKeyMode" class="relative">
@@ -154,13 +154,13 @@
                     :disabled="loading || !hasAnyTestPermission"
                     :title="
                       hasAnyTestPermission
-                        ? '测试 API'
-                        : `当前 Key 可用服务: ${availableServicesText}`
+                        ? 'Test API'
+                        : `Services available to current Key: ${availableServicesText}`
                     "
                     @click="toggleTestMenu"
                   >
                     <i class="fas fa-vial text-xs md:text-sm" />
-                    测试
+                    Test
                     <i class="fas fa-chevron-down ml-1 text-xs" />
                   </button>
                   <!-- 下拉菜单 -->
@@ -251,7 +251,7 @@
             @click="quotaSubTab = 'redeem'"
           >
             <i class="fas fa-ticket-alt mr-2" />
-            兑换额度卡
+            Redeem quota card
           </button>
           <button
             :class="[
@@ -263,7 +263,7 @@
             @click="switchToHistorySubTab"
           >
             <i class="fas fa-history mr-2" />
-            兑换记录
+            Redemption history
           </button>
         </div>
 
@@ -273,13 +273,13 @@
           <div v-if="!apiId" class="py-8 text-center">
             <div class="mb-4 text-gray-500 dark:text-gray-400">
               <i class="fas fa-key mb-4 block text-4xl opacity-50" />
-              <p>请先在「统计查询」页面输入您的 API Key</p>
+              <p>Enter your API Key on the [Stats Lookup] page first</p>
             </div>
             <button
               class="rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-2.5 font-medium text-white transition-all hover:from-blue-600 hover:to-cyan-600"
               @click="currentTab = 'stats'"
             >
-              前往输入 API Key
+              Go enter an API Key
             </button>
           </div>
 
@@ -288,19 +288,19 @@
             <div class="mb-6 rounded-xl bg-blue-50 p-4 dark:bg-blue-900/20">
               <p class="text-sm text-blue-700 dark:text-blue-300">
                 <i class="fas fa-info-circle mr-2" />
-                当前 API Key: <span class="font-medium">{{ statsData?.name || apiId }}</span>
+                Current API Key: <span class="font-medium">{{ statsData?.name || apiId }}</span>
               </p>
             </div>
 
             <div class="space-y-4">
               <div>
                 <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                  额度卡卡号
+                  Quota card number
                 </label>
                 <input
                   v-model="redeemCode"
                   class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 transition-all focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 dark:placeholder-gray-500"
-                  placeholder="请输入额度卡卡号"
+                  placeholder="Enter quota card number"
                   type="text"
                   @keyup.enter="handleRedeem"
                 />
@@ -313,7 +313,7 @@
               >
                 <i v-if="redeemLoading" class="fas fa-spinner fa-spin mr-2" />
                 <i v-else class="fas fa-check-circle mr-2" />
-                {{ redeemLoading ? '兑换中...' : '立即兑换' }}
+                {{ redeemLoading ? 'Redeeming...' : 'Redeem now' }}
               </button>
             </div>
 
@@ -345,27 +345,27 @@
                       {{
                         redeemResult.success
                           ? redeemResult.hasWarnings
-                            ? '兑换成功（部分截断）'
-                            : '兑换成功'
-                          : '兑换失败'
+                            ? 'Redeemed successfully (partially capped)'
+                            : 'Redeemed successfully'
+                          : 'Redemption failed'
                       }}
                     </p>
                     <p class="mt-1 text-sm opacity-90">{{ redeemResult.message }}</p>
                     <div v-if="redeemResult.success && redeemResult.data" class="mt-2 text-sm">
                       <p v-if="redeemResult.data.quotaAdded">
-                        额度增加:
+                        Quota added:
                         <span class="font-medium">${{ redeemResult.data.quotaAdded }}</span>
                       </p>
                       <p v-if="redeemResult.data.timeAdded">
-                        有效期延长:
+                        Validity extended:
                         <span class="font-medium"
                           >{{ redeemResult.data.timeAdded
                           }}{{
                             redeemResult.data.timeUnit === 'days'
-                              ? '天'
+                              ? 'days'
                               : redeemResult.data.timeUnit === 'hours'
-                                ? '小时'
-                                : '月'
+                                ? 'hours'
+                                : 'months'
                           }}</span
                         >
                       </p>
@@ -383,13 +383,13 @@
           <div v-if="!apiId" class="py-8 text-center">
             <div class="mb-4 text-gray-500 dark:text-gray-400">
               <i class="fas fa-key mb-4 block text-4xl opacity-50" />
-              <p>请先在「统计查询」页面输入您的 API Key</p>
+              <p>Enter your API Key on the [Stats Lookup] page first</p>
             </div>
             <button
               class="rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-2.5 font-medium text-white transition-all hover:from-blue-600 hover:to-cyan-600"
               @click="currentTab = 'stats'"
             >
-              前往输入 API Key
+              Go enter an API Key
             </button>
           </div>
 
@@ -397,12 +397,12 @@
           <div v-else>
             <div v-if="historyLoading" class="py-8 text-center">
               <i class="fas fa-spinner fa-spin text-2xl text-gray-400" />
-              <p class="mt-2 text-gray-500 dark:text-gray-400">加载中...</p>
+              <p class="mt-2 text-gray-500 dark:text-gray-400">Loading...</p>
             </div>
 
             <div v-else-if="redemptionHistory.length === 0" class="py-8 text-center">
               <i class="fas fa-inbox text-4xl text-gray-300 dark:text-gray-600" />
-              <p class="mt-2 text-gray-500 dark:text-gray-400">暂无兑换记录</p>
+              <p class="mt-2 text-gray-500 dark:text-gray-400">No redemption records</p>
             </div>
 
             <div v-else class="space-y-3">
@@ -426,30 +426,30 @@
                       >
                         {{
                           record.cardType === 'quota'
-                            ? '额度卡'
+                            ? 'Quota card'
                             : record.cardType === 'time'
-                              ? '时间卡'
-                              : '组合卡'
+                              ? 'Time card'
+                              : 'Combo card'
                         }}
                       </span>
                       <span
                         v-if="record.status === 'revoked'"
                         class="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-medium text-red-700 dark:bg-red-900/30 dark:text-red-300"
                       >
-                        已撤销
+                        Revoked
                       </span>
                     </div>
                     <p class="text-sm text-gray-600 dark:text-gray-300">
-                      <span v-if="record.quotaAdded">额度 +${{ record.quotaAdded }}</span>
+                      <span v-if="record.quotaAdded">Quota +${{ record.quotaAdded }}</span>
                       <span v-if="record.quotaAdded && record.timeAdded"> · </span>
                       <span v-if="record.timeAdded"
-                        >有效期 +{{ record.timeAmount
+                        >Validity +{{ record.timeAmount
                         }}{{
                           record.timeUnit === 'days'
-                            ? '天'
+                            ? 'days'
                             : record.timeUnit === 'hours'
-                              ? '小时'
-                              : '月'
+                              ? 'hours'
+                              : 'months'
                         }}</span
                       >
                     </p>
@@ -496,7 +496,7 @@
                 <i class="fas fa-bell" />
               </div>
               <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100">
-                {{ oemSettings.apiStatsNotice?.title || '通知' }}
+                {{ oemSettings.apiStatsNotice?.title || 'Notifications' }}
               </h3>
             </div>
             <p
@@ -510,13 +510,15 @@
                 class="h-4 w-4 rounded border-gray-300 text-blue-500 focus:ring-blue-500"
                 type="checkbox"
               />
-              <span class="text-sm text-gray-600 dark:text-gray-400">本次会话不再显示</span>
+              <span class="text-sm text-gray-600 dark:text-gray-400"
+                >Do not show again this session</span
+              >
             </label>
             <button
               class="w-full rounded-xl bg-gradient-to-r from-blue-500 to-cyan-500 px-4 py-2.5 font-medium text-white transition-all hover:from-blue-600 hover:to-cyan-600"
               @click="dismissNotice"
             >
-              知道了
+              Got it
             </button>
           </div>
         </div>
@@ -614,13 +616,13 @@ const handleRedeem = async () => {
     const hasWarnings = warnings.length > 0
     redeemResult.value = {
       success: true,
-      message: hasWarnings ? warnings.join('；') : '额度卡兑换成功！',
+      message: hasWarnings ? warnings.join('; ') : 'Quota card redeemed successfully!',
       data: res.data,
       hasWarnings
     }
     redeemCode.value = ''
     showToast(
-      hasWarnings ? '兑换成功（部分截断）' : '兑换成功',
+      hasWarnings ? 'Redeemed successfully (partially capped)' : 'Redeemed successfully',
       hasWarnings ? 'warning' : 'success'
     )
     // 刷新统计数据
@@ -628,9 +630,9 @@ const handleRedeem = async () => {
   } else {
     redeemResult.value = {
       success: false,
-      message: res.error || res.message || '兑换失败'
+      message: res.error || res.message || 'Redemption failed'
     }
-    showToast(res.error || res.message || '兑换失败', 'error')
+    showToast(res.error || res.message || 'Redemption failed', 'error')
   }
 }
 
@@ -707,7 +709,7 @@ const hasAnyTestPermission = computed(() => {
 // 可用服务文本
 const availableServicesText = computed(() => {
   const permissions = parsePermissions(statsData.value?.permissions)
-  if (permissions.length === 0) return '全部服务'
+  if (permissions.length === 0) return 'All services'
   const serviceNames = {
     claude: 'Claude',
     gemini: 'Gemini',

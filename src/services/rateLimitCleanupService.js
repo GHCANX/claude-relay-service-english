@@ -515,11 +515,11 @@ class RateLimitCleanupService {
       const platforms = Object.keys(groupedAccounts)
       const totalAccounts = this.clearedAccounts.length
 
-      let message = `🎉 共有 ${totalAccounts} 个账户的限流状态已恢复\n\n`
+      let message = `🎉 Total of ${totalAccounts} accounts have been restored from rate limiting\n\n`
 
       for (const platform of platforms) {
         const accounts = groupedAccounts[platform]
-        message += `**${platform}** (${accounts.length} 个):\n`
+        message += `**${platform}** (${accounts.length} ):\n`
         for (const account of accounts) {
           message += `• ${account.accountName} (ID: ${account.accountId})\n`
         }
@@ -528,7 +528,7 @@ class RateLimitCleanupService {
 
       // 发送 webhook 通知
       await webhookService.sendNotification('rateLimitRecovery', {
-        title: '限流恢复通知',
+        title: 'Rate limit recovery notification',
         message,
         totalAccounts,
         platforms: Object.keys(groupedAccounts),
@@ -536,9 +536,9 @@ class RateLimitCleanupService {
         timestamp: new Date().toISOString()
       })
 
-      logger.info(`📢 已发送限流恢复通知，涉及 ${totalAccounts} 个账户`)
+      logger.info(`📢 Rate-limit recovery notification sent, involving ${totalAccounts} accounts`)
     } catch (error) {
-      logger.error('❌ 发送限流恢复通知失败:', error)
+      logger.error('❌ Failed to send rate-limit recovery notification:', error)
     }
   }
 

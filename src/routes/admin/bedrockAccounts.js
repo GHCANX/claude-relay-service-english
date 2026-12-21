@@ -249,9 +249,9 @@ router.delete('/:accountId', authenticateAdmin, async (req, res) => {
         .json({ error: 'Failed to delete Bedrock account', message: result.error })
     }
 
-    let message = 'Bedrock账号已成功删除'
+    let message = 'Bedrock account deleted successfully'
     if (unboundCount > 0) {
-      message += `，${unboundCount} 个 API Key 已切换为共享池模式`
+      message += `, ${unboundCount} API Keys switched to shared pool mode`
     }
 
     logger.success(`🗑️ Admin deleted Bedrock account: ${accountId}, unbound ${unboundCount} keys`)
@@ -332,7 +332,7 @@ router.put('/:accountId/toggle-schedulable', authenticateAdmin, async (req, res)
         platform: 'bedrock',
         status: 'disabled',
         errorCode: 'BEDROCK_MANUALLY_DISABLED',
-        reason: '账号已被管理员手动禁用调度',
+        reason: 'Account scheduling manually disabled by administrator',
         timestamp: new Date().toISOString()
       })
     }

@@ -18,9 +18,9 @@
               <i class="fas fa-clock text-white" />
             </div>
             <div>
-              <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100">修改到期时间</h3>
+              <h3 class="text-xl font-bold text-gray-900 dark:text-gray-100">Change expiry</h3>
               <p class="text-sm text-gray-600 dark:text-gray-400">
-                为 "{{ account.name || 'Account' }}" 设置新的到期时间
+                to "{{ account.name || 'Account' }}" Set new expiry time
               </p>
             </div>
           </div>
@@ -39,7 +39,9 @@
           >
             <div class="flex items-center justify-between">
               <div>
-                <p class="mb-1 text-xs font-medium text-gray-600 dark:text-gray-400">当前状态</p>
+                <p class="mb-1 text-xs font-medium text-gray-600 dark:text-gray-400">
+                  Current status
+                </p>
                 <p class="text-sm font-semibold text-gray-800 dark:text-gray-200">
                   <!-- 已设置过期时间 -->
                   <template v-if="account.expiresAt">
@@ -55,7 +57,7 @@
                   <!-- 永不过期 -->
                   <template v-else>
                     <i class="fas fa-infinity mr-1 text-gray-500" />
-                    永不过期
+                    Never expires
                   </template>
                 </p>
               </div>
@@ -77,7 +79,7 @@
           <!-- 快捷选项 -->
           <div>
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >选择新的期限</label
+              >Choose a new period</label
             >
             <div class="mb-3 grid grid-cols-3 gap-2">
               <button
@@ -103,7 +105,7 @@
                 @click="selectQuickOption('custom')"
               >
                 <i class="fas fa-calendar-alt mr-1" />
-                自定义
+                Custom
               </button>
             </div>
           </div>
@@ -111,7 +113,7 @@
           <!-- 自定义日期选择 -->
           <div v-if="localForm.expireDuration === 'custom'" class="animate-fadeIn">
             <label class="mb-2 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >选择日期和时间</label
+              >Choose date and time</label
             >
             <input
               v-model="localForm.customExpireDate"
@@ -121,7 +123,7 @@
               @change="updateCustomExpiryPreview"
             />
             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-              选择一个未来的日期和时间作为到期时间
+              Choose a future date and time as the expiry
             </p>
           </div>
 
@@ -134,7 +136,7 @@
               <div>
                 <p class="mb-1 text-xs font-medium text-blue-700 dark:text-blue-400">
                   <i class="fas fa-arrow-right mr-1" />
-                  新的到期时间
+                  New expiry time
                 </p>
                 <p class="text-sm font-semibold text-blue-900 dark:text-blue-200">
                   <template v-if="localForm.expiresAt">
@@ -149,7 +151,7 @@
                   </template>
                   <template v-else>
                     <i class="fas fa-infinity mr-1" />
-                    永不过期
+                    Never expires
                   </template>
                 </p>
               </div>
@@ -167,7 +169,7 @@
               class="flex-1 rounded-lg bg-gray-100 px-4 py-2.5 font-semibold text-gray-700 transition-colors hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600"
               @click="$emit('close')"
             >
-              取消
+              Cancel
             </button>
             <button
               class="btn btn-primary flex-1 px-4 py-2.5 font-semibold"
@@ -176,7 +178,7 @@
             >
               <div v-if="saving" class="loading-spinner mr-2" />
               <i v-else class="fas fa-save mr-2" />
-              {{ saving ? '保存中...' : '保存更改' }}
+              {{ saving ? 'Saving...' : 'Save changes' }}
             </button>
           </div>
         </div>
@@ -212,12 +214,12 @@ const localForm = reactive({
 
 // 快捷选项
 const quickOptions = [
-  { value: '', label: '永不过期' },
-  { value: '30d', label: '30 天' },
-  { value: '90d', label: '90 天' },
-  { value: '180d', label: '180 天' },
-  { value: '365d', label: '1 年' },
-  { value: '730d', label: '2 年' }
+  { value: '', label: 'Never expires' },
+  { value: '30d', label: '30 days' },
+  { value: '90d', label: '90 days' },
+  { value: '180d', label: '180 days' },
+  { value: '365d', label: '1 year' },
+  { value: '730d', label: '2 years' }
 ]
 
 // 计算最小日期时间
@@ -356,22 +358,22 @@ const getExpiryStatus = (expiresAt) => {
 
   if (diffMs < 0) {
     return {
-      text: '已过期',
+      text: 'Expired',
       class: 'text-red-600'
     }
   } else if (diffDays <= 7) {
     return {
-      text: `${diffDays} 天后过期`,
+      text: `${diffDays} days until expiry`,
       class: 'text-orange-600'
     }
   } else if (diffDays <= 30) {
     return {
-      text: `${diffDays} 天后过期`,
+      text: `${diffDays} days until expiry`,
       class: 'text-yellow-600'
     }
   } else {
     return {
-      text: `${Math.ceil(diffDays / 30)} 个月后过期`,
+      text: `${Math.ceil(diffDays / 30)} months until expiry`,
       class: 'text-green-600'
     }
   }

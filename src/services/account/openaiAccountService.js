@@ -153,7 +153,7 @@ async function refreshAccessToken(refreshToken, proxy = null) {
     }
 
     // 发送请求
-    logger.info('🔍 发送 token 刷新请求，使用代理:', !!requestOptions.httpsAgent)
+    logger.info('🔍 Sending token refresh request, using proxy:', !!requestOptions.httpsAgent)
     const response = await axios(requestOptions)
 
     if (response.status === 200 && response.data) {
@@ -183,24 +183,24 @@ async function refreshAccessToken(refreshToken, proxy = null) {
       })
 
       // 构建详细的错误信息
-      let errorMessage = `OpenAI 服务器返回错误 (${error.response.status})`
+      let errorMessage = `OpenAI server returned an error (${error.response.status})`
 
       if (error.response.status === 400) {
         if (errorData.error === 'invalid_grant') {
-          errorMessage = 'Refresh Token 无效或已过期，请重新授权'
+          errorMessage = 'Refresh Token invalid or expired, please re-authorize'
         } else if (errorData.error === 'invalid_request') {
-          errorMessage = `请求参数错误：${errorData.error_description || errorData.error}`
+          errorMessage = `Request parameter error: ${errorData.error_description || errorData.error}`
         } else {
-          errorMessage = `请求错误：${errorData.error_description || errorData.error || '未知错误'}`
+          errorMessage = `Request error: ${errorData.error_description || errorData.error || 'Unknown error'}`
         }
       } else if (error.response.status === 401) {
-        errorMessage = '认证失败：Refresh Token 无效'
+        errorMessage = 'Authentication failed: Refresh Token invalid'
       } else if (error.response.status === 403) {
-        errorMessage = '访问被拒绝：可能是 IP 被封或账户被禁用'
+        errorMessage = 'Access denied: the IP may be blocked or the account disabled'
       } else if (error.response.status === 429) {
-        errorMessage = '请求过于频繁，请稍后重试'
+        errorMessage = 'Too many requests, please retry later'
       } else if (error.response.status >= 500) {
-        errorMessage = 'OpenAI 服务器内部错误，请稍后重试'
+        errorMessage = 'OpenAI server internal error, please retry later'
       } else if (errorData.error_description) {
         errorMessage = errorData.error_description
       } else if (errorData.error) {
@@ -217,18 +217,18 @@ async function refreshAccessToken(refreshToken, proxy = null) {
       // 请求已发出但没有收到响应
       logger.error('OpenAI token refresh no response:', error.message)
 
-      let errorMessage = '无法连接到 OpenAI 服务器'
+      let errorMessage = 'Unable to connect to the OpenAI server'
       if (proxy) {
-        errorMessage += `（代理: ${ProxyHelper.getProxyDescription(proxy)}）`
+        errorMessage += ` (proxy: ${ProxyHelper.getProxyDescription(proxy)})`
       }
       if (error.code === 'ECONNREFUSED') {
-        errorMessage += ' - 连接被拒绝'
+        errorMessage += ' - connection refused'
       } else if (error.code === 'ETIMEDOUT') {
-        errorMessage += ' - 连接超时'
+        errorMessage += ' - connection timed out'
       } else if (error.code === 'ENOTFOUND') {
-        errorMessage += ' - 无法解析域名'
+        errorMessage += ' - unable to resolve domain'
       } else if (error.code === 'EPROTO') {
-        errorMessage += ' - 协议错误（可能是代理配置问题）'
+        errorMessage += ' - protocol error (possibly a proxy configuration issue)'
       } else if (error.message) {
         errorMessage += ` - ${error.message}`
       }
@@ -239,7 +239,7 @@ async function refreshAccessToken(refreshToken, proxy = null) {
     } else {
       // 设置请求时发生错误
       logger.error('OpenAI token refresh error:', error.message)
-      const fullError = new Error(`请求设置错误: ${error.message}`)
+      const fullError = new Error(`Request setup error: ${error.message}`)
       fullError.originalError = error
       throw fullError
     }
@@ -1010,7 +1010,10 @@ async function setAccountRateLimited(accountId, isLimited, resetsInSeconds = nul
 }
 
 // 🚫 标记账户为未授权状态（401错误）
-async function markAccountUnauthorized(accountId, reason = 'OpenAI账号认证失败（401错误）') {
+async function markAccountUnauthorized(
+  accountId,
+  reason = 'OpenAI account authentication failed (401 error)'
+) {
   const account = await getAccount(accountId)
   if (!account) {
     throw new Error('Account not found')

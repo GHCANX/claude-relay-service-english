@@ -45,12 +45,12 @@ const request = async (config) => {
     }
     const status = error.response?.status
     const messages = {
-      401: '未授权，请重新登录',
-      403: '无权限访问',
-      404: '请求的资源不存在',
-      500: '服务器内部错误'
+      401: 'Unauthorized, please sign in again',
+      403: 'Access denied',
+      404: 'The requested resource does not exist',
+      500: 'Internal server error'
     }
-    return { success: false, message: messages[status] || error.message || '请求失败' }
+    return { success: false, message: messages[status] || error.message || 'Request failed' }
   }
 }
 

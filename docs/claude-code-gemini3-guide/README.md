@@ -1,34 +1,34 @@
-# Claude Code 调用 Gemini 3 模型指南
+# Calling Gemini 3 models from Claude Code
 
-本文档介绍如何通过 **claude-code-router (CCR)** 在 Claude Code 中调用 Gemini 3 模型，其他模型也可以参照此教程尝试。
-
----
-
-## 概述
-
-通过 CCR 转换格式，你可以让 Claude Code 客户端无缝使用 Gemini 3 模型。
-
-### 工作原理
-
-```
-Claude Code → CCR (模型路由) → CRS (账户调度) → Gemini API
-```
+This guide shows how to use Gemini 3 models in Claude Code through **claude-code-router (CCR)**. You can follow the same approach for other models.
 
 ---
 
-## 第一步：安装 claude-code-router
+## Overview
 
-安装 CCR：
+CCR converts the request format so the Claude Code client can use Gemini 3 models seamlessly.
 
-> **安装位置建议**：
-> - 如果只是本地使用，可以只安装到使用 Claude Code 的电脑上
-> - 如果需要 CRS 项目接入 CCR，建议安装在与 CRS 同一台服务器上
+### How it works
+
+```
+Claude Code → CCR (model routing) → CRS (account scheduling) → Gemini API
+```
+
+---
+
+## Step 1: Install claude-code-router
+
+Install CCR:
+
+> **Where to install**:
+> - For local use only, installing it on the computer that runs Claude Code is enough
+> - If CRS should route to CCR, install it on the same server as CRS
 
 ```bash
 npm install -g @musistudio/claude-code-router
 ```
 
-验证安装：
+Verify the installation:
 
 ```bash
 ccr -v
@@ -36,13 +36,13 @@ ccr -v
 
 ---
 
-## 第二步：配置 CCR
+## Step 2: Configure CCR
 
-创建或编辑 CCR 配置文件（通常位于 `~/.claude-code-router/config.json`）：
+Create or edit the CCR config file (usually `~/.claude-code-router/config.json`):
 
 ```json
 {
-  "APIKEY": "sk-c0e7fed7b-这里随便你自定义",
+  "APIKEY": "sk-c0e7fed7b-any-value-you-choose",
   "LOG": true,
   "HOST": "127.0.0.1",
   "API_TIMEOUT_MS": 600000,
@@ -69,48 +69,48 @@ ccr -v
 }
 ```
 
-### 配置说明
+### Fields
 
-| 字段 | 说明 |
+| Field | Description |
 |------|------|
-| `APIKEY` | CCR 自定义的 API Key，Claude Code 将使用这个 Key 访问 CCR |
-| `api_base_url` | CRS 服务的 Gemini API 地址 |
-| `api_key` | CRS 后台创建的 API Key（cr_ 开头），用于调度 OAuth、Gemini-API 账号 |
+| `APIKEY` | A custom API Key for CCR; Claude Code uses this Key to access CCR |
+| `api_base_url` | The Gemini API address of your CRS service |
+| `api_key` | An API Key created in the CRS admin panel (starts with cr_), used to schedule OAuth and Gemini-API accounts |
 
 ---
 
-## 第三步：在 CRS 中配置 Gemini 账号
+## Step 3: Configure Gemini accounts in CRS
 
-确保你的 CRS 服务已添加 Gemini 账号：
+Make sure your CRS service has Gemini accounts:
 
-1. 登录 CRS 管理界面
-2. 进入「Gemini 账户」页面
-3. 添加 Gemini OAuth 账号或 API Key 账号
-4. 确保账号状态为「活跃」
+1. Sign in to the CRS admin panel
+2. Go to the Gemini accounts page
+3. Add a Gemini OAuth account or API Key account
+4. Make sure the account status is "Active"
 
 ---
 
-## 第四步：启动 CCR 服务
+## Step 4: Start the CCR service
 
-保存配置后，启动 CCR 服务：
+After saving the config, start CCR:
 
 ```bash
 ccr start
 ```
 
-查看服务状态：
+Check its status:
 
 ```bash
 ccr status
 ```
 
-输出示例：
+Example output:
 
 ```
 API Endpoint: http://127.0.0.1:3456
 ```
 
-**重要**：每次修改配置后，需要重启 CCR 服务才能生效：
+**Important**: restart CCR after every config change for it to take effect:
 
 ```bash
 ccr restart
@@ -118,106 +118,106 @@ ccr restart
 
 ---
 
-## 第五步：配置 Claude Code
+## Step 5: Configure Claude Code
 
-现在需要让 Claude Code 连接到 CCR 服务。有两种方式：
+Now point Claude Code at CCR. There are two ways:
 
-### 方式一：本地直接使用
+### Option 1: Use it locally
 
-设置环境变量让 Claude Code 直接连接 CCR：
+Set environment variables so Claude Code connects to CCR directly:
 
 ```bash
 export ANTHROPIC_BASE_URL="http://127.0.0.1:3456/"
-export ANTHROPIC_AUTH_TOKEN="sk-c0e7fed7b-你的自定义Key"
+export ANTHROPIC_AUTH_TOKEN="sk-c0e7fed7b-your-custom-key"
 ```
 
-然后启动 Claude Code：
+Then start Claude Code:
 
 ```bash
 claude
 ```
 
-### 方式二：通过 CRS 统一管理（推荐）
+### Option 2: Manage it centrally through CRS (recommended)
 
-如果你希望通过 CRS 统一管理所有用户的访问，可以在 CRS 中添加 Claude Console 类型账号来代理 CCR。
+To manage all users' access through CRS, add a Claude Console account in CRS that proxies to CCR.
 
-#### 1. 在 CRS 添加 Claude Console 账号
+#### 1. Add a Claude Console account in CRS
 
-登录 CRS 管理界面，添加一个 **Claude Console** 类型的账号：
+Sign in to the CRS admin panel and add an account of type **Claude Console**:
 
-| 字段 | 值 |
+| Field | Value |
 |------|-----|
-| 账户名称 | CCR-Gemini3（或自定义名称）|
-| 账户类型 | Claude Console |
-| API 地址 | `http://127.0.0.1:3456`（CCR 服务地址）|
-| API Key | `sk-c0e7fed7b-你的自定义Key`（CCR 配置中的 APIKEY）|
+| Account name | CCR-Gemini3 (or any name) |
+| Account type | Claude Console |
+| API address | `http://127.0.0.1:3456` (the CCR address) |
+| API Key | `sk-c0e7fed7b-your-custom-key` (the APIKEY from the CCR config) |
 
-> **注意**：如果 CCR 运行在其他服务器上，请将 `127.0.0.1` 替换为实际的服务器地址，配置文件中需要修改HOST参数为```0.0.0.0```。
+> **Note**: if CCR runs on another server, replace `127.0.0.1` with that server's address and set the HOST parameter in the CCR config to ```0.0.0.0```.
 
-#### 2. 配置模型映射
+#### 2. Configure model mapping
 
-在 CRS 中配置模型映射，将 Claude 模型名映射到 Gemini 模型：
+In CRS, map Claude model names to Gemini models:
 
-| Claude 模型 | 映射到 Gemini 模型 |
+| Claude model | Mapped Gemini model |
 |-------------|-------------------|
 | `claude-opus-4-1-20250805` | `gemini-3-pro-preview` |
 | `claude-sonnet-4-5-20250929` | `gemini-3-pro-preview` |
 | `claude-haiku-4-5-20251001` | `gemini-2.5-flash` |
 
-**配置界面示例：**
+**Example configuration screen:**
 
-![模型映射配置](./model-mapping.png)
+![Model mapping configuration](./model-mapping.png)
 
-> **说明**：
-> - Opus 和 Sonnet 映射到性能更强的 `gemini-3-pro-preview`
-> - Haiku 映射到响应更快的 `gemini-2.5-flash`
+> **Notes**:
+> - Opus and Sonnet map to the more capable `gemini-3-pro-preview`
+> - Haiku maps to the faster `gemini-2.5-flash`
 
-#### 3. 用户使用方式
+#### 3. How users connect
 
-用户现在可以通过 CRS 统一入口使用 Claude Code：
+Users can now use Claude Code through the single CRS entry point:
 
 ```bash
-export ANTHROPIC_BASE_URL="http://你的CRS服务器:3000/api/"
-export ANTHROPIC_AUTH_TOKEN="cr_用户的APIKey"
+export ANTHROPIC_BASE_URL="http://your-crs-server:3000/api/"
+export ANTHROPIC_AUTH_TOKEN="cr_user-api-key"
 ```
 
-Claude Code 会自动将请求路由到 CCR，再由 CCR 转发到 Gemini API。
+Claude Code requests are routed to CCR automatically, and CCR forwards them to the Gemini API.
 
 ---
 
-## 常见问题
+## FAQ
 
-### Q: CCR 配置修改后没有生效？
+### Q: My CCR config changes don't take effect?
 
-A: 配置修改后必须重启 CCR 服务：
+A: You must restart CCR after changing the config:
 
 ```bash
 ccr restart
 ```
 
-### Q: 连接超时怎么办？
+### Q: What about connection timeouts?
 
-A: 检查以下几点：
-1. CRS 服务是否正常运行
-2. CCR 配置中的 `api_base_url` 是否正确
-3. 防火墙是否允许相应端口
-4. 尝试增加 `API_TIMEOUT_MS` 的值
+A: Check the following:
+1. The CRS service is running normally
+2. `api_base_url` in the CCR config is correct
+3. The firewall allows the relevant ports
+4. Try increasing `API_TIMEOUT_MS`
 
-### Q: 模型映射不生效？
+### Q: Model mapping doesn't work?
 
-A: 确保：
-1. CRS 中已正确配置 Claude Console 账号
-2. 模型映射配置已保存
-3. 重启 CRS 服务使配置生效
+A: Make sure:
+1. The Claude Console account is configured correctly in CRS
+2. The model mapping has been saved
+3. CRS has been restarted so the configuration takes effect
 
-### Q: 如何测试连接？
+### Q: How do I test the connection?
 
-A: 使用 curl 测试 CCR 服务：
+A: Test the CCR service with curl:
 
 ```bash
 curl -X POST http://127.0.0.1:3456/api/v1/messages \
   -H "Content-Type: application/json" \
-  -H "x-api-key: sk-c0e7fed7b-你的自定义Key" \
+  -H "x-api-key: sk-c0e7fed7b-your-custom-key" \
   -d '{
     "model": "claude-sonnet-4-5-20250929",
     "max_tokens": 100,
@@ -227,14 +227,14 @@ curl -X POST http://127.0.0.1:3456/api/v1/messages \
 
 ---
 
-## 最佳实践
+## Best practices
 
-1. **生产环境**：将 CCR 部署在与 CRS 相同的服务器上，减少网络延迟
-2. **API Key 管理**：为每个用户创建独立的 CRS API Key，便于使用统计
-3. **超时配置**：对于长时间运行的任务，适当增加 `API_TIMEOUT_MS`
+1. **Production**: deploy CCR on the same server as CRS to reduce network latency
+2. **API Key management**: create a separate CRS API Key for each user to simplify usage statistics
+3. **Timeouts**: increase `API_TIMEOUT_MS` for long-running tasks
 
 ---
 
-## 相关资源
+## Resources
 
-- [CCR 官方文档](https://github.com/musistudio/claude-code-router)
+- [CCR documentation](https://github.com/musistudio/claude-code-router)

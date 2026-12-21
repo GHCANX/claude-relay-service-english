@@ -27,7 +27,6 @@ redis_data/
 
 # Documentation
 README.md
-README_EN.md
 CHANGELOG.md
 docs/
 *.md

@@ -74,11 +74,11 @@ router.post('/claude-accounts/generate-auth-url', authenticateAdmin, async (req,
         authUrl: oauthParams.authUrl,
         sessionId,
         instructions: [
-          '1. 复制上面的链接到浏览器中打开',
-          '2. 登录您的 Anthropic 账户',
-          '3. 同意应用权限',
-          '4. 复制浏览器地址栏中的完整 URL',
-          '5. 在添加账户表单中粘贴完整的回调 URL 和授权码'
+          '1. Copy the link above and open it in your browser',
+          '2. Sign in to your Anthropic account',
+          '3. Approve the app permissions',
+          '4. Copy the full URL from the browser address bar',
+          '5. Paste the full callback URL and authorization code into the Add Account form'
         ]
       }
     })
@@ -190,10 +190,10 @@ router.post('/claude-accounts/generate-setup-token-url', authenticateAdmin, asyn
         authUrl: setupTokenParams.authUrl,
         sessionId,
         instructions: [
-          '1. 复制上面的链接到浏览器中打开',
-          '2. 登录您的 Claude 账户并授权 Claude Code',
-          '3. 完成授权后，从返回页面复制 Authorization Code',
-          '4. 在添加账户表单中粘贴 Authorization Code'
+          '1. Copy the link above and open it in your browser',
+          '2. Sign in to your Claude account and authorize Claude Code',
+          '3. After authorizing, copy the Authorization Code from the result page',
+          '4. Paste the Authorization Code into the Add Account form'
         ]
       }
     })
@@ -300,8 +300,8 @@ router.post('/claude-accounts/oauth-with-cookie', authenticateAdmin, async (req,
     if (!sessionKey || typeof sessionKey !== 'string' || sessionKey.trim().length === 0) {
       return res.status(400).json({
         success: false,
-        error: 'sessionKey不能为空',
-        message: '请提供有效的sessionKey值'
+        error: 'sessionKey cannot be empty',
+        message: 'Please provide a valid sessionKey'
       })
     }
 
@@ -334,7 +334,7 @@ router.post('/claude-accounts/oauth-with-cookie', authenticateAdmin, async (req,
 
     return res.status(500).json({
       success: false,
-      error: 'Cookie授权失败',
+      error: 'Cookie authorization failed',
       message: error.message
     })
   }
@@ -349,8 +349,8 @@ router.post('/claude-accounts/setup-token-with-cookie', authenticateAdmin, async
     if (!sessionKey || typeof sessionKey !== 'string' || sessionKey.trim().length === 0) {
       return res.status(400).json({
         success: false,
-        error: 'sessionKey不能为空',
-        message: '请提供有效的sessionKey值'
+        error: 'sessionKey cannot be empty',
+        message: 'Please provide a valid sessionKey'
       })
     }
 
@@ -383,7 +383,7 @@ router.post('/claude-accounts/setup-token-with-cookie', authenticateAdmin, async
 
     return res.status(500).json({
       success: false,
-      error: 'Cookie授权失败',
+      error: 'Cookie authorization failed',
       message: error.message
     })
   }
@@ -822,9 +822,9 @@ router.delete('/claude-accounts/:accountId', authenticateAdmin, async (req, res)
 
     await claudeAccountService.deleteAccount(accountId)
 
-    let message = 'Claude账号已成功删除'
+    let message = 'Claude account deleted successfully'
     if (unboundCount > 0) {
-      message += `，${unboundCount} 个 API Key 已切换为共享池模式`
+      message += `, ${unboundCount} API Keys switched to shared pool mode`
     }
 
     logger.success(`🗑️ Admin deleted Claude account: ${accountId}, unbound ${unboundCount} keys`)
@@ -937,7 +937,7 @@ router.put(
           platform: 'claude-oauth',
           status: 'disabled',
           errorCode: 'CLAUDE_OAUTH_MANUALLY_DISABLED',
-          reason: '账号已被管理员手动禁用调度',
+          reason: 'Account scheduling manually disabled by administrator',
           timestamp: new Date().toISOString()
         })
       }

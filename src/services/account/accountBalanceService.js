@@ -57,10 +57,10 @@ class AccountBalanceService {
   registerProvider(platform, provider) {
     const normalized = this.normalizePlatform(platform)
     if (!normalized) {
-      throw new Error('registerProvider: 缺少 platform')
+      throw new Error('registerProvider: missing platform')
     }
     if (!provider || typeof provider.queryBalance !== 'function') {
-      throw new Error(`registerProvider: Provider 无效 (${normalized})`)
+      throw new Error(`registerProvider: invalid Provider (${normalized})`)
     }
     this.providers.set(normalized, provider)
   }
@@ -104,7 +104,10 @@ class AccountBalanceService {
           })
           return { ...balance, name: acc.name || '' }
         } catch (error) {
-          this.logger.error(`批量获取余额失败: ${normalizedPlatform}:${acc?.id}`, error)
+          this.logger.error(
+            `Failed to fetch balances in batch: ${normalizedPlatform}:${acc?.id}`,
+            error
+          )
           return {
             success: true,
             data: {
@@ -117,7 +120,7 @@ class AccountBalanceService {
               lastRefreshAt: new Date().toISOString(),
               cacheExpiresAt: null,
               status: 'error',
-              error: error.message || '批量查询失败'
+              error: error.message || 'Batch query failed'
             },
             name: acc?.name || ''
           }
@@ -197,11 +200,11 @@ class AccountBalanceService {
   async clearCache(accountId, platform) {
     const normalizedPlatform = this.normalizePlatform(platform)
     if (!normalizedPlatform) {
-      throw new Error('缺少 platform 参数')
+      throw new Error('Missing platform parameter')
     }
 
     await this.redis.deleteAccountBalance(normalizedPlatform, accountId)
-    this.logger.info(`余额缓存已清除: ${normalizedPlatform}:${accountId}`)
+    this.logger.info(`Balance cache cleared: ${normalizedPlatform}:${accountId}`)
   }
 
   async getAccount(accountId, platform) {
@@ -287,11 +290,14 @@ class AccountBalanceService {
     const accountId = account?.id
     if (!accountId) {
       // 如果账户缺少 id，返回空响应而不是抛出错误，避免接口报错和UI错误
-      this.logger.warn('账户缺少 id，返回空余额数据', { account, platform })
+      this.logger.warn('Account is missing an id, returning empty balance data', {
+        account,
+        platform
+      })
       return this._buildResponse(
         {
           status: 'error',
-          errorMessage: '账户数据异常',
+          errorMessage: 'Account data error',
           balance: null,
           currency: 'USD',
           quota: null,
@@ -386,7 +392,7 @@ class AccountBalanceService {
         return this._buildResponse(
           {
             status: 'error',
-            errorMessage: `不支持的平台: ${platform}`,
+            errorMessage: `Unsupported platform: ${platform}`,
             balance: quotaFromLocal.balance,
             currency: quotaFromLocal.currency || 'USD',
             quota: quotaFromLocal.quota,
@@ -471,7 +477,7 @@ class AccountBalanceService {
         queryMethod: 'api',
         rawData: null,
         lastRefreshAt: new Date().toISOString(),
-        errorMessage: error.message || '脚本执行失败'
+        errorMessage: error.message || 'Script execution failed'
       }
     }
   }
@@ -498,7 +504,7 @@ class AccountBalanceService {
         queryMethod: 'api',
         rawData: null,
         lastRefreshAt: new Date().toISOString(),
-        errorMessage: error.message || '查询失败'
+        errorMessage: error.message || 'Query failed'
       }
     }
   }
@@ -544,7 +550,7 @@ class AccountBalanceService {
         monthlyRequests: safeNumber(usageStats?.monthly?.requests || 0)
       }
     } catch (error) {
-      this.logger.debug(`本地统计计算失败: ${accountId}`, error)
+      this.logger.debug(`Local stats calculation failed: ${accountId}`, error)
       return {
         totalCost: 0,
         dailyCost: 0,
@@ -625,14 +631,14 @@ class AccountBalanceService {
         }
 
         if (iterations >= maxIterations) {
-          this.logger.warn(`SCAN 次数超过上限，停止汇总：${pattern}`)
+          this.logger.warn(`SCAN count exceeded the limit, stopping aggregation: ${pattern}`)
           break
         }
       } while (cursor !== '0')
 
       return totalCost
     } catch (error) {
-      this.logger.debug(`汇总模型费用失败: ${pattern}`, error)
+      this.logger.debug(`Failed to aggregate model costs: ${pattern}`, error)
       return 0
     }
   }

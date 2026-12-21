@@ -42,7 +42,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
     realtimeTPM: 0,
     metricsWindow: 5,
     isHistoricalMetrics: false,
-    systemStatus: '正常',
+    systemStatus: 'Normal',
     uptime: 0,
     systemTimezone: 8 // 默认 UTC+8
   })
@@ -64,7 +64,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
     topAccounts: [],
     totalAccounts: 0,
     group: 'claude',
-    groupLabel: 'Claude账户'
+    groupLabel: 'Claude account'
   })
 
   // 本地偏好
@@ -78,14 +78,14 @@ export const useDashboardStore = defineStore('dashboard', () => {
   const getPresetOptions = (granularity) =>
     granularity === 'hour'
       ? [
-          { value: 'last24h', label: '近24小时', hours: 24 },
-          { value: 'yesterday', label: '昨天', hours: 24 },
-          { value: 'dayBefore', label: '前天', hours: 24 }
+          { value: 'last24h', label: 'Last 24 hours', hours: 24 },
+          { value: 'yesterday', label: 'Yesterday', hours: 24 },
+          { value: 'dayBefore', label: 'Day before yesterday', hours: 24 }
         ]
       : [
-          { value: 'today', label: '今日', days: 1 },
-          { value: '7days', label: '7天', days: 7 },
-          { value: '30days', label: '30天', days: 30 }
+          { value: 'today', label: 'Today', days: 1 },
+          { value: '7days', label: '7 days', days: 7 },
+          { value: '30days', label: '30 days', days: 30 }
         ]
 
   const readFromStorage = (key, fallback) => {
@@ -144,11 +144,11 @@ export const useDashboardStore = defineStore('dashboard', () => {
     const minutes = Math.floor((seconds % 3600) / 60)
 
     if (days > 0) {
-      return `${days}天 ${hours}小时`
+      return `${days} days ${hours} hours`
     } else if (hours > 0) {
-      return `${hours}小时 ${minutes}分钟`
+      return `${hours} hours ${minutes} minutes`
     } else {
-      return `${minutes}分钟`
+      return `${minutes} minutes`
     }
   })
 
@@ -299,7 +299,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
           realtimeTPM: realtimeMetrics.tpm || 0,
           metricsWindow: realtimeMetrics.windowMinutes || 5,
           isHistoricalMetrics: realtimeMetrics.isHistorical || false,
-          systemStatus: systemHealth.redisConnected ? '正常' : '异常',
+          systemStatus: systemHealth.redisConnected ? 'Normal' : 'Error',
           uptime: systemHealth.uptime || 0,
           systemTimezone: dashboardResponse.data.systemTimezone || 8
         }
@@ -319,7 +319,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
         }
       }
     } catch (error) {
-      console.error('加载仪表板数据失败:', error)
+      console.error('Failed to load dashboard data:', error)
     } finally {
       loading.value = false
     }
@@ -355,7 +355,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
         trendData.value = response.data
       }
     } catch (error) {
-      console.error('加载使用趋势失败:', error)
+      console.error('Failed to load usage trend:', error)
     }
   }
 
@@ -402,7 +402,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
         dashboardModelStats.value = response.data
       }
     } catch (error) {
-      console.error('加载模型统计失败:', error)
+      console.error('Failed to load model stats:', error)
     }
   }
 
@@ -451,7 +451,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
         }
       }
     } catch (error) {
-      console.error('加载API Keys趋势失败:', error)
+      console.error('Failed to load API Keys trend:', error)
     }
   }
 
@@ -502,7 +502,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
         }
       }
     } catch (error) {
-      console.error('加载账号使用趋势失败:', error)
+      console.error('Failed to load account usage trend:', error)
     }
   }
 
@@ -591,14 +591,14 @@ export const useDashboardStore = defineStore('dashboard', () => {
         // 小时粒度：限制 24 小时
         const hoursDiff = (end - start) / (1000 * 60 * 60)
         if (hoursDiff > 24) {
-          showToast('小时粒度下日期范围不能超过24小时', 'warning')
+          showToast('With hourly granularity the date range cannot exceed 24 hours', 'warning')
           return
         }
       } else {
         // 天粒度：限制 31 天
         const daysDiff = Math.ceil((end - start) / (1000 * 60 * 60 * 24)) + 1
         if (daysDiff > 31) {
-          showToast('日期范围不能超过 31 天', 'warning')
+          showToast('Date range cannot exceed 31 days', 'warning')
           return
         }
       }
@@ -629,7 +629,10 @@ export const useDashboardStore = defineStore('dashboard', () => {
         const end = new Date(dateFilter.value.customRange[1])
         const hoursDiff = (end - start) / (1000 * 60 * 60)
         if (hoursDiff > 24) {
-          showToast('小时粒度下日期范围不能超过24小时，已切换到近24小时', 'warning')
+          showToast(
+            'With hourly granularity the date range cannot exceed 24 hours, switched to the last 24 hours',
+            'warning'
+          )
           setDateFilterPreset('last24h', { silent, skipSave })
           return
         }

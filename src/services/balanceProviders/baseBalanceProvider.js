@@ -26,7 +26,7 @@ class BaseBalanceProvider {
    * }
    */
   async queryBalance(_account) {
-    throw new Error('queryBalance 方法必须由子类实现')
+    throw new Error('queryBalance must be implemented by a subclass')
   }
 
   /**
@@ -66,8 +66,8 @@ class BaseBalanceProvider {
       }
     } catch (error) {
       const status = error.response?.status
-      const message = error.response?.data?.message || error.message || '请求失败'
-      this.logger.debug(`余额 Provider HTTP 请求失败: ${url} (${this.platform})`, {
+      const message = error.response?.data?.message || error.message || 'Request failed'
+      this.logger.debug(`Balance Provider HTTP request failed: ${url} (${this.platform})`, {
         status,
         message
       })
@@ -124,7 +124,7 @@ class BaseBalanceProvider {
     try {
       return await fn()
     } catch (error) {
-      this.logger.error(`余额 Provider 执行失败: ${this.platform}`, error)
+      this.logger.error(`Balance Provider execution failed: ${this.platform}`, error)
       return fallbackValue
     }
   }

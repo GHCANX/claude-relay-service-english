@@ -249,3 +249,7 @@ web/apiStats/
 web/admin-spa/dist/
 
 .serena/
+
+# i18n-en working files
+i18n-en/todo.txt
+i18n-en/flags.txt

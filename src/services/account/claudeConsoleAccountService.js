@@ -183,7 +183,9 @@ class ClaudeConsoleAccountService {
         const accountData = dataList[i]
         if (accountData && Object.keys(accountData).length > 0) {
           if (!accountData.id) {
-            logger.warn(`⚠️ 检测到缺少ID的Claude Console账户数据，执行清理: ${key}`)
+            logger.warn(
+              `⚠️ Detected Claude Console account data missing an ID, cleaning up: ${key}`
+            )
             await client.del(key)
             continue
           }
@@ -740,7 +742,7 @@ class ClaudeConsoleAccountService {
       const updates = {
         schedulable: 'false',
         status: 'unauthorized',
-        errorMessage: 'API Key无效或已过期（401错误）',
+        errorMessage: 'API Key invalid or expired (401 error)',
         unauthorizedAt: new Date().toISOString(),
         unauthorizedCount: String((parseInt(account.unauthorizedCount || '0') || 0) + 1)
       }
@@ -756,7 +758,7 @@ class ClaudeConsoleAccountService {
           platform: 'claude-console',
           status: 'error',
           errorCode: 'CLAUDE_CONSOLE_UNAUTHORIZED',
-          reason: 'API Key无效或已过期（401错误），账户已停止调度',
+          reason: 'API Key invalid or expired (401 error), account scheduling stopped',
           timestamp: new Date().toISOString()
         })
       } catch (webhookError) {
@@ -798,14 +800,14 @@ class ClaudeConsoleAccountService {
 
       if (blockedMinutes <= 0) {
         logger.info(
-          `ℹ️ CLAUDE_CONSOLE_BLOCKED_HANDLING_MINUTES 未设置或为0，跳过账户封禁：${account.name} (${accountId})`
+          `ℹ️ CLAUDE_CONSOLE_BLOCKED_HANDLING_MINUTES is not set or is 0, skipping account block: ${account.name} (${accountId})`
         )
 
         if (account.blockedStatus === 'blocked') {
           try {
             await this.removeAccountBlocked(accountId)
           } catch (cleanupError) {
-            logger.warn(`⚠️ 尝试移除账户封禁状态失败：${accountId}`, cleanupError)
+            logger.warn(`⚠️ Failed to remove account block status: ${accountId}`, cleanupError)
           }
         }
 
@@ -818,7 +820,7 @@ class ClaudeConsoleAccountService {
         isActive: 'false', // 禁用账户（与429保持一致）
         schedulable: 'false', // 停止调度（与429保持一致）
         status: 'account_blocked', // 设置状态（与429保持一致）
-        errorMessage: '账户临时被禁用（400错误）',
+        errorMessage: 'Account temporarily disabled (400 error)',
         // 使用独立的封禁自动停止标记
         blockedAutoStopped: 'true'
       }
@@ -834,8 +836,8 @@ class ClaudeConsoleAccountService {
           platform: 'claude-console',
           status: 'error',
           errorCode: 'CLAUDE_CONSOLE_BLOCKED',
-          reason: `账户临时被禁用（400错误）。账户将在 ${blockedMinutes} 分钟后自动恢复。`,
-          errorDetails: errorDetails || '无错误详情',
+          reason: `Account temporarily disabled (400 error). The account will be ${blockedMinutes} minutes, then recovers automatically.`,
+          errorDetails: errorDetails || 'No error details',
           timestamp: new Date().toISOString()
         })
       } catch (webhookError) {
@@ -985,7 +987,7 @@ class ClaudeConsoleAccountService {
       const updates = {
         overloadedAt: new Date().toISOString(),
         overloadStatus: 'overloaded',
-        errorMessage: '服务过载（529错误）'
+        errorMessage: 'Service overloaded (529 error)'
       }
 
       await client.hset(`${this.ACCOUNT_KEY_PREFIX}${accountId}`, updates)
@@ -999,7 +1001,7 @@ class ClaudeConsoleAccountService {
           platform: 'claude-console',
           status: 'error',
           errorCode: 'CLAUDE_CONSOLE_OVERLOADED',
-          reason: '服务过载（529错误）。账户将暂时停止调度',
+          reason: 'Service overloaded (529 error). The account will temporarily stop scheduling',
           timestamp: new Date().toISOString()
         })
       } catch (webhookError) {

@@ -7,7 +7,7 @@
     >
       <div class="flex items-center gap-1.5 text-gray-600 dark:text-gray-300">
         <i class="fas fa-infinity text-sm text-gray-500 dark:text-gray-400" />
-        <span class="font-medium">无限制</span>
+        <span class="font-medium">Unlimited</span>
       </div>
     </div>
     <div v-else-if="isCompact" class="space-y-1.5">

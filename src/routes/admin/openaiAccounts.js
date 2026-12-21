@@ -88,19 +88,19 @@ router.post('/generate-auth-url', authenticateAdmin, async (req, res) => {
         authUrl,
         sessionId,
         instructions: [
-          '1. 复制上面的链接到浏览器中打开',
-          '2. 登录您的 OpenAI 账户',
-          '3. 同意应用权限',
-          '4. 复制浏览器地址栏中的完整 URL（包含 code 参数）',
-          '5. 在添加账户表单中粘贴完整的回调 URL'
+          '1. Copy the link above and open it in your browser',
+          '2. Sign in to your OpenAI account',
+          '3. Approve the app permissions',
+          '4. Copy the full URL from the browser address bar (including the code parameter)',
+          '5. Paste the full callback URL into the Add Account form'
         ]
       }
     })
   } catch (error) {
-    logger.error('生成 OpenAI OAuth URL 失败:', error)
+    logger.error('Failed to generate OpenAI OAuth URL:', error)
     return res.status(500).json({
       success: false,
-      message: '生成授权链接失败',
+      message: 'Failed to generate authorization link',
       error: error.message
     })
   }
@@ -114,7 +114,7 @@ router.post('/exchange-code', authenticateAdmin, async (req, res) => {
     if (!code || !sessionId) {
       return res.status(400).json({
         success: false,
-        message: '缺少必要参数'
+        message: 'Missing required parameters'
       })
     }
 
@@ -123,7 +123,7 @@ router.post('/exchange-code', authenticateAdmin, async (req, res) => {
     if (!sessionData) {
       return res.status(400).json({
         success: false,
-        message: '会话已过期或无效'
+        message: 'Session expired or invalid'
       })
     }
 
@@ -220,7 +220,7 @@ router.post('/exchange-code', authenticateAdmin, async (req, res) => {
     logger.error('OpenAI OAuth token exchange failed:', error)
     return res.status(500).json({
       success: false,
-      message: '交换授权码失败',
+      message: 'Failed to exchange authorization code',
       error: error.message
     })
   }
@@ -300,17 +300,17 @@ router.get('/', authenticateAdmin, async (req, res) => {
       })
     )
 
-    logger.info(`获取 OpenAI 账户列表: ${accountsWithStats.length} 个账户`)
+    logger.info(`Getting OpenAI account list: ${accountsWithStats.length} accounts`)
 
     return res.json({
       success: true,
       data: accountsWithStats
     })
   } catch (error) {
-    logger.error('获取 OpenAI 账户列表失败:', error)
+    logger.error('Failed to get OpenAI account list:', error)
     return res.status(500).json({
       success: false,
-      message: '获取账户列表失败',
+      message: 'Failed to get account list',
       error: error.message
     })
   }
@@ -337,7 +337,7 @@ router.post('/', authenticateAdmin, async (req, res) => {
     if (!name) {
       return res.status(400).json({
         success: false,
-        message: '账户名称不能为空'
+        message: 'Account name cannot be empty'
       })
     }
 
@@ -362,7 +362,7 @@ router.post('/', authenticateAdmin, async (req, res) => {
       const tempAccount = await openaiAccountService.createAccount(accountData)
 
       try {
-        logger.info(`🔄 测试刷新 OpenAI 账户以获取完整 token 信息`)
+        logger.info(`🔄 Test-refreshing the OpenAI account to obtain full token info`)
 
         // 尝试刷新 token（会自动使用账户配置的代理）
         await openaiAccountService.refreshAccountToken(tempAccount.id)
@@ -374,7 +374,7 @@ router.post('/', authenticateAdmin, async (req, res) => {
         if (!refreshedAccount.idToken || refreshedAccount.idToken === '') {
           // 没有获取到 ID Token，删除账户
           await openaiAccountService.deleteAccount(tempAccount.id)
-          throw new Error('无法获取 ID Token，请检查 Refresh Token 是否有效')
+          throw new Error('Unable to obtain ID Token, check that the Refresh Token is valid')
         }
 
         // 如果是分组类型，添加到分组（支持多分组）
@@ -391,22 +391,22 @@ router.post('/', authenticateAdmin, async (req, res) => {
         delete refreshedAccount.accessToken
         delete refreshedAccount.refreshToken
 
-        logger.success(`创建并验证 OpenAI 账户成功: ${name} (ID: ${tempAccount.id})`)
+        logger.success(`OpenAI account created and validated: ${name} (ID: ${tempAccount.id})`)
 
         return res.json({
           success: true,
           data: refreshedAccount,
-          message: '账户创建成功，并已获取完整 token 信息'
+          message: 'Account created successfully and full token info obtained'
         })
       } catch (refreshError) {
         // 刷新失败，删除临时创建的账户
-        logger.warn(`❌ 刷新失败，删除临时账户: ${refreshError.message}`)
+        logger.warn(`❌ Refresh failed, deleting temporary account: ${refreshError.message}`)
         await openaiAccountService.deleteAccount(tempAccount.id)
 
         // 构建详细的错误信息
         const errorResponse = {
           success: false,
-          message: '账户创建失败',
+          message: 'Account creation failed',
           error: refreshError.message
         }
 
@@ -422,14 +422,16 @@ router.post('/', authenticateAdmin, async (req, res) => {
         }
 
         // 提供更友好的错误提示
-        if (refreshError.message.includes('Refresh Token 无效')) {
-          errorResponse.suggestion = '请检查 Refresh Token 是否正确，或重新通过 OAuth 授权获取'
-        } else if (refreshError.message.includes('代理')) {
-          errorResponse.suggestion = '请检查代理配置是否正确，包括地址、端口和认证信息'
-        } else if (refreshError.message.includes('过于频繁')) {
-          errorResponse.suggestion = '请稍后再试，或更换代理 IP'
-        } else if (refreshError.message.includes('连接')) {
-          errorResponse.suggestion = '请检查网络连接和代理设置'
+        if (refreshError.message.toLowerCase().includes('refresh token invalid')) {
+          errorResponse.suggestion =
+            'Check that the Refresh Token is correct, or obtain a new one via OAuth authorization'
+        } else if (refreshError.message.toLowerCase().includes('proxy')) {
+          errorResponse.suggestion =
+            'Check that the proxy configuration is correct, including address, port and authentication'
+        } else if (refreshError.message.toLowerCase().includes('too many requests')) {
+          errorResponse.suggestion = 'Please try again later, or switch proxy IP'
+        } else if (refreshError.message.toLowerCase().includes('connect')) {
+          errorResponse.suggestion = 'Check your network connection and proxy settings'
         }
 
         return res.status(400).json(errorResponse)
@@ -451,25 +453,25 @@ router.post('/', authenticateAdmin, async (req, res) => {
     // 如果需要刷新但不强制成功（OAuth 模式可能已有完整信息）
     if (needsImmediateRefresh && !requireRefreshSuccess) {
       try {
-        logger.info(`🔄 尝试刷新 OpenAI 账户 ${createdAccount.id}`)
+        logger.info(`🔄 Trying to refresh OpenAI account ${createdAccount.id}`)
         await openaiAccountService.refreshAccountToken(createdAccount.id)
-        logger.info(`✅ 刷新成功`)
+        logger.info(`✅ Refreshed successfully`)
       } catch (refreshError) {
-        logger.warn(`⚠️ 刷新失败，但账户已创建: ${refreshError.message}`)
+        logger.warn(`⚠️ Refresh failed, but the account was created: ${refreshError.message}`)
       }
     }
 
-    logger.success(`创建 OpenAI 账户成功: ${name} (ID: ${createdAccount.id})`)
+    logger.success(`OpenAI account created: ${name} (ID: ${createdAccount.id})`)
 
     return res.json({
       success: true,
       data: createdAccount
     })
   } catch (error) {
-    logger.error('创建 OpenAI 账户失败:', error)
+    logger.error('Failed to create OpenAI account:', error)
     return res.status(500).json({
       success: false,
-      message: '创建账户失败',
+      message: 'Failed to create account',
       error: error.message
     })
   }
@@ -532,7 +534,7 @@ router.put('/:id', authenticateAdmin, async (req, res) => {
       await openaiAccountService.updateAccount(id, tempUpdateData)
 
       try {
-        logger.info(`🔄 验证更新的 OpenAI token (账户: ${id})`)
+        logger.info(`🔄 Validating updated OpenAI token (account: ${id})`)
 
         // 尝试刷新 token（会使用账户配置的代理）
         await openaiAccountService.refreshAccountToken(id)
@@ -551,15 +553,17 @@ router.put('/:id', authenticateAdmin, async (req, res) => {
 
           return res.status(400).json({
             success: false,
-            message: '无法获取 ID Token，请检查 Refresh Token 是否有效',
+            message: 'Unable to obtain ID Token, check that the Refresh Token is valid',
             error: 'Invalid refresh token'
           })
         }
 
-        logger.success(`Token 验证成功，继续更新账户信息`)
+        logger.success(`Token validated, continuing to update account info`)
       } catch (refreshError) {
         // 刷新失败，恢复原始 token
-        logger.warn(`❌ Token 验证失败，恢复原始配置: ${refreshError.message}`)
+        logger.warn(
+          `❌ Token validation failed, restoring original configuration: ${refreshError.message}`
+        )
         await openaiAccountService.updateAccount(id, {
           refreshToken: currentAccount.refreshToken,
           accessToken: currentAccount.accessToken,
@@ -570,7 +574,7 @@ router.put('/:id', authenticateAdmin, async (req, res) => {
         // 构建详细的错误信息
         const errorResponse = {
           success: false,
-          message: '更新失败',
+          message: 'Update failed',
           error: refreshError.message
         }
 
@@ -586,14 +590,16 @@ router.put('/:id', authenticateAdmin, async (req, res) => {
         }
 
         // 提供更友好的错误提示
-        if (refreshError.message.includes('Refresh Token 无效')) {
-          errorResponse.suggestion = '请检查 Refresh Token 是否正确，或重新通过 OAuth 授权获取'
-        } else if (refreshError.message.includes('代理')) {
-          errorResponse.suggestion = '请检查代理配置是否正确，包括地址、端口和认证信息'
-        } else if (refreshError.message.includes('过于频繁')) {
-          errorResponse.suggestion = '请稍后再试，或更换代理 IP'
-        } else if (refreshError.message.includes('连接')) {
-          errorResponse.suggestion = '请检查网络连接和代理设置'
+        if (refreshError.message.toLowerCase().includes('refresh token invalid')) {
+          errorResponse.suggestion =
+            'Check that the Refresh Token is correct, or obtain a new one via OAuth authorization'
+        } else if (refreshError.message.toLowerCase().includes('proxy')) {
+          errorResponse.suggestion =
+            'Check that the proxy configuration is correct, including address, port and authentication'
+        } else if (refreshError.message.toLowerCase().includes('too many requests')) {
+          errorResponse.suggestion = 'Please try again later, or switch proxy IP'
+        } else if (refreshError.message.toLowerCase().includes('connect')) {
+          errorResponse.suggestion = 'Check your network connection and proxy settings'
         }
 
         return res.status(400).json(errorResponse)
@@ -668,11 +674,11 @@ router.put('/:id', authenticateAdmin, async (req, res) => {
     // 如果需要刷新但不强制成功（非关键更新）
     if (needsImmediateRefresh && !requireRefreshSuccess) {
       try {
-        logger.info(`🔄 尝试刷新 OpenAI 账户 ${id}`)
+        logger.info(`🔄 Trying to refresh OpenAI account ${id}`)
         await openaiAccountService.refreshAccountToken(id)
-        logger.info(`✅ 刷新成功`)
+        logger.info(`✅ Refreshed successfully`)
       } catch (refreshError) {
-        logger.warn(`⚠️ 刷新失败，但账户信息已更新: ${refreshError.message}`)
+        logger.warn(`⚠️ Refresh failed, but account info was updated: ${refreshError.message}`)
       }
     }
 
@@ -693,7 +699,7 @@ router.delete('/:id', authenticateAdmin, async (req, res) => {
     if (!account) {
       return res.status(404).json({
         success: false,
-        message: '账户不存在'
+        message: 'Account not found'
       })
     }
 
@@ -710,13 +716,13 @@ router.delete('/:id', authenticateAdmin, async (req, res) => {
 
     await openaiAccountService.deleteAccount(id)
 
-    let message = 'OpenAI账号已成功删除'
+    let message = 'OpenAI account deleted successfully'
     if (unboundCount > 0) {
-      message += `，${unboundCount} 个 API Key 已切换为共享池模式`
+      message += `, ${unboundCount} API Keys switched to shared pool mode`
     }
 
     logger.success(
-      `✅ 删除 OpenAI 账户成功: ${account.name} (ID: ${id}), unbound ${unboundCount} keys`
+      `✅ OpenAI account deleted: ${account.name} (ID: ${id}), unbound ${unboundCount} keys`
     )
 
     return res.json({
@@ -725,10 +731,10 @@ router.delete('/:id', authenticateAdmin, async (req, res) => {
       unboundKeys: unboundCount
     })
   } catch (error) {
-    logger.error('删除 OpenAI 账户失败:', error)
+    logger.error('Failed to delete OpenAI account:', error)
     return res.status(500).json({
       success: false,
-      message: '删除账户失败',
+      message: 'Failed to delete account',
       error: error.message
     })
   }
@@ -743,7 +749,7 @@ router.put('/:id/toggle', authenticateAdmin, async (req, res) => {
     if (!account) {
       return res.status(404).json({
         success: false,
-        message: '账户不存在'
+        message: 'Account not found'
       })
     }
 
@@ -755,7 +761,7 @@ router.put('/:id/toggle', authenticateAdmin, async (req, res) => {
     // await redis.updateOpenAiAccount(id, account)
 
     logger.success(
-      `✅ ${account.enabled ? '启用' : '禁用'} OpenAI 账户: ${account.name} (ID: ${id})`
+      `✅ ${account.enabled ? 'Enable' : 'Disable'} OpenAI account: ${account.name} (ID: ${id})`
     )
 
     return res.json({
@@ -763,10 +769,10 @@ router.put('/:id/toggle', authenticateAdmin, async (req, res) => {
       data: account
     })
   } catch (error) {
-    logger.error('切换 OpenAI 账户状态失败:', error)
+    logger.error('Failed to toggle OpenAI account status:', error)
     return res.status(500).json({
       success: false,
-      message: '切换账户状态失败',
+      message: 'Failed to toggle account status',
       error: error.message
     })
   }
@@ -805,7 +811,7 @@ router.put('/:accountId/toggle-schedulable', authenticateAdmin, async (req, res)
           platform: 'openai',
           status: 'disabled',
           errorCode: 'OPENAI_MANUALLY_DISABLED',
-          reason: '账号已被管理员手动禁用调度',
+          reason: 'Account scheduling manually disabled by administrator',
           timestamp: new Date().toISOString()
         })
       }
@@ -814,13 +820,13 @@ router.put('/:accountId/toggle-schedulable', authenticateAdmin, async (req, res)
     return res.json({
       success: result.success,
       schedulable: result.schedulable,
-      message: result.schedulable ? '已启用调度' : '已禁用调度'
+      message: result.schedulable ? 'Scheduling enabled' : 'Scheduling disabled'
     })
   } catch (error) {
-    logger.error('切换 OpenAI 账户调度状态失败:', error)
+    logger.error('Failed to toggle OpenAI account scheduling:', error)
     return res.status(500).json({
       success: false,
-      message: '切换调度状态失败',
+      message: 'Failed to toggle scheduling status',
       error: error.message
     })
   }

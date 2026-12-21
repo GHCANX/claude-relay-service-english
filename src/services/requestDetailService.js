@@ -32,8 +32,8 @@ const MAX_REQUEST_DETAIL_SNAPSHOT_POINTERS = 25000
 const MAX_REQUEST_DETAIL_SNAPSHOT_BYTES = 2 * 1024 * 1024
 
 const accountTypeNames = {
-  claude: 'Claude官方',
-  'claude-official': 'Claude官方',
+  claude: 'Claude Official',
+  'claude-official': 'Claude Official',
   'claude-console': 'Claude Console',
   ccr: 'Claude Console Relay',
   openai: 'OpenAI',
@@ -43,7 +43,7 @@ const accountTypeNames = {
   'gemini-api': 'Gemini API',
   droid: 'Droid',
   bedrock: 'AWS Bedrock',
-  unknown: '未知渠道'
+  unknown: 'Unknown channel'
 }
 
 const accountServices = {
@@ -1072,8 +1072,8 @@ class RequestDetailService {
 
       enriched.push({
         ...displayRecord,
-        apiKeyName: apiKeyName || displayRecord.apiKeyId || '未知 Key',
-        accountName: accountInfo?.accountName || displayRecord.accountId || '未知账户',
+        apiKeyName: apiKeyName || displayRecord.apiKeyId || 'Unknown Key',
+        accountName: accountInfo?.accountName || displayRecord.accountId || 'Unknown account',
         accountType: accountInfo?.accountType || displayRecord.accountType || 'unknown',
         accountTypeName:
           accountInfo?.accountTypeName ||

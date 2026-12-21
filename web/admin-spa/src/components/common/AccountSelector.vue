@@ -41,7 +41,7 @@
                 ref="searchInput"
                 v-model="searchQuery"
                 class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                placeholder="搜索账号名称..."
+                placeholder="Search account name..."
                 style="padding-left: 40px; padding-right: 36px"
                 type="text"
                 @input="handleSearch"
@@ -98,7 +98,7 @@
               <div
                 class="bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-500 dark:bg-gray-700 dark:text-gray-400"
               >
-                调度分组
+                Scheduling group
               </div>
               <div
                 v-for="group in filteredGroups"
@@ -110,7 +110,7 @@
                 <div class="flex items-center justify-between">
                   <span class="text-gray-700 dark:text-gray-300">{{ group.name }}</span>
                   <span class="text-xs text-gray-500 dark:text-gray-400"
-                    >{{ group.memberCount || 0 }} 个成员</span
+                    >{{ group.memberCount || 0 }} members</span
                   >
                 </div>
               </div>
@@ -123,16 +123,16 @@
               >
                 {{
                   platform === 'claude'
-                    ? 'Claude OAuth 专属账号'
+                    ? 'Claude OAuth dedicated account'
                     : platform === 'openai'
-                      ? 'OpenAI 专属账号'
+                      ? 'OpenAI dedicated account'
                       : platform === 'droid'
-                        ? 'Droid 专属账号'
+                        ? 'Droid dedicated account'
                         : platform === 'grok'
-                          ? 'Grok 专属账号'
+                          ? 'Grok dedicated account'
                           : platform === 'gemini'
-                            ? 'Gemini OAuth 专属账号'
-                            : 'OAuth 专属账号'
+                            ? 'Gemini OAuth dedicated account'
+                            : 'OAuth dedicated account'
                 }}
               </div>
               <div
@@ -170,7 +170,7 @@
               <div
                 class="bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-500 dark:bg-gray-700 dark:text-gray-400"
               >
-                Claude Console 专属账号
+                Claude Console dedicated account
               </div>
               <div
                 v-for="account in filteredConsoleAccounts"
@@ -209,7 +209,7 @@
               <div
                 class="bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-500 dark:bg-gray-700 dark:text-gray-400"
               >
-                OpenAI-Responses 专属账号
+                OpenAI-Responses dedicated account
               </div>
               <div
                 v-for="account in filteredOpenAIResponsesAccounts"
@@ -248,7 +248,7 @@
               <div
                 class="bg-gray-50 px-4 py-2 text-xs font-semibold text-gray-500 dark:bg-gray-700 dark:text-gray-400"
               >
-                Gemini-API 专属账号
+                Gemini-API dedicated account
               </div>
               <div
                 v-for="account in filteredGeminiApiAccounts"
@@ -288,7 +288,7 @@
               class="px-4 py-8 text-center text-gray-500 dark:text-gray-400"
             >
               <i class="fas fa-search mb-2 text-2xl" />
-              <p class="text-sm">没有找到匹配的账号</p>
+              <p class="text-sm">No matching accounts found</p>
             </div>
           </div>
         </div>
@@ -325,11 +325,11 @@ const props = defineProps({
   },
   placeholder: {
     type: String,
-    default: '请选择账号'
+    default: 'Select an account'
   },
   defaultOptionText: {
     type: String,
-    default: '使用共享账号池'
+    default: 'Use shared account pool'
   },
   specialOptions: {
     type: Array,
@@ -364,7 +364,7 @@ const selectedLabel = computed(() => {
   if (props.modelValue.startsWith('group:')) {
     const groupId = props.modelValue.substring(6)
     const group = props.groups.find((g) => g.id === groupId)
-    return group ? `${group.name} (${group.memberCount || 0} 个成员)` : ''
+    return group ? `${group.name} (${group.memberCount || 0} members)` : ''
   }
 
   // Console 账号
@@ -399,7 +399,7 @@ const selectedLabel = computed(() => {
 
 // 获取账户状态文本
 const getAccountStatusText = (account) => {
-  if (!account) return '未知'
+  if (!account) return 'Unknown'
 
   // 处理 OpenAI-Responses 账号（isActive 可能是字符串）
   const isActive = account.isActive === 'true' || account.isActive === true
@@ -409,26 +409,26 @@ const getAccountStatusText = (account) => {
     // 根据 status 提供更详细的状态信息
     switch (account.status) {
       case 'unauthorized':
-        return '未授权'
+        return 'Unauthorized'
       case 'error':
-        return 'Token错误'
+        return 'Token error'
       case 'created':
-        return '待验证'
+        return 'Pending verification'
       case 'rate_limited':
-        return '限流中'
+        return 'Rate limited'
       case 'quota_exceeded':
-        return '额度超限'
+        return 'Quota exceeded'
       default:
-        return '异常'
+        return 'Error'
     }
   }
 
   // 对于激活的账号，如果是限流状态也要显示
   if (account.status === 'rate_limited') {
-    return '限流中'
+    return 'Rate limited'
   }
 
-  return '正常'
+  return 'Normal'
 }
 
 // 按创建时间倒序排序账号

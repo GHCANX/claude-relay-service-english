@@ -59,22 +59,22 @@ class Application {
       const currentVersion = getAppVersion()
       const migratedVersion = await redis.getMigratedVersion()
       if (versionGt(currentVersion, '1.1.250') && versionGt(currentVersion, migratedVersion)) {
-        logger.info(`🔄 检测到新版本 ${currentVersion}，检查数据迁移...`)
+        logger.info(`🔄 New version detected ${currentVersion}, checking data migration...`)
         try {
           if (await redis.needsGlobalStatsMigration()) {
             await redis.migrateGlobalStats()
           }
           await redis.cleanupSystemMetrics() // 清理过期的系统分钟统计
         } catch (err) {
-          logger.error('⚠️ 数据迁移出错，但不影响启动:', err.message)
+          logger.error('⚠️ Data migration error, but startup is not affected:', err.message)
         }
         await redis.setMigratedVersion(currentVersion)
-        logger.success(`✅ 数据迁移完成，版本: ${currentVersion}`)
+        logger.success(`✅ Data migration complete, version: ${currentVersion}`)
       }
 
       // 📅 后台检查月份索引完整性（不阻塞启动）
       redis.ensureMonthlyMonthsIndex().catch((err) => {
-        logger.error('📅 月份索引检查失败:', err.message)
+        logger.error('📅 Month index check failed:', err.message)
       })
 
       // 📊 后台异步迁移 usage 索引（不阻塞启动）
@@ -90,9 +90,9 @@ class Application {
         const accountBalanceService = require('./services/account/accountBalanceService')
         const { registerAllProviders } = require('./services/balanceProviders')
         registerAllProviders(accountBalanceService)
-        logger.info('✅ 账户余额查询服务已初始化')
+        logger.info('✅ Account balance query service initialized')
       } catch (error) {
-        logger.warn('⚠️ 账户余额查询服务初始化失败:', error.message)
+        logger.warn('⚠️ Account balance query service failed to initialize:', error.message)
       }
 
       // 💰 初始化价格服务
@@ -224,9 +224,9 @@ class Application {
         try {
           const { debugInterceptor } = require('./middleware/debugInterceptor')
           this.app.use(debugInterceptor)
-          logger.info('🐛 HTTP调试拦截器已启用 - 日志输出到 logs/http-debug-*.log')
+          logger.info('🐛 HTTP debug interceptor enabled - logging to logs/http-debug-*.log')
         } catch (error) {
-          logger.warn('⚠️ 无法加载HTTP调试拦截器:', error.message)
+          logger.warn('⚠️ Unable to load HTTP debug interceptor:', error.message)
         }
       }
 
@@ -746,21 +746,21 @@ class Application {
               local key = KEYS[1]
               local now = tonumber(ARGV[1])
 
-              -- 先检查键类型，只对 Sorted Set 执行清理
+              -- check key type first, only clean up Sorted Sets
               local keyType = redis.call('TYPE', key)
               if keyType.ok ~= 'zset' then
-                -- 非 ZSET 类型的遗留键，直接删除
+                -- legacy non-ZSET key, delete directly
                 redis.call('DEL', key)
                 return -1
               end
 
-              -- 清理过期项
+              -- clean up expired entries
               redis.call('ZREMRANGEBYSCORE', key, '-inf', now)
 
-              -- 获取剩余计数
+              -- get remaining count
               local count = redis.call('ZCARD', key)
 
-              -- 如果计数为0，删除键
+              -- if count is 0, delete key
               if count <= 0 then
                 redis.call('DEL', key)
                 return 1

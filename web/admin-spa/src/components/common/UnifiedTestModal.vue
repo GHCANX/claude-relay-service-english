@@ -74,7 +74,7 @@
           <div class="mb-4 space-y-2">
             <!-- [account] 平台类型 -->
             <div v-if="mode === 'account'" class="flex items-center justify-between text-sm">
-              <span class="text-gray-500 dark:text-gray-400">平台类型</span>
+              <span class="text-gray-500 dark:text-gray-400">Platform type</span>
               <span
                 :class="[
                   'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium',
@@ -90,7 +90,7 @@
               v-if="mode === 'account' && account?.platform === 'bedrock'"
               class="flex items-center justify-between text-sm"
             >
-              <span class="text-gray-500 dark:text-gray-400">账号类型</span>
+              <span class="text-gray-500 dark:text-gray-400">Account type</span>
               <span
                 :class="[
                   'inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium',
@@ -103,7 +103,7 @@
             </div>
             <!-- [apikey] 测试端点 -->
             <div v-if="mode === 'apikey'" class="flex items-center justify-between text-sm">
-              <span class="text-gray-500 dark:text-gray-400">测试端点</span>
+              <span class="text-gray-500 dark:text-gray-400">Test endpoint</span>
               <span
                 class="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-500/20 dark:text-blue-300"
               >
@@ -114,7 +114,7 @@
             <!-- 测试模型（两种模式都有） -->
             <div class="text-sm">
               <div class="mb-1 flex items-center justify-between">
-                <span class="text-gray-500 dark:text-gray-400">测试模型</span>
+                <span class="text-gray-500 dark:text-gray-400">Test model</span>
                 <ModelSelector
                   v-model="selectedModel"
                   :disabled="state.testStatus.value === 'testing'"
@@ -128,7 +128,7 @@
             <!-- [apikey] 最大输出 Token -->
             <div v-if="mode === 'apikey'" class="text-sm">
               <div class="mb-1 flex items-center justify-between">
-                <span class="text-gray-500 dark:text-gray-400">最大输出 Token</span>
+                <span class="text-gray-500 dark:text-gray-400">Max output tokens</span>
                 <select
                   v-model="maxTokens"
                   class="rounded-lg border border-gray-200 bg-white px-2 py-1 text-sm text-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-300"
@@ -141,7 +141,7 @@
             </div>
             <!-- [apikey] 测试服务 -->
             <div v-if="mode === 'apikey'" class="flex items-center justify-between text-sm">
-              <span class="text-gray-500 dark:text-gray-400">测试服务</span>
+              <span class="text-gray-500 dark:text-gray-400">Test service</span>
               <span class="font-medium text-gray-700 dark:text-gray-300">
                 {{ apikeyServiceConfig.name }}
               </span>
@@ -151,12 +151,12 @@
           <!-- [apikey] 提示词输入 -->
           <div v-if="mode === 'apikey'" class="mb-4">
             <label class="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-              提示词
+              Prompt
             </label>
             <textarea
               v-model="testPrompt"
               class="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200"
-              placeholder="输入测试提示词..."
+              placeholder="Enter a test prompt..."
               rows="2"
             />
           </div>
@@ -194,12 +194,12 @@
             <div
               class="flex items-center justify-between border-b border-gray-200 bg-gray-100 px-3 py-2 dark:border-gray-700 dark:bg-gray-800"
             >
-              <span class="text-xs font-medium text-gray-600 dark:text-gray-400">AI 响应</span>
+              <span class="text-xs font-medium text-gray-600 dark:text-gray-400">AI response</span>
               <span
                 v-if="state.responseText.value"
                 class="text-xs text-gray-500 dark:text-gray-500"
               >
-                {{ state.responseText.value.length }} 字符
+                {{ state.responseText.value.length }} characters
               </span>
             </div>
             <div class="max-h-40 overflow-y-auto p-3">
@@ -218,7 +218,7 @@
                 class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400"
               >
                 <i class="fas fa-circle-notch fa-spin" />
-                等待响应中...
+                Waiting for response...
               </p>
               <p
                 v-else-if="state.testStatus.value === 'error' && state.errorMessage.value"
@@ -235,7 +235,7 @@
             class="mb-4 flex items-center justify-center gap-2 text-xs text-gray-500 dark:text-gray-400"
           >
             <i class="fas fa-clock" />
-            <span>耗时 {{ (state.testDuration.value / 1000).toFixed(2) }} 秒</span>
+            <span>Duration {{ (state.testDuration.value / 1000).toFixed(2) }} seconds</span>
           </div>
         </div>
 
@@ -248,7 +248,7 @@
             :disabled="state.testStatus.value === 'testing'"
             @click="handleClose"
           >
-            关闭
+            Close
           </button>
           <button
             :class="[
@@ -268,10 +268,10 @@
             />
             {{
               state.testStatus.value === 'testing'
-                ? '测试中...'
+                ? 'Testing...'
                 : state.testStatus.value === 'idle'
-                  ? '开始测试'
-                  : '重新测试'
+                  ? 'Start test'
+                  : 'Retest'
             }}
           </button>
         </div>
@@ -464,7 +464,7 @@ const platformConfigs = {
 const platformConfig = computed(
   () =>
     platformConfigs[props.account?.platform] || {
-      label: '未知',
+      label: 'Unknown',
       icon: 'fas fa-question',
       badge: 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
     }
@@ -495,11 +495,11 @@ const credentialTypeBadgeClass = computed(() => {
 
 // ========== 通用计算属性 ==========
 const modalTitle = computed(() =>
-  props.mode === 'account' ? '账户连通性测试' : 'API Key 端点测试'
+  props.mode === 'account' ? 'Account connectivity test' : 'API Key endpoint test'
 )
 const modalSubtitle = computed(() => {
-  if (props.mode === 'account') return props.account?.name || '未知账户'
-  return props.apiKeyName || '当前 API Key'
+  if (props.mode === 'account') return props.account?.name || 'Unknown account'
+  return props.apiKeyName || 'Current API Key'
 })
 
 const headerIconBgClass = computed(() => {
@@ -514,12 +514,14 @@ const statusDescription = computed(() => {
   const apiName = props.mode === 'account' ? platformLabel.value : apikeyServiceConfig.value.name
   if (s === 'idle')
     return props.mode === 'account'
-      ? '点击下方按钮开始测试账户连通性'
-      : '点击下方按钮开始测试 API Key 连通性'
-  if (s === 'testing') return '正在发送测试请求并等待响应'
+      ? 'Click the button below to test account connectivity'
+      : 'Click the button below to test API Key connectivity'
+  if (s === 'testing') return 'Sending test request and waiting for response'
   if (s === 'success')
-    return props.mode === 'account' ? `账户可以正常访问 ${apiName}` : 'API Key 可以正常访问服务'
-  if (s === 'error') return state.errorMessage.value || `无法连接到 ${apiName}`
+    return props.mode === 'account'
+      ? `Account can be accessed normally ${apiName}`
+      : 'API Key can access the service normally'
+  if (s === 'error') return state.errorMessage.value || `Unable to connect to ${apiName}`
   return ''
 })
 

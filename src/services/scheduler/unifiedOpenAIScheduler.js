@@ -76,7 +76,9 @@ class UnifiedOpenAIScheduler {
       } else {
         account.schedulable = 'true'
       }
-      logger.info(`✅ OpenAI账号 ${account.name || accountId} 已解除限流，恢复调度权限`)
+      logger.info(
+        `✅ OpenAI account ${account.name || accountId} Rate limit lifted, scheduling restored`
+      )
     }
 
     if (hasRateLimitFlag) {
@@ -375,9 +377,11 @@ class UnifiedOpenAIScheduler {
 
         if (!readiness.canUse) {
           if (readiness.reason === 'rate_limited') {
-            logger.debug(`⏭️ 跳过 OpenAI 账号 ${account.name} - 仍处于限流状态`)
+            logger.debug(`⏭️ Skipping OpenAI account ${account.name} - still rate limited`)
           } else {
-            logger.debug(`⏭️ 跳过 OpenAI 账号 ${account.name} - 已被管理员禁用调度`)
+            logger.debug(
+              `⏭️ Skipping OpenAI account ${account.name} - scheduling disabled by administrator`
+            )
           }
           continue
         }
@@ -467,7 +471,7 @@ class UnifiedOpenAIScheduler {
             })
             isRateLimitCleared = true
             logger.info(
-              `✅ OpenAI-Responses账号 ${account.name} 清除历史遗留限流状态（status=rateLimited 但无 rateLimitStatus）`
+              `✅ OpenAI-Responses account ${account.name} Clear legacy rate-limit status (status=rateLimited but no rateLimitStatus)`
             )
           }
 
@@ -479,7 +483,9 @@ class UnifiedOpenAIScheduler {
           if (!schedulable) {
             account.schedulable = 'true'
             account.status = 'active'
-            logger.info(`✅ OpenAI-Responses账号 ${account.name} 已解除限流，恢复调度权限`)
+            logger.info(
+              `✅ OpenAI-Responses account ${account.name} Rate limit lifted, scheduling restored`
+            )
           }
         }
 
@@ -718,7 +724,7 @@ class UnifiedOpenAIScheduler {
     accountId,
     accountType,
     sessionHash = null,
-    reason = 'OpenAI账号认证失败（401错误）'
+    reason = 'OpenAI account authentication failed (401 error)'
   ) {
     try {
       if (accountType === 'openai') {

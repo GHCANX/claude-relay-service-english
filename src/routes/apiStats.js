@@ -133,7 +133,7 @@ router.post('/api/user-stats', async (req, res) => {
         const keyName = keyData.name || 'Unknown'
         return res.status(403).json({
           error: 'API key is disabled',
-          message: `API Key "${keyName}" 已被禁用`,
+          message: `API Key "${keyName}" has been disabled`,
           keyName
         })
       }
@@ -143,7 +143,7 @@ router.post('/api/user-stats', async (req, res) => {
         const keyName = keyData.name || 'Unknown'
         return res.status(403).json({
           error: 'API key has expired',
-          message: `API Key "${keyName}" 已过期`,
+          message: `API Key "${keyName}" Expired`,
           keyName
         })
       }
@@ -255,7 +255,7 @@ router.post('/api/user-stats', async (req, res) => {
       if (allTimeCost > 0) {
         totalCost = allTimeCost
         formattedCost = CostCalculator.formatCost(allTimeCost)
-        logger.debug(`📊 使用 allTimeCost 计算用户统计: ${allTimeCost}`)
+        logger.debug(`📊 Computing user stats with allTimeCost: ${allTimeCost}`)
       } else {
         // Fallback: 如果 allTimeCost 为空（旧键），尝试月度键
         const allModelResults = await redis.scanAndGetAllChunked(`usage:${keyId}:model:monthly:*:*`)
@@ -1351,7 +1351,7 @@ router.post('/api/user-model-stats', async (req, res) => {
         const keyName = keyData.name || 'Unknown'
         return res.status(403).json({
           error: 'API key is disabled',
-          message: `API Key "${keyName}" 已被禁用`,
+          message: `API Key "${keyName}" has been disabled`,
           keyName
         })
       }
@@ -1541,7 +1541,7 @@ router.post('/api/redeem-card', async (req, res) => {
       logger.security(`🔒 Card redemption locked for IP: ${clientIP}`)
       return res.status(403).json({
         success: false,
-        error: '失败次数过多，请1小时后再试'
+        error: 'Too many failed attempts, please try again in 1 hour'
       })
     }
 
@@ -1553,14 +1553,14 @@ router.post('/api/redeem-card', async (req, res) => {
       logger.security(`🚨 Card redemption rate limit for IP: ${clientIP}`)
       return res.status(429).json({
         success: false,
-        error: '请求过于频繁，请稍后再试'
+        error: 'Too many requests, please try again later'
       })
     }
 
     if (!apiId || !code) {
       return res.status(400).json({
         success: false,
-        error: '请输入卡号'
+        error: 'Enter card number'
       })
     }
 
@@ -1571,7 +1571,7 @@ router.post('/api/redeem-card', async (req, res) => {
     ) {
       return res.status(400).json({
         success: false,
-        error: 'API ID 格式无效'
+        error: 'Invalid API ID format'
       })
     }
 
@@ -1580,14 +1580,14 @@ router.post('/api/redeem-card', async (req, res) => {
     if (!keyData || Object.keys(keyData).length === 0) {
       return res.status(404).json({
         success: false,
-        error: 'API Key 不存在'
+        error: 'API Key not found'
       })
     }
 
     if (keyData.isActive !== 'true') {
       return res.status(403).json({
         success: false,
-        error: 'API Key 已禁用'
+        error: 'API Key disabled'
       })
     }
 
@@ -1630,7 +1630,7 @@ router.get('/api/redemption-history', async (req, res) => {
     if (!apiId) {
       return res.status(400).json({
         success: false,
-        error: '缺少 API ID'
+        error: 'Missing API ID'
       })
     }
 
@@ -1641,7 +1641,7 @@ router.get('/api/redemption-history', async (req, res) => {
     ) {
       return res.status(400).json({
         success: false,
-        error: 'API ID 格式无效'
+        error: 'Invalid API ID format'
       })
     }
 
@@ -1650,7 +1650,7 @@ router.get('/api/redemption-history', async (req, res) => {
     if (!keyData || Object.keys(keyData).length === 0) {
       return res.status(404).json({
         success: false,
-        error: 'API Key 不存在'
+        error: 'API Key not found'
       })
     }
 

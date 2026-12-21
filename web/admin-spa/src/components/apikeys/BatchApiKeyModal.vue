@@ -12,13 +12,15 @@
               <i class="fas fa-layer-group text-lg text-white" />
             </div>
             <div>
-              <h3 class="text-xl font-bold text-gray-900">批量创建成功</h3>
-              <p class="text-sm text-gray-600">成功创建 {{ apiKeys.length }} 个 API Key</p>
+              <h3 class="text-xl font-bold text-gray-900">Batch created successfully</h3>
+              <p class="text-sm text-gray-600">
+                Created successfully {{ apiKeys.length }} API Keys
+              </p>
             </div>
           </div>
           <button
             class="text-gray-400 transition-colors hover:text-gray-600"
-            title="直接关闭（不推荐）"
+            title="Close directly (not recommended)"
             @click="handleDirectClose"
           >
             <i class="fas fa-times text-xl" />
@@ -34,10 +36,10 @@
               <i class="fas fa-exclamation-triangle text-sm text-white" />
             </div>
             <div class="ml-3">
-              <h5 class="mb-1 font-semibold text-amber-900">重要提醒</h5>
+              <h5 class="mb-1 font-semibold text-amber-900">Important reminder</h5>
               <p class="text-sm text-amber-800">
-                这是您唯一能看到所有 API Key 的机会。关闭此窗口后，系统将不再显示完整的 API
-                Key。请立即下载并妥善保存。
+                This is your only chance to see all the API Keys. After closing this window, the
+                system will no longer show the full API Key. Download it now and keep it safe.
               </p>
             </div>
           </div>
@@ -50,7 +52,7 @@
           >
             <div class="flex items-center justify-between">
               <div>
-                <p class="text-xs font-medium text-blue-600">创建数量</p>
+                <p class="text-xs font-medium text-blue-600">Quantity</p>
                 <p class="mt-1 text-2xl font-bold text-blue-900">
                   {{ apiKeys.length }}
                 </p>
@@ -68,7 +70,7 @@
           >
             <div class="flex items-center justify-between">
               <div>
-                <p class="text-xs font-medium text-green-600">基础名称</p>
+                <p class="text-xs font-medium text-green-600">Base name</p>
                 <p class="mt-1 truncate text-lg font-bold text-green-900">
                   {{ baseName }}
                 </p>
@@ -86,7 +88,7 @@
           >
             <div class="flex items-center justify-between">
               <div>
-                <p class="text-xs font-medium text-purple-600">权限范围</p>
+                <p class="text-xs font-medium text-purple-600">Permission scope</p>
                 <p class="mt-1 text-lg font-bold text-purple-900">
                   {{ getPermissionText() }}
                 </p>
@@ -104,7 +106,7 @@
           >
             <div class="flex items-center justify-between">
               <div>
-                <p class="text-xs font-medium text-orange-600">过期时间</p>
+                <p class="text-xs font-medium text-orange-600">Expiry time</p>
                 <p class="mt-1 text-lg font-bold text-orange-900">
                   {{ getExpiryText() }}
                 </p>
@@ -121,7 +123,7 @@
         <!-- API Keys 预览 -->
         <div class="mb-6">
           <div class="mb-3 flex items-center justify-between">
-            <label class="text-sm font-semibold text-gray-700">API Keys 预览</label>
+            <label class="text-sm font-semibold text-gray-700">API Keys preview</label>
             <div class="flex items-center gap-2">
               <button
                 class="flex items-center gap-1 text-xs text-blue-600 hover:text-blue-800"
@@ -129,9 +131,9 @@
                 @click="togglePreview"
               >
                 <i :class="['fas', showPreview ? 'fa-eye-slash' : 'fa-eye']" />
-                {{ showPreview ? '隐藏' : '显示' }}预览
+                {{ showPreview ? 'Hide' : 'Show' }} Preview
               </button>
-              <span class="text-xs text-gray-500">（最多显示前10个）</span>
+              <span class="text-xs text-gray-500">(showing at most the top 10)</span>
             </div>
           </div>
 
@@ -150,13 +152,13 @@
             @click="downloadApiKeys"
           >
             <i class="fas fa-download" />
-            下载所有 API Keys
+            Download all API Keys
           </button>
           <button
             class="rounded-xl border border-gray-300 bg-gray-200 px-6 py-3 font-semibold text-gray-800 transition-colors hover:bg-gray-300"
             @click="handleClose"
           >
-            我已保存
+            I have saved it
           </button>
         </div>
 
@@ -165,8 +167,8 @@
           <p class="flex items-start text-xs text-blue-700">
             <i class="fas fa-info-circle mr-2 mt-0.5 flex-shrink-0" />
             <span>
-              下载的文件格式为文本文件（.txt），每行包含一个 API Key。
-              请将文件保存在安全的位置，避免泄露。
+              The downloaded file is a text file (.txt) with one API Key per line. Save the file in
+              a secure location to avoid leaks.
             </span>
           </p>
         </div>
@@ -209,16 +211,16 @@ const confirmModalConfig = ref({
   title: '',
   message: '',
   type: 'primary',
-  confirmText: '确认',
-  cancelText: '取消'
+  confirmText: 'Confirm',
+  cancelText: 'Cancel'
 })
 const confirmResolve = ref(null)
 
 const showConfirm = (
   title,
   message,
-  confirmText = '确认',
-  cancelText = '取消',
+  confirmText = 'Confirm',
+  cancelText = 'Cancel',
   type = 'primary'
 ) => {
   return new Promise((resolve) => {
@@ -249,30 +251,30 @@ const baseName = computed(() => {
 
 // 获取权限文本
 const getPermissionText = () => {
-  if (props.apiKeys.length === 0) return '未知'
+  if (props.apiKeys.length === 0) return 'Unknown'
   const permissions = props.apiKeys[0].permissions
   const permissionMap = {
-    all: '全部服务',
-    claude: '仅 Claude',
-    gemini: '仅 Gemini'
+    all: 'All services',
+    claude: 'Claude only',
+    gemini: 'Gemini only'
   }
   return permissionMap[permissions] || permissions
 }
 
 // 获取过期时间文本
 const getExpiryText = () => {
-  if (props.apiKeys.length === 0) return '未知'
+  if (props.apiKeys.length === 0) return 'Unknown'
   const expiresAt = props.apiKeys[0].expiresAt
-  if (!expiresAt) return '永不过期'
+  if (!expiresAt) return 'Never expires'
 
   const expiryDate = new Date(expiresAt)
   const now = new Date()
   const diffDays = Math.ceil((expiryDate - now) / (1000 * 60 * 60 * 24))
 
-  if (diffDays <= 7) return `${diffDays}天`
-  if (diffDays <= 30) return `${Math.ceil(diffDays / 7)}周`
-  if (diffDays <= 365) return `${Math.ceil(diffDays / 30)}个月`
-  return `${Math.ceil(diffDays / 365)}年`
+  if (diffDays <= 7) return `${diffDays} days`
+  if (diffDays <= 30) return `${Math.ceil(diffDays / 7)} Week`
+  if (diffDays <= 365) return `${Math.ceil(diffDays / 30)} months`
+  return `${Math.ceil(diffDays / 365)} years`
 }
 
 // 切换预览显示
@@ -288,7 +290,7 @@ const getPreviewText = () => {
   })
 
   if (props.apiKeys.length > 10) {
-    lines.push(`... 还有 ${props.apiKeys.length - 10} 个 API Key`)
+    lines.push(`... and ${props.apiKeys.length - 10} API Keys`)
   }
 
   return lines.join('\n')
@@ -323,16 +325,16 @@ const downloadApiKeys = () => {
   // 释放 URL 对象
   URL.revokeObjectURL(url)
 
-  showToast('API Keys 文件已下载', 'success')
+  showToast('API Keys file downloaded', 'success')
 }
 
 // 关闭弹窗（带确认）
 const handleClose = async () => {
   const confirmed = await showConfirm(
-    '关闭提醒',
-    '关闭后将无法再次查看这些 API Key，请确保已经下载并妥善保存。\n\n确定要关闭吗？',
-    '确定关闭',
-    '返回下载',
+    'Close reminder',
+    'After closing you will not be able to view these API Keys again, make sure you have downloaded and saved them.\n\n Are you sure you want to close?',
+    'Close',
+    'Back to download',
     'warning'
   )
   if (confirmed) {
@@ -343,10 +345,10 @@ const handleClose = async () => {
 // 直接关闭（不带确认）
 const handleDirectClose = async () => {
   const confirmed = await showConfirm(
-    '确定要关闭吗？',
-    '您还没有下载 API Keys，关闭后将无法再次查看。\n\n强烈建议您先下载保存。',
-    '仍然关闭',
-    '返回下载',
+    'Are you sure you want to close?',
+    'You have not downloaded the API Keys yet; you will not be able to view them again after closing.\n\n Downloading and saving it first is strongly recommended.',
+    'Close anyway',
+    'Back to download',
     'warning'
   )
   if (confirmed) {

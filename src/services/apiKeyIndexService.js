@@ -49,20 +49,20 @@ class ApiKeyIndexService {
 
       // 始终检查并回填 hash_map（幂等操作，确保升级兼容）
       this.rebuildHashMap().catch((err) => {
-        logger.error('❌ API Key hash_map 回填失败:', err)
+        logger.error('❌ API Key hash_map backfill failed:', err)
       })
 
       if (parseInt(version) >= this.CURRENT_VERSION) {
-        logger.info('✅ API Key 索引已是最新版本')
+        logger.info('✅ API Key index is already up to date')
         return
       }
 
       // 后台异步重建，不阻塞启动
       this.rebuildIndexes().catch((err) => {
-        logger.error('❌ API Key 索引重建失败:', err)
+        logger.error('❌ API Key index rebuild failed:', err)
       })
     } catch (error) {
-      logger.error('❌ 检查 API Key 索引版本失败:', error)
+      logger.error('❌ Failed to check API Key index version:', error)
     }
   }
 
@@ -115,10 +115,10 @@ class ApiKeyIndexService {
       }
 
       if (rebuilt > 0) {
-        logger.info(`🔧 回填了 ${rebuilt} 个 API Key 到 hash_map`)
+        logger.info(`🔧 Backfilled ${rebuilt} API Keys to hash_map`)
       }
     } catch (error) {
-      logger.error('❌ 回填 hash_map 失败:', error)
+      logger.error('❌ Failed to backfill hash_map:', error)
       throw error
     }
   }
@@ -145,7 +145,7 @@ class ApiKeyIndexService {
    */
   async rebuildIndexes() {
     if (this.isBuilding) {
-      logger.warn('⚠️ API Key 索引正在重建中，跳过')
+      logger.warn('⚠️ API Key index is being rebuilt, skipping')
       return
     }
 
@@ -154,7 +154,7 @@ class ApiKeyIndexService {
 
     try {
       const client = this.redis.getClientSafe()
-      logger.info('🔨 开始重建 API Key 索引...')
+      logger.info('🔨 Starting API Key index rebuild...')
 
       // 0. 先删除版本号，让 _checkIndexReady 返回 false，查询回退到 SCAN
       await client.del(this.INDEX_VERSION_KEY)
@@ -178,7 +178,7 @@ class ApiKeyIndexService {
       const keyIds = await this.redis.scanApiKeyIds()
       this.buildProgress = { current: 0, total: keyIds.length }
 
-      logger.info(`📊 发现 ${keyIds.length} 个 API Key，开始建立索引...`)
+      logger.info(`📊 Found ${keyIds.length} API Keys, starting to build index...`)
 
       // 3. 批量处理（每批 500 个）
       const BATCH_SIZE = 500
@@ -240,9 +240,11 @@ class ApiKeyIndexService {
       await client.set(this.INDEX_VERSION_KEY, this.CURRENT_VERSION)
 
       const duration = ((Date.now() - startTime) / 1000).toFixed(2)
-      logger.success(`✅ API Key 索引重建完成，共 ${keyIds.length} 条，耗时 ${duration}s`)
+      logger.success(
+        `✅ API Key index rebuild complete, total ${keyIds.length} items, took ${duration}s`
+      )
     } catch (error) {
-      logger.error('❌ API Key 索引重建失败:', error)
+      logger.error('❌ API Key index rebuild failed:', error)
       throw error
     } finally {
       this.isBuilding = false
@@ -295,7 +297,7 @@ class ApiKeyIndexService {
 
       await pipeline.exec()
     } catch (error) {
-      logger.error(`❌ 添加 API Key ${apiKey.id} 到索引失败:`, error)
+      logger.error(`❌ Add API Key ${apiKey.id} to index failed:`, error)
     }
   }
 
@@ -376,7 +378,7 @@ class ApiKeyIndexService {
         }
       }
     } catch (error) {
-      logger.error(`❌ 更新 API Key ${keyId} 索引失败:`, error)
+      logger.error(`❌ Update API Key ${keyId} index failed:`, error)
     }
   }
 
@@ -421,7 +423,7 @@ class ApiKeyIndexService {
         }
       }
     } catch (error) {
-      logger.error(`❌ 从索引移除 API Key ${keyId} 失败:`, error)
+      logger.error(`❌ Remove API Key from index ${keyId} Failed:`, error)
     }
   }
 
@@ -617,7 +619,7 @@ class ApiKeyIndexService {
       const timestamp = lastUsedAt ? new Date(lastUsedAt).getTime() : Date.now()
       await client.zadd(this.INDEX_KEYS.LAST_USED_AT, timestamp, keyId)
     } catch (error) {
-      logger.error(`❌ 更新 API Key ${keyId} lastUsedAt 索引失败:`, error)
+      logger.error(`❌ Update API Key ${keyId} lastUsedAt index failed:`, error)
     }
   }
 

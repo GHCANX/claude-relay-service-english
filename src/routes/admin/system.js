@@ -357,6 +357,67 @@ router.put('/oem-settings', authenticateAdmin, async (req, res) => {
   }
 })
 
+// ==================== UI visibility settings ====================
+
+const UI_VISIBILITY_KEY = 'ui:visibility'
+const UI_VISIBILITY_GROUPS = ['tabs', 'dashboard', 'accountColumns']
+const UI_VISIBILITY_ID = /^[A-Za-z0-9_-]{1,64}$/
+
+const normalizeUiVisibility = (input) => {
+  const hidden = {}
+  for (const group of UI_VISIBILITY_GROUPS) {
+    const list = Array.isArray(input?.[group]) ? input[group] : []
+    hidden[group] = [
+      ...new Set(list.filter((id) => typeof id === 'string' && UI_VISIBILITY_ID.test(id)))
+    ].slice(0, 100)
+  }
+  // The settings tab can never be hidden, otherwise the setting could not be undone
+  hidden.tabs = hidden.tabs.filter((id) => id !== 'settings')
+  return hidden
+}
+
+// Get the list of hidden admin UI elements
+router.get('/ui-visibility', authenticateAdmin, async (req, res) => {
+  try {
+    const raw = await redis.getClient().get(UI_VISIBILITY_KEY)
+    let stored = {}
+    if (raw) {
+      try {
+        stored = JSON.parse(raw)
+      } catch (err) {
+        logger.warn('⚠️ Failed to parse UI visibility settings, using defaults:', err.message)
+      }
+    }
+    return res.json({
+      success: true,
+      data: { hidden: normalizeUiVisibility(stored.hidden), updatedAt: stored.updatedAt || null }
+    })
+  } catch (error) {
+    logger.error('❌ Failed to get UI visibility settings:', error)
+    return res
+      .status(500)
+      .json({ error: 'Failed to get UI visibility settings', message: error.message })
+  }
+})
+
+// Update the list of hidden admin UI elements
+router.put('/ui-visibility', authenticateAdmin, async (req, res) => {
+  try {
+    const settings = {
+      hidden: normalizeUiVisibility(req.body?.hidden),
+      updatedAt: new Date().toISOString()
+    }
+    await redis.getClient().set(UI_VISIBILITY_KEY, JSON.stringify(settings))
+    logger.info('✅ UI visibility settings updated')
+    return res.json({ success: true, data: settings })
+  } catch (error) {
+    logger.error('❌ Failed to update UI visibility settings:', error)
+    return res
+      .status(500)
+      .json({ error: 'Failed to update UI visibility settings', message: error.message })
+  }
+})
+
 // ==================== Claude Code 版本管理 ====================
 
 router.get('/claude-code-version', authenticateAdmin, async (req, res) => {

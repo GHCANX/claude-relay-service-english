@@ -52,7 +52,7 @@ router.post('/request-details/body-preview-purge', authenticateAdmin, async (_re
     const data = await requestDetailService.purgeRequestBodySnapshots()
     return res.json({
       success: true,
-      message: '清理完毕',
+      message: 'Cleanup finished',
       data
     })
   } catch (error) {

@@ -6,7 +6,7 @@
       >
         <span class="flex items-center">
           <i class="fas fa-robot mr-2 text-sm text-indigo-500 md:mr-3 md:text-base" />
-          模型使用统计
+          Model usage stats
         </span>
         <span class="text-xs font-normal text-gray-600 dark:text-gray-400 sm:ml-2 md:text-sm"
           >({{ periodLabel }})</span
@@ -19,7 +19,9 @@
       <i
         class="fas fa-spinner loading-spinner mb-2 text-xl text-gray-600 dark:text-gray-400 md:text-2xl"
       />
-      <p class="text-sm text-gray-600 dark:text-gray-400 md:text-base">加载模型统计数据中...</p>
+      <p class="text-sm text-gray-600 dark:text-gray-400 md:text-base">
+        Loading model stats data...
+      </p>
     </div>
 
     <!-- 模型统计数据 -->
@@ -29,31 +31,31 @@
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
             <h4
               class="cursor-pointer text-sm font-bold text-gray-900 hover:text-indigo-600 dark:text-gray-100 dark:hover:text-indigo-400"
-              title="点击复制"
+              title="Click to copy"
               @click="copyModelName(model.model)"
             >
               {{ model.model }}
               <i class="fas fa-copy ml-1 text-xs text-gray-400" />
             </h4>
             <div class="flex flex-wrap gap-x-2 text-xs text-gray-500 dark:text-gray-400">
-              <span>{{ model.requests }}次</span>
-              <span>输入:{{ formatNumber(model.inputTokens) }}</span>
-              <span>输出:{{ formatNumber(model.outputTokens) }}</span>
+              <span>{{ model.requests }} times</span>
+              <span>Input: {{ formatNumber(model.inputTokens) }}</span>
+              <span>Output: {{ formatNumber(model.outputTokens) }}</span>
               <span v-if="model.cacheCreateTokens"
-                >缓存创建:{{ formatNumber(model.cacheCreateTokens) }}</span
+                >Cache create: {{ formatNumber(model.cacheCreateTokens) }}</span
               >
               <span v-if="model.cacheReadTokens"
-                >缓存读取:{{ formatNumber(model.cacheReadTokens) }}</span
+                >Cache read: {{ formatNumber(model.cacheReadTokens) }}</span
               >
             </div>
           </div>
           <div class="flex-shrink-0 text-xs sm:text-sm">
-            <span class="text-gray-500">官方API</span>
+            <span class="text-gray-500">Official API</span>
             <span class="ml-1 font-semibold text-green-600">
               {{ model.formatted?.total || '$0.00' }}
             </span>
             <template v-if="serviceRates?.rates">
-              <span class="ml-2 text-gray-500">计费</span>
+              <span class="ml-2 text-gray-500">Billing</span>
               <span class="ml-1 font-semibold text-amber-600 dark:text-amber-400">
                 {{ calculateCcCost(model) }}
               </span>
@@ -66,7 +68,7 @@
     <!-- 无模型数据 -->
     <div v-else class="py-6 text-center text-gray-500 dark:text-gray-400 md:py-8">
       <i class="fas fa-chart-pie mb-3 text-2xl md:text-3xl" />
-      <p class="text-sm md:text-base">暂无{{ periodLabel }}模型使用数据</p>
+      <p class="text-sm md:text-base">None {{ periodLabel }} Model usage data</p>
     </div>
   </div>
 </template>
@@ -100,14 +102,14 @@ const stats = computed(() => {
 const loading = computed(() => modelStatsLoading.value)
 
 const periodLabel = computed(() => {
-  if (props.period === 'daily') return '今日'
-  if (props.period === 'monthly') return '本月'
-  if (props.period === 'alltime') return '所有时间'
+  if (props.period === 'daily') return 'Today'
+  if (props.period === 'monthly') return 'This month'
+  if (props.period === 'alltime') return 'All time'
   return ''
 })
 
 // 复制模型名称
-const copyModelName = (name) => copyText(name, '模型名称已复制')
+const copyModelName = (name) => copyText(name, 'Model name copied')
 
 // 根据模型名称判断服务类型
 const getServiceFromModel = (model) => {

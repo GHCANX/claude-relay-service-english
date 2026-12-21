@@ -101,8 +101,8 @@ function buildGeminiApiUrl(baseUrl, model, action, apiKey, options = {}) {
     const afterModel = normalizedBaseUrl.split('{model}')[1] || ''
     if (!afterModel.startsWith(':')) {
       const err = new Error(
-        `Gemini baseUrl 模板配置错误: 包含 {model} 但缺少 :{action} 或固定 action。` +
-          `当前: ${baseUrl}，示例: https://proxy.com/v1beta/models/{model}:{action}`
+        `Gemini baseUrl template misconfigured: contains {model} but missing: {action} or a fixed action.` +
+          `Current: ${baseUrl}, example: https://proxy.com/v1beta/models/{model}:{action}`
       )
       err.statusCode = 400
       throw err
@@ -125,7 +125,7 @@ function buildGeminiApiUrl(baseUrl, model, action, apiKey, options = {}) {
       // 如果 {model} 在 query 里（path 未变），path 可能缺少 /models
       if (cleanPath === pathPart.replace(/\/+$/, '') && !cleanPath.endsWith('/models')) {
         logger.warn(
-          'Gemini 模板 {model} 在 query 中，listModels 路径可能不正确，自动追加 /v1beta/models',
+          'Gemini template {model} listModels path in query may be incorrect, appending /v1beta/models automatically',
           { baseUrl }
         )
         cleanPath += '/v1beta/models'
@@ -185,7 +185,7 @@ function ensureGeminiPermission(req, res) {
   }
 
   logger.security(
-    `🚫 API Key ${apiKeyData.id || 'unknown'} 缺少 Gemini 权限，拒绝访问 ${req.originalUrl}`
+    `🚫 API Key ${apiKeyData.id || 'unknown'} Missing Gemini permission, access denied ${req.originalUrl}`
   )
 
   res.status(403).json({
@@ -299,7 +299,7 @@ async function readStreamToString(stream) {
         stream.setEncoding('utf8')
       }
     } catch (error) {
-      logger.warn('设置流编码失败:', error)
+      logger.warn('Failed to set stream encoding:', error)
     }
 
     stream.on('data', (chunk) => {
@@ -338,7 +338,7 @@ async function normalizeAxiosStreamError(error) {
         rawBody = JSON.stringify(responseData)
       }
     } catch (streamError) {
-      logger.warn('读取 Gemini 上游错误流失败:', streamError)
+      logger.warn('Failed to read Gemini upstream error stream:', streamError)
     }
   }
 
@@ -1183,15 +1183,15 @@ async function handleLoadCodeAssist(req, res) {
     // 智能处理项目ID
     const effectiveProjectId = projectId || cloudaicompanionProject || null
 
-    logger.info('📋 loadCodeAssist项目ID处理逻辑', {
+    logger.info('📋 loadCodeAssist project ID handling', {
       accountProjectId: projectId,
       requestProjectId: cloudaicompanionProject,
       effectiveProjectId,
       decision: projectId
-        ? '使用账户配置'
+        ? 'Use account configuration'
         : cloudaicompanionProject
-          ? '使用请求参数'
-          : '不使用项目ID'
+          ? 'Use request parameters'
+          : 'Do not use project ID'
     })
 
     const response = await geminiAccountService.loadCodeAssist(
@@ -1286,15 +1286,15 @@ async function handleOnboardUser(req, res) {
     // 智能处理项目ID
     const effectiveProjectId = projectId || cloudaicompanionProject || null
 
-    logger.info('📋 onboardUser项目ID处理逻辑', {
+    logger.info('📋 onboardUser project ID handling', {
       accountProjectId: projectId,
       requestProjectId: cloudaicompanionProject,
       effectiveProjectId,
       decision: projectId
-        ? '使用账户配置'
+        ? 'Use account configuration'
         : cloudaicompanionProject
-          ? '使用请求参数'
-          : '不使用项目ID'
+          ? 'Use request parameters'
+          : 'Do not use project ID'
     })
 
     // 如果提供了 tierId，直接调用 onboardUser
@@ -1399,11 +1399,15 @@ async function handleRetrieveUserQuota(req, res) {
     // 9. 智能处理项目ID（与其他 v1internal 接口保持一致）
     const effectiveProject = projectId || requestProject || null
 
-    logger.info('📋 retrieveUserQuota项目ID处理逻辑', {
+    logger.info('📋 retrieveUserQuota project ID handling', {
       accountProjectId: projectId,
       requestProject,
       effectiveProject,
-      decision: projectId ? '使用账户配置' : requestProject ? '使用请求参数' : '不使用项目ID'
+      decision: projectId
+        ? 'Use account configuration'
+        : requestProject
+          ? 'Use request parameters'
+          : 'Do not use project ID'
     })
 
     // 10. 构建请求体（注入 effectiveProject）
@@ -1699,15 +1703,15 @@ async function handleGenerateContent(req, res) {
       })
     }
 
-    logger.info('📋 项目ID处理逻辑', {
+    logger.info('📋 Project ID handling', {
       accountProjectId: account.projectId,
       accountTempProjectId: account.tempProjectId,
       effectiveProjectId,
       decision: account.projectId
-        ? '使用账户配置'
+        ? 'Use account configuration'
         : account.tempProjectId
-          ? '使用临时项目ID'
-          : '从loadCodeAssist获取'
+          ? 'Use temporary project ID'
+          : 'Obtained from loadCodeAssist'
     })
 
     const response =
@@ -1953,15 +1957,15 @@ async function handleStreamGenerateContent(req, res) {
       })
     }
 
-    logger.info('📋 流式请求项目ID处理逻辑', {
+    logger.info('📋 Streaming request project ID handling', {
       accountProjectId: account.projectId,
       accountTempProjectId: account.tempProjectId,
       effectiveProjectId,
       decision: account.projectId
-        ? '使用账户配置'
+        ? 'Use account configuration'
         : account.tempProjectId
-          ? '使用临时项目ID'
-          : '从loadCodeAssist获取'
+          ? 'Use temporary project ID'
+          : 'Obtained from loadCodeAssist'
     })
 
     const streamResponse =
@@ -2411,15 +2415,15 @@ async function handleStandardGenerateContent(req, res) {
         })
       }
 
-      logger.info('📋 Standard API 项目ID处理逻辑', {
+      logger.info('📋 Standard API project ID handling', {
         accountProjectId: account.projectId,
         tempProjectId: account.tempProjectId,
         effectiveProjectId,
         decision: account.projectId
-          ? '使用账户配置'
+          ? 'Use account configuration'
           : account.tempProjectId
-            ? '使用临时项目ID'
-            : '从loadCodeAssist获取'
+            ? 'Use temporary project ID'
+            : 'Obtained from loadCodeAssist'
       })
 
       const userPromptId = `${crypto.randomUUID()}########0`
@@ -2733,15 +2737,15 @@ async function handleStandardStreamGenerateContent(req, res) {
         })
       }
 
-      logger.info('📋 Standard API 流式项目ID处理逻辑', {
+      logger.info('📋 Standard API streaming project ID handling', {
         accountProjectId: account.projectId,
         tempProjectId: account.tempProjectId,
         effectiveProjectId,
         decision: account.projectId
-          ? '使用账户配置'
+          ? 'Use account configuration'
           : account.tempProjectId
-            ? '使用临时项目ID'
-            : '从loadCodeAssist获取'
+            ? 'Use temporary project ID'
+            : 'Obtained from loadCodeAssist'
       })
 
       const userPromptId = `${crypto.randomUUID()}########0`

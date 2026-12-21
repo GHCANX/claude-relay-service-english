@@ -69,7 +69,7 @@ class DroidRelayService {
       if (lowerModel.includes('haiku')) {
         const mappedModel = 'claude-sonnet-4-20250514'
         if (originalModel !== mappedModel) {
-          logger.info(`🔄 将请求模型从 ${originalModel} 映射为 ${mappedModel}`)
+          logger.info(`🔄 Request model from ${originalModel} maps to ${mappedModel}`)
         }
         normalizedBody.model = mappedModel
       }
@@ -83,7 +83,7 @@ class DroidRelayService {
       if (lowerModel === 'gpt-5') {
         const mappedModel = 'gpt-5-2025-08-07'
         if (originalModel !== mappedModel) {
-          logger.info(`🔄 将请求模型从 ${originalModel} 映射为 ${mappedModel}`)
+          logger.info(`🔄 Request model from ${originalModel} maps to ${mappedModel}`)
         }
         normalizedBody.model = mappedModel
       }
@@ -137,13 +137,15 @@ class DroidRelayService {
   async _selectApiKey(account, endpointType, sessionHash) {
     const entries = await droidAccountService.getDecryptedApiKeyEntries(account.id)
     if (!entries || entries.length === 0) {
-      throw new Error(`Droid account ${account.id} 未配置任何 API Key`)
+      throw new Error(`Droid account ${account.id} No API Keys configured`)
     }
 
     // 过滤掉异常状态的API Key
     const activeEntries = entries.filter((entry) => entry.status !== 'error')
     if (!activeEntries || activeEntries.length === 0) {
-      throw new Error(`Droid account ${account.id} 没有可用的 API Key（所有API Key均已异常）`)
+      throw new Error(
+        `Droid account ${account.id} No available API Key (all API Keys are in an error state)`
+      )
     }
 
     const stickyKey = this._composeApiKeyStickyKey(account.id, endpointType, sessionHash)
@@ -155,7 +157,7 @@ class DroidRelayService {
         if (mappedEntry) {
           await redis.extendSessionAccountMappingTTL(stickyKey)
           await droidAccountService.touchApiKeyUsage(account.id, mappedEntry.id)
-          logger.info(`🔐 使用已绑定的 Droid API Key ${mappedEntry.id}（Account: ${account.id}）`)
+          logger.info(`🔐 Use the bound Droid API Key ${mappedEntry.id} (Account: ${account.id})`)
           return mappedEntry
         }
 
@@ -165,7 +167,7 @@ class DroidRelayService {
 
     const selectedEntry = activeEntries[Math.floor(Math.random() * activeEntries.length)]
     if (!selectedEntry) {
-      throw new Error(`Droid account ${account.id} 没有可用的 API Key`)
+      throw new Error(`Droid account ${account.id} No available API Key`)
     }
 
     if (stickyKey) {
@@ -175,7 +177,7 @@ class DroidRelayService {
     await droidAccountService.touchApiKeyUsage(account.id, selectedEntry.id)
 
     logger.info(
-      `🔐 随机选取 Droid API Key ${selectedEntry.id}（Account: ${account.id}, Active Keys: ${activeEntries.length}/${entries.length}）`
+      `🔐 Randomly pick a Droid API Key ${selectedEntry.id} (Account: ${account.id}, Active Keys: ${activeEntries.length}/${entries.length})`
     )
 
     return selectedEntry
@@ -381,7 +383,7 @@ class DroidRelayService {
             clientApiKeyId
           })
         } catch (handlingError) {
-          logger.error('❌ 处理 Droid 4xx 异常失败:', handlingError)
+          logger.error('❌ Failed to handle Droid 4xx error:', handlingError)
         }
       }
 
@@ -469,10 +471,13 @@ class DroidRelayService {
             responseCompleted || upstreamResponse?.complete || clientResponse.writableEnded
 
           if (isConnectionReset && (upstreamComplete || hasForwardedData)) {
-            logger.debug('🔁 Droid stream连接在响应阶段被重置，视为正常结束:', {
-              message: error?.message,
-              code: error?.code
-            })
+            logger.debug(
+              '🔁 Droid stream connection was reset during the response phase, treating as normal end:',
+              {
+                message: error?.message,
+                code: error?.code
+              }
+            )
             if (!clientResponse.destroyed && !clientResponse.writableEnded) {
               clientResponse.end()
             }
@@ -560,7 +565,7 @@ class DroidRelayService {
                 sessionHash,
                 clientApiKeyId
               }).catch((handlingError) => {
-                logger.error('❌ 处理 Droid 流式4xx 异常失败:', handlingError)
+                logger.error('❌ Failed to handle Droid streaming 4xx error:', handlingError)
               })
             }
             if (!clientResponse.headersSent) {
@@ -1308,7 +1313,7 @@ class DroidRelayService {
     const totalTokens = this._getTotalTokens(usageObject)
 
     if (totalTokens <= 0) {
-      logger.debug('🪙 Droid usage 数据为空，跳过记录')
+      logger.debug('🪙 Droid usage data is empty, skipping record')
       return { realCost: 0, ratedCost: 0 }
     }
 
@@ -1340,7 +1345,7 @@ class DroidRelayService {
           false
         )
       } else {
-        logger.warn('⚠️ 无法记录 Droid usage：缺少 API Key 和账户标识')
+        logger.warn('⚠️ Unable to record Droid usage: missing API Key and account identifier')
         return { realCost: 0, ratedCost: 0 }
       }
 
@@ -1373,7 +1378,7 @@ class DroidRelayService {
 
     const accountId = this._extractAccountId(account)
     if (!accountId) {
-      logger.warn('⚠️ 上游 4xx 处理被跳过：缺少有效的账户信息')
+      logger.warn('⚠️ Upstream 4xx handling skipped: missing valid account info')
       return
     }
 
@@ -1399,7 +1404,7 @@ class DroidRelayService {
           )
         } catch (error) {
           logger.error(
-            `❌ 标记 Droid API Key ${selectedAccountApiKey.id} 异常状态（Account: ${accountId}）失败：`,
+            `❌ Mark Droid API Key ${selectedAccountApiKey.id} abnormal status (Account: ${accountId}) failed:`,
             error
           )
         }
@@ -1408,11 +1413,11 @@ class DroidRelayService {
 
         if (markResult?.marked) {
           logger.warn(
-            `⚠️ 上游返回 ${statusCode}，已标记 Droid API Key ${selectedAccountApiKey.id} 为异常状态（Account: ${accountId}）`
+            `⚠️ Upstream returned ${statusCode}, marked Droid API Key ${selectedAccountApiKey.id} as abnormal (Account: ${accountId})`
           )
         } else {
           logger.warn(
-            `⚠️ 上游返回 ${statusCode}，但未能标记 Droid API Key ${selectedAccountApiKey.id} 异常状态（Account: ${accountId}）：${markResult?.error || '未知错误'}`
+            `⚠️ Upstream returned ${statusCode}, but failed to mark Droid API Key ${selectedAccountApiKey.id} abnormal status (Account: ${accountId}): ${markResult?.error || 'Unknown error'}`
           )
         }
 
@@ -1422,14 +1427,20 @@ class DroidRelayService {
           const activeEntries = availableEntries.filter((entry) => entry.status !== 'error')
 
           if (activeEntries.length === 0) {
-            await this._stopDroidAccountScheduling(accountId, statusCode, '所有API Key均已异常')
+            await this._stopDroidAccountScheduling(
+              accountId,
+              statusCode,
+              'All API Keys are in an error state'
+            )
             await this._clearAccountStickyMapping(normalizedEndpoint, sessionHash, clientApiKeyId)
           } else {
-            logger.info(`ℹ️ Droid 账号 ${accountId} 仍有 ${activeEntries.length} 个可用 API Key`)
+            logger.info(
+              `ℹ️ Droid account ${accountId} Still ${activeEntries.length} available API Keys`
+            )
           }
         } catch (error) {
-          logger.error(`❌ 检查可用API Key失败（Account: ${accountId}）：`, error)
-          await this._stopDroidAccountScheduling(accountId, statusCode, 'API Key检查失败')
+          logger.error(`❌ Failed to check available API Keys (Account: ${accountId}):`, error)
+          await this._stopDroidAccountScheduling(accountId, statusCode, 'API Key check failed')
           await this._clearAccountStickyMapping(normalizedEndpoint, sessionHash, clientApiKeyId)
         }
 
@@ -1437,9 +1448,9 @@ class DroidRelayService {
       }
 
       logger.warn(
-        `⚠️ 上游返回 ${statusCode}，但未获取到对应的 Droid API Key（Account: ${accountId}）`
+        `⚠️ Upstream returned ${statusCode}, but the corresponding Droid API Key was not found (Account: ${accountId})`
       )
-      await this._stopDroidAccountScheduling(accountId, statusCode, '缺少可用 API Key')
+      await this._stopDroidAccountScheduling(accountId, statusCode, 'No available API Key')
       await this._clearAccountStickyMapping(normalizedEndpoint, sessionHash, clientApiKeyId)
       return
     }
@@ -1460,17 +1471,19 @@ class DroidRelayService {
       return
     }
 
-    const message = reason ? `${reason}` : '上游返回 4xx 错误'
+    const message = reason ? `${reason}` : 'Upstream returned a 4xx error'
 
     try {
       await droidAccountService.updateAccount(accountId, {
         schedulable: 'false',
         status: 'error',
-        errorMessage: `上游返回 ${statusCode}：${message}`
+        errorMessage: `Upstream returned ${statusCode}: ${message}`
       })
-      logger.warn(`🚫 已停止调度 Droid 账号 ${accountId}（状态码 ${statusCode}，原因：${message}）`)
+      logger.warn(
+        `🚫 Stopped scheduling Droid account ${accountId} (status code ${statusCode}, reason: ${message})`
+      )
     } catch (error) {
-      logger.error(`❌ 停止调度 Droid 账号失败：${accountId}`, error)
+      logger.error(`❌ Failed to stop scheduling Droid account: ${accountId}`, error)
     }
   }
 
@@ -1488,9 +1501,9 @@ class DroidRelayService {
 
     try {
       await redis.deleteSessionAccountMapping(stickyKey)
-      logger.debug(`🧹 已清理 Droid 粘性会话映射：${stickyKey}`)
+      logger.debug(`🧹 Cleared Droid sticky session mapping: ${stickyKey}`)
     } catch (error) {
-      logger.warn(`⚠️ 清理 Droid 粘性会话映射失败：${stickyKey}`, error)
+      logger.warn(`⚠️ Failed to clear Droid sticky session mapping: ${stickyKey}`, error)
     }
   }
 
@@ -1506,11 +1519,11 @@ class DroidRelayService {
       const stickyKey = this._composeApiKeyStickyKey(accountId, endpointType, sessionHash)
       if (stickyKey) {
         await redis.deleteSessionAccountMapping(stickyKey)
-        logger.debug(`🧹 已清理 Droid API Key 粘性映射：${stickyKey}`)
+        logger.debug(`🧹 Cleared Droid API Key sticky mapping: ${stickyKey}`)
       }
     } catch (error) {
       logger.warn(
-        `⚠️ 清理 Droid API Key 粘性映射失败：${accountId}（endpoint: ${endpointType}）`,
+        `⚠️ Failed to clear Droid API Key sticky mapping: ${accountId} (endpoint: ${endpointType})`,
         error
       )
     }
@@ -1544,7 +1557,7 @@ class DroidRelayService {
   _buildNetworkErrorBody(error) {
     const body = {
       error: 'relay_upstream_failure',
-      message: error?.message || '上游请求失败'
+      message: error?.message || 'Upstream request failed'
     }
 
     if (error?.code) {

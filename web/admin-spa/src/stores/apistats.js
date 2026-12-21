@@ -110,13 +110,13 @@ export const useApiStatsStore = defineStore('apistats', () => {
     const trimmedKey = apiKey.value.trim()
 
     if (!trimmedKey) {
-      error.value = '请输入 API Key'
+      error.value = 'Enter API Key'
       return
     }
 
     // 验证 API Key 格式：长度应在 10-512 之间
     if (trimmedKey.length < 10 || trimmedKey.length > 512) {
-      error.value = 'API Key 格式无效：长度应在 10-512 个字符之间'
+      error.value = 'Invalid API Key format: length must be between 10 and 512 characters'
       return
     }
 
@@ -154,14 +154,14 @@ export const useApiStatsStore = defineStore('apistats', () => {
           // 保存 API Key 到 localStorage
           saveApiKeyToStorage()
         } else {
-          throw new Error(statsResult.message || '查询失败')
+          throw new Error(statsResult.message || 'Query failed')
         }
       } else {
-        throw new Error(idResult.message || '获取 API Key ID 失败')
+        throw new Error(idResult.message || 'Failed to get API Key ID')
       }
     } catch (err) {
       console.error('Query stats error:', err)
-      error.value = err.message || '查询统计数据失败，请检查您的 API Key 是否正确'
+      error.value = err.message || 'Failed to query stats, check that your API Key is correct'
       statsData.value = null
       modelStats.value = []
       apiId.value = null
@@ -270,7 +270,7 @@ export const useApiStatsStore = defineStore('apistats', () => {
       if (result.success) {
         modelStats.value = result.data || []
       } else {
-        throw new Error(result.message || '加载模型统计失败')
+        throw new Error(result.message || 'Failed to load model stats')
       }
     } catch (err) {
       console.error('Load model stats error:', err)
@@ -337,11 +337,11 @@ export const useApiStatsStore = defineStore('apistats', () => {
         // 清除错误信息
         error.value = ''
       } else {
-        throw new Error(result.message || '查询失败')
+        throw new Error(result.message || 'Query failed')
       }
     } catch (err) {
       console.error('Load stats with apiId error:', err)
-      error.value = err.message || '查询统计数据失败'
+      error.value = err.message || 'Failed to query stats'
       statsData.value = null
       modelStats.value = []
     } finally {
@@ -426,7 +426,7 @@ export const useApiStatsStore = defineStore('apistats', () => {
   async function queryBatchStats() {
     const keys = parseApiKeys()
     if (keys.length === 0) {
-      error.value = '请输入至少一个有效的 API Key'
+      error.value = 'Enter at least one valid API Key'
       return
     }
 
@@ -457,7 +457,7 @@ export const useApiStatsStore = defineStore('apistats', () => {
       })
 
       if (validIds.length === 0) {
-        throw new Error('所有 API Key 都无效')
+        throw new Error('All API Keys are invalid')
       }
 
       apiIds.value = validIds
@@ -481,11 +481,11 @@ export const useApiStatsStore = defineStore('apistats', () => {
         // 更新 URL
         updateBatchURL()
       } else {
-        throw new Error(batchResult.message || '批量查询失败')
+        throw new Error(batchResult.message || 'Batch query failed')
       }
     } catch (err) {
       console.error('Batch query error:', err)
-      error.value = err.message || '批量查询统计数据失败'
+      error.value = err.message || 'Failed to query batch stats'
       aggregatedStats.value = null
       individualStats.value = []
     } finally {
@@ -505,7 +505,7 @@ export const useApiStatsStore = defineStore('apistats', () => {
       if (result.success) {
         modelStats.value = result.data || []
       } else {
-        throw new Error(result.message || '加载批量模型统计失败')
+        throw new Error(result.message || 'Failed to load batch model stats')
       }
     } catch (err) {
       console.error('Load batch model stats error:', err)

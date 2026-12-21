@@ -6,7 +6,7 @@
       <div class="relative">
         <button
           class="color-scheme-button"
-          :title="`色系: ${themeStore.currentColorScheme.name}`"
+          :title="`Color scheme: ${themeStore.currentColorScheme.name}`"
           @click="toggleColorMenu"
         >
           <span class="color-dot" :style="{ background: themeStore.currentColorScheme.primary }" />
@@ -49,7 +49,7 @@
       <div class="relative mr-3">
         <button
           class="color-scheme-button-lg"
-          :title="`色系: ${themeStore.currentColorScheme.name}`"
+          :title="`Color scheme: ${themeStore.currentColorScheme.name}`"
           @click="toggleColorMenu"
         >
           <span
@@ -161,20 +161,20 @@ const showColorMenu = ref(false)
 const themeOptions = [
   {
     value: 'light',
-    label: '浅色模式',
-    shortLabel: '浅色',
+    label: 'Light mode',
+    shortLabel: 'Light',
     icon: 'fas fa-sun'
   },
   {
     value: 'dark',
-    label: '深色模式',
-    shortLabel: '深色',
+    label: 'Dark mode',
+    shortLabel: 'Dark',
     icon: 'fas fa-moon'
   },
   {
     value: 'auto',
-    label: '跟随系统',
-    shortLabel: '自动',
+    label: 'Follow system',
+    shortLabel: 'Auto',
     icon: 'fas fa-circle-half-stroke'
   }
 ]
@@ -182,7 +182,7 @@ const themeOptions = [
 // 计算属性
 const themeTooltip = computed(() => {
   const current = themeOptions.find((opt) => opt.value === themeStore.themeMode)
-  return current ? `点击切换主题 - ${current.label}` : '切换主题'
+  return current ? `Click to switch theme - ${current.label}` : 'Toggle theme'
 })
 
 // 方法

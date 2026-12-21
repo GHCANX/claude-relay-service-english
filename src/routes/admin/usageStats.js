@@ -105,8 +105,8 @@ async function getUsageDataByIndex(indexKey, keyPattern, scanPattern) {
 }
 
 const accountTypeNames = {
-  claude: 'Claude官方',
-  'claude-official': 'Claude官方',
+  claude: 'Claude Official',
+  'claude-official': 'Claude Official',
   'claude-console': 'Claude Console',
   ccr: 'Claude Console Relay',
   openai: 'OpenAI',
@@ -116,7 +116,7 @@ const accountTypeNames = {
   droid: 'Droid',
   grok: 'Grok',
   bedrock: 'AWS Bedrock',
-  unknown: '未知渠道'
+  unknown: 'Unknown channel'
 }
 
 const resolveAccountByPlatform = async (accountId, platform) => {
@@ -558,7 +558,7 @@ router.get('/usage-trend', authenticateAdmin, async (req, res) => {
       const timeDiff = endTime - startTime
       if (timeDiff > 24 * 60 * 60 * 1000) {
         return res.status(400).json({
-          error: '小时粒度查询时间范围不能超过24小时'
+          error: 'Hourly queries cannot span more than 24 hours'
         })
       }
 
@@ -1203,7 +1203,7 @@ router.get('/api-keys/:keyId/model-stats', authenticateAdmin, async (req, res) =
             const costData = CostCalculator.calculateCost(usage, 'claude-3-5-sonnet-20241022')
 
             modelStats.push({
-              model: '总体使用 (历史数据)',
+              model: 'Overall usage (historical data)',
               requests: usageData.requests || 0,
               inputTokens: usageData.inputTokens || 0,
               outputTokens: usageData.outputTokens || 0,
@@ -1257,12 +1257,12 @@ router.get('/account-usage-trend', authenticateAdmin, async (req, res) => {
     }
 
     const groupLabels = {
-      claude: 'Claude账户',
-      openai: 'OpenAI账户',
-      gemini: 'Gemini账户',
-      droid: 'Droid账户',
-      grok: 'Grok账户',
-      bedrock: 'Bedrock账户'
+      claude: 'Claude account',
+      openai: 'OpenAI account',
+      gemini: 'Gemini account',
+      droid: 'Droid account',
+      grok: 'Grok account',
+      bedrock: 'Bedrock account'
     }
 
     // 拉取各平台账号列表
@@ -1276,19 +1276,19 @@ router.get('/account-usage-trend', authenticateAdmin, async (req, res) => {
       accounts = [
         ...claudeAccounts.map((account) => {
           const id = String(account.id || '')
-          const shortId = id ? id.slice(0, 8) : '未知'
+          const shortId = id ? id.slice(0, 8) : 'Unknown'
           return {
             id,
-            name: account.name || account.email || `Claude账号 ${shortId}`,
+            name: account.name || account.email || `Claude account ${shortId}`,
             platform: 'claude'
           }
         }),
         ...claudeConsoleAccounts.map((account) => {
           const id = String(account.id || '')
-          const shortId = id ? id.slice(0, 8) : '未知'
+          const shortId = id ? id.slice(0, 8) : 'Unknown'
           return {
             id,
-            name: account.name || `Console账号 ${shortId}`,
+            name: account.name || `Console account ${shortId}`,
             platform: 'claude-console'
           }
         })
@@ -1302,19 +1302,19 @@ router.get('/account-usage-trend', authenticateAdmin, async (req, res) => {
       accounts = [
         ...openaiAccounts.map((account) => {
           const id = String(account.id || '')
-          const shortId = id ? id.slice(0, 8) : '未知'
+          const shortId = id ? id.slice(0, 8) : 'Unknown'
           return {
             id,
-            name: account.name || account.email || `OpenAI账号 ${shortId}`,
+            name: account.name || account.email || `OpenAI account ${shortId}`,
             platform: 'openai'
           }
         }),
         ...openaiResponsesAccounts.map((account) => {
           const id = String(account.id || '')
-          const shortId = id ? id.slice(0, 8) : '未知'
+          const shortId = id ? id.slice(0, 8) : 'Unknown'
           return {
             id,
-            name: account.name || `Responses账号 ${shortId}`,
+            name: account.name || `Responses account ${shortId}`,
             platform: 'openai-responses'
           }
         })
@@ -1328,19 +1328,19 @@ router.get('/account-usage-trend', authenticateAdmin, async (req, res) => {
       accounts = [
         ...geminiAccounts.map((account) => {
           const id = String(account.id || '')
-          const shortId = id ? id.slice(0, 8) : '未知'
+          const shortId = id ? id.slice(0, 8) : 'Unknown'
           return {
             id,
-            name: account.name || account.email || `Gemini账号 ${shortId}`,
+            name: account.name || account.email || `Gemini account ${shortId}`,
             platform: 'gemini'
           }
         }),
         ...geminiApiAccounts.map((account) => {
           const id = String(account.id || '')
-          const shortId = id ? id.slice(0, 8) : '未知'
+          const shortId = id ? id.slice(0, 8) : 'Unknown'
           return {
             id,
-            name: account.name || `Gemini-API账号 ${shortId}`,
+            name: account.name || `Gemini-API account ${shortId}`,
             platform: 'gemini-api'
           }
         })
@@ -1349,10 +1349,11 @@ router.get('/account-usage-trend', authenticateAdmin, async (req, res) => {
       const droidAccounts = await droidAccountService.getAllAccounts()
       accounts = droidAccounts.map((account) => {
         const id = String(account.id || '')
-        const shortId = id ? id.slice(0, 8) : '未知'
+        const shortId = id ? id.slice(0, 8) : 'Unknown'
         return {
           id,
-          name: account.name || account.ownerEmail || account.ownerName || `Droid账号 ${shortId}`,
+          name:
+            account.name || account.ownerEmail || account.ownerName || `Droid account ${shortId}`,
           platform: 'droid'
         }
       })
@@ -1360,10 +1361,10 @@ router.get('/account-usage-trend', authenticateAdmin, async (req, res) => {
       const grokAccounts = await grokAccountService.getAllAccounts(true)
       accounts = grokAccounts.map((account) => {
         const id = String(account.id || '')
-        const shortId = id ? id.slice(0, 8) : '未知'
+        const shortId = id ? id.slice(0, 8) : 'Unknown'
         return {
           id,
-          name: account.name || account.email || `Grok账号 ${shortId}`,
+          name: account.name || account.email || `Grok account ${shortId}`,
           platform: 'grok'
         }
       })
@@ -1372,10 +1373,10 @@ router.get('/account-usage-trend', authenticateAdmin, async (req, res) => {
       const bedrockAccounts = result?.success ? result.data : []
       accounts = bedrockAccounts.map((account) => {
         const id = String(account.id || '')
-        const shortId = id ? id.slice(0, 8) : '未知'
+        const shortId = id ? id.slice(0, 8) : 'Unknown'
         return {
           id,
-          name: account.name || `Bedrock账号 ${shortId}`,
+          name: account.name || `Bedrock account ${shortId}`,
           platform: 'bedrock'
         }
       })
@@ -1603,7 +1604,7 @@ router.get('/account-usage-trend', authenticateAdmin, async (req, res) => {
           const accountInfo = accountMap.get(accountId)
 
           hourData.accounts[accountId] = {
-            name: accountInfo ? accountInfo.name : `账号 ${accountId.slice(0, 8)}`,
+            name: accountInfo ? accountInfo.name : `Account ${accountId.slice(0, 8)}`,
             cost,
             formattedCost,
             requests
@@ -1780,7 +1781,7 @@ router.get('/account-usage-trend', authenticateAdmin, async (req, res) => {
           const accountInfo = accountMap.get(accountId)
 
           dayData.accounts[accountId] = {
-            name: accountInfo ? accountInfo.name : `账号 ${accountId.slice(0, 8)}`,
+            name: accountInfo ? accountInfo.name : `Account ${accountId.slice(0, 8)}`,
             cost,
             formattedCost,
             requests
@@ -2956,7 +2957,7 @@ router.get('/api-keys/:keyId/usage-records', authenticateAdmin, async (req, res)
         accountName: accountInfo?.name || null,
         accountStatus: accountInfo?.status ?? null,
         accountType: resolvedAccountType,
-        accountTypeName: accountTypeNames[resolvedAccountType] || '未知渠道',
+        accountTypeName: accountTypeNames[resolvedAccountType] || 'Unknown channel',
         inputTokens: usage.input_tokens,
         outputTokens: usage.output_tokens,
         cacheCreateTokens: usage.cache_creation_input_tokens,
@@ -2998,10 +2999,12 @@ router.get('/api-keys/:keyId/usage-records', authenticateAdmin, async (req, res)
       }
 
       const chosenType = resolvedInfo?.type || types[0] || 'unknown'
-      const chosenTypeName = accountTypeNames[chosenType] || '未知渠道'
+      const chosenTypeName = accountTypeNames[chosenType] || 'Unknown channel'
 
       if (!resolvedInfo) {
-        logger.warn(`⚠️ 保留无法解析的账户筛选项: ${option.id}, types=${types.join(',') || 'none'}`)
+        logger.warn(
+          `⚠️ Keeping account filters that could not be resolved: ${option.id}, types=${types.join(',') || 'none'}`
+        )
       }
 
       accountOptions.push({
@@ -3284,7 +3287,7 @@ router.get('/accounts/:accountId/usage-records', authenticateAdmin, async (req, 
         accountId,
         accountName: accountInfo.name || accountInfo.email || accountId,
         accountType: record.accountType,
-        accountTypeName: accountTypeNames[record.accountType] || '未知渠道',
+        accountTypeName: accountTypeNames[record.accountType] || 'Unknown channel',
         inputTokens: usage.input_tokens,
         outputTokens: usage.output_tokens,
         cacheCreateTokens: usage.cache_creation_input_tokens,

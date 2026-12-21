@@ -64,7 +64,7 @@ function safeParseJson(value) {
 
 function getRedisClient() {
   if (!redisService || typeof redisService.getClientSafe !== 'function') {
-    throw new Error('requestIdentityService: Redis 服务未初始化')
+    throw new Error('requestIdentityService: Redis service not initialized')
   }
 
   return redisService.getClientSafe()
@@ -166,7 +166,9 @@ function persistFingerprint(accountId, fingerprint) {
 
   if (command && typeof command.catch === 'function') {
     command.catch((error) => {
-      logger.error(`requestIdentityService: Redis 持久化指纹失败 (${accountId}): ${error.message}`)
+      logger.error(
+        `requestIdentityService: failed to persist fingerprint in Redis (${accountId}): ${error.message}`
+      )
     })
   }
 }
@@ -247,7 +249,7 @@ function rewriteHeaders(headers, accountId) {
 
   if (fieldCount < MIN_FINGERPRINT_FIELDS) {
     logger.warn(
-      `requestIdentityService: 账号 ${accountId} 提供的 Stainless 指纹字段不足，已保持原样`
+      `requestIdentityService: account ${accountId} Not enough Stainless fingerprint fields provided, left unchanged`
     )
     return { nextHeaders: workingHeaders, changed: false }
   }
@@ -255,12 +257,17 @@ function rewriteHeaders(headers, accountId) {
   try {
     persistFingerprint(accountId, fingerprint)
   } catch (error) {
-    logger.error(`requestIdentityService: 持久化指纹失败 (${accountId}): ${error.message}`)
+    logger.error(
+      `requestIdentityService: failed to persist fingerprint (${accountId}): ${error.message}`
+    )
     return {
       abortResponse: {
         statusCode: 500,
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ error: 'fingerprint_persist_failed', message: '指纹信息持久化失败' })
+        body: JSON.stringify({
+          error: 'fingerprint_persist_failed',
+          message: 'Failed to persist fingerprint info'
+        })
       }
     }
   }

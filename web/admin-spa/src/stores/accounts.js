@@ -143,7 +143,7 @@ export const useAccountsStore = defineStore('accounts', () => {
   // 切换账户状态
   const toggleAccount = async (platform, id) => {
     const config = PLATFORM_CONFIG[platform]
-    if (!config) return { success: false, message: '未知平台' }
+    if (!config) return { success: false, message: 'Unknown platform' }
     loading.value = true
     const res = await httpApis.toggleAccountStatusApi(`/admin/${config.endpoint}/${id}/toggle`)
     if (res.success)
@@ -161,7 +161,7 @@ export const useAccountsStore = defineStore('accounts', () => {
   // 删除账户
   const deleteAccount = async (platform, id) => {
     const config = PLATFORM_CONFIG[platform]
-    if (!config) return { success: false, message: '未知平台' }
+    if (!config) return { success: false, message: 'Unknown platform' }
     loading.value = true
     const res = await httpApis.deleteAccountByEndpointApi(`/admin/${config.endpoint}/${id}`)
     if (res.success) {

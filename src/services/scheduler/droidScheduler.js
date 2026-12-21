@@ -52,7 +52,7 @@ class DroidScheduler {
         try {
           return await droidAccountService.getAccount(memberId)
         } catch (error) {
-          logger.warn(`⚠️ 获取 Droid 分组成员账号失败: ${memberId}`, error)
+          logger.warn(`⚠️ Failed to get Droid group member accounts: ${memberId}`, error)
           return null
         }
       })
@@ -79,7 +79,7 @@ class DroidScheduler {
     try {
       await droidAccountService.touchLastUsedAt(accountId)
     } catch (error) {
-      logger.warn(`⚠️ 更新 Droid 账号最后使用时间失败: ${accountId}`, error)
+      logger.warn(`⚠️ Failed to update Droid account last-used time: ${accountId}`, error)
     }
   }
 
@@ -90,7 +90,7 @@ class DroidScheduler {
     try {
       await redis.deleteSessionAccountMapping(stickyKey)
     } catch (error) {
-      logger.warn(`⚠️ 清理 Droid 粘性会话映射失败: ${stickyKey}`, error)
+      logger.warn(`⚠️ Failed to clear Droid sticky session mapping: ${stickyKey}`, error)
     }
   }
 
@@ -106,7 +106,7 @@ class DroidScheduler {
       if (binding.startsWith('group:')) {
         const groupId = binding.substring('group:'.length)
         logger.info(
-          `🤖 API Key ${apiKeyData.name || apiKeyData.id} 绑定 Droid 分组 ${groupId}，按分组调度`
+          `🤖 API Key ${apiKeyData.name || apiKeyData.id} Bind Droid group ${groupId}, scheduled by group`
         )
         candidates = await this._loadGroupAccounts(groupId, normalizedEndpoint)
       } else {
@@ -163,7 +163,7 @@ class DroidScheduler {
         if (mappedAccount) {
           await redis.extendSessionAccountMappingTTL(stickyKey)
           logger.info(
-            `🤖 命中 Droid 粘性会话: ${sessionHash} -> ${mappedAccount.name || mappedAccount.id}`
+            `🤖 Droid sticky session hit: ${sessionHash} -> ${mappedAccount.name || mappedAccount.id}`
           )
           await this._ensureLastUsedUpdated(mappedAccount.id)
           return mappedAccount
@@ -187,7 +187,7 @@ class DroidScheduler {
     await this._ensureLastUsedUpdated(selected.id)
 
     logger.info(
-      `🤖 选择 Droid 账号 ${selected.name || selected.id}（endpoint: ${normalizedEndpoint}, priority: ${selected.priority || 50}）`
+      `🤖 Select Droid account ${selected.name || selected.id} (endpoint: ${normalizedEndpoint}, priority: ${selected.priority || 50})`
     )
 
     return selected

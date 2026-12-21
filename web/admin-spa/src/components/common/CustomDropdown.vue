@@ -83,7 +83,7 @@ const props = defineProps({
   },
   placeholder: {
     type: String,
-    default: '请选择'
+    default: 'Select'
   },
   icon: {
     type: String,
@@ -116,7 +116,7 @@ const isSelected = (value) => {
 const selectedLabel = computed(() => {
   if (props.multiple) {
     const count = Array.isArray(props.modelValue) ? props.modelValue.length : 0
-    return count > 0 ? `已选 ${count} 个` : ''
+    return count > 0 ? `Selected ${count} ` : ''
   }
   const selected = props.options.find((opt) => opt.value === props.modelValue)
   return selected ? selected.label : ''

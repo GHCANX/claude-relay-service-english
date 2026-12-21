@@ -12,7 +12,7 @@
               <i class="fas fa-edit text-sm text-white sm:text-base" />
             </div>
             <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 sm:text-xl">
-              编辑 API Key
+              Edit API Key
             </h3>
           </div>
           <button
@@ -30,20 +30,20 @@
           <div>
             <label
               class="mb-1.5 block text-xs font-semibold text-gray-700 dark:text-gray-300 sm:mb-3 sm:text-sm"
-              >名称</label
+              >Name</label
             >
             <div>
               <input
                 v-model="form.name"
                 class="form-input flex-1 border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                 maxlength="100"
-                placeholder="请输入API Key名称"
+                placeholder="Enter API Key name"
                 required
                 type="text"
               />
             </div>
             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400 sm:mt-2">
-              用于识别此 API Key 的用途
+              Used to identify the purpose of this API Key
             </p>
           </div>
 
@@ -63,11 +63,12 @@
                   class="cursor-pointer text-sm font-semibold text-gray-700 dark:text-gray-300"
                   for="editEnableServiceRates"
                 >
-                  自定义服务倍率
+                  Custom service multipliers
                 </label>
               </div>
               <span class="text-xs text-gray-500 dark:text-gray-400">
-                与全局倍率相乘，用于 VIP 折扣等（如全局1.5 × Key倍率0.8 = 1.2）
+                Multiplied by the global multiplier, for VIP discounts etc. (e.g. global 1.5 × Key
+                multiplier 0.8 = 1.2)
               </span>
             </div>
             <div v-if="enableServiceRates" class="mt-3 space-y-2">
@@ -87,7 +88,7 @@
                   step="0.1"
                   type="number"
                 />
-                <span class="text-xs text-gray-400">默认 1.0</span>
+                <span class="text-xs text-gray-400">Default 1.0</span>
               </div>
             </div>
           </div>
@@ -96,7 +97,7 @@
           <div>
             <label
               class="mb-1.5 block text-xs font-semibold text-gray-700 dark:text-gray-300 sm:mb-3 sm:text-sm"
-              >所有者</label
+              >Owner</label
             >
             <select
               v-model="form.ownerId"
@@ -104,11 +105,12 @@
             >
               <option v-for="user in availableUsers" :key="user.id" :value="user.id">
                 {{ user.displayName }} ({{ user.username }})
-                <span v-if="user.role === 'admin'" class="text-gray-500">- 管理员</span>
+                <span v-if="user.role === 'admin'" class="text-gray-500">- Admin</span>
               </option>
             </select>
             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400 sm:mt-2">
-              分配此 API Key 给指定用户或管理员，管理员分配时不受用户 API Key 数量限制
+              Assign this API Key to a specific user or admin; keys assigned to admins are not
+              subject to the per-user API Key limit
             </p>
           </div>
 
@@ -116,13 +118,13 @@
           <div>
             <label
               class="mb-1.5 block text-xs font-semibold text-gray-700 dark:text-gray-300 sm:mb-3 sm:text-sm"
-              >标签</label
+              >Tags</label
             >
             <div class="space-y-4">
               <!-- 已选择的标签 -->
               <div v-if="form.tags.length > 0">
                 <div class="mb-2 text-xs font-medium text-gray-600 dark:text-gray-400">
-                  已选择的标签:
+                  Selected tags:
                 </div>
                 <div class="flex flex-wrap gap-2">
                   <span
@@ -145,7 +147,7 @@
               <!-- 可选择的已有标签 -->
               <div v-if="unselectedTags.length > 0">
                 <div class="mb-2 text-xs font-medium text-gray-600 dark:text-gray-400">
-                  点击选择已有标签:
+                  Click to select an existing tag:
                 </div>
                 <div class="flex flex-wrap gap-2">
                   <button
@@ -164,13 +166,13 @@
               <!-- 创建新标签 -->
               <div>
                 <div class="mb-2 text-xs font-medium text-gray-600 dark:text-gray-400">
-                  创建新标签:
+                  Create new tag:
                 </div>
                 <div class="flex gap-2">
                   <input
                     v-model="newTag"
                     class="form-input flex-1 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                    placeholder="输入新标签名称"
+                    placeholder="Enter new tag name"
                     type="text"
                     @keypress.enter.prevent="addTag"
                   />
@@ -185,7 +187,7 @@
               </div>
 
               <p class="text-xs text-gray-500 dark:text-gray-400">
-                用于标记不同团队或用途，方便筛选管理
+                Used to label different teams or purposes for easier filtering
               </p>
             </div>
           </div>
@@ -201,7 +203,7 @@
                 <i class="fas fa-tachometer-alt text-xs text-white" />
               </div>
               <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200">
-                速率限制设置 (可选)
+                Rate limit settings (optional)
               </h4>
             </div>
 
@@ -209,60 +211,69 @@
               <div class="grid grid-cols-1 gap-2 lg:grid-cols-3">
                 <div>
                   <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300"
-                    >时间窗口 (分钟)</label
+                    >Time window (minutes)</label
                   >
                   <input
                     v-model="form.rateLimitWindow"
                     class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                     min="1"
-                    placeholder="无限制"
+                    placeholder="Unlimited"
                     type="number"
                   />
-                  <p class="ml-2 mt-0.5 text-xs text-gray-500 dark:text-gray-400">时间段单位</p>
+                  <p class="ml-2 mt-0.5 text-xs text-gray-500 dark:text-gray-400">Time unit</p>
                 </div>
 
                 <div>
                   <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300"
-                    >请求次数限制</label
+                    >Request count limit</label
                   >
                   <input
                     v-model="form.rateLimitRequests"
                     class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                     min="1"
-                    placeholder="无限制"
+                    placeholder="Unlimited"
                     type="number"
                   />
-                  <p class="ml-2 mt-0.5 text-xs text-gray-500 dark:text-gray-400">窗口内最大请求</p>
+                  <p class="ml-2 mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+                    Max requests in window
+                  </p>
                 </div>
 
                 <div>
                   <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300"
-                    >费用限制 (美元)</label
+                    >Cost limit (USD)</label
                   >
                   <input
                     v-model="form.rateLimitCost"
                     class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                     min="0"
-                    placeholder="无限制"
+                    placeholder="Unlimited"
                     step="0.01"
                     type="number"
                   />
-                  <p class="ml-2 mt-0.5 text-xs text-gray-500 dark:text-gray-400">窗口内最大费用</p>
+                  <p class="ml-2 mt-0.5 text-xs text-gray-500 dark:text-gray-400">
+                    Max cost in window
+                  </p>
                 </div>
               </div>
 
               <!-- 示例说明 -->
               <div class="rounded-lg bg-blue-100 p-2 dark:bg-blue-900/30">
                 <h5 class="mb-1 text-xs font-semibold text-blue-800 dark:text-blue-400">
-                  💡 使用示例
+                  💡 Examples
                 </h5>
                 <div class="space-y-0.5 text-xs text-blue-700 dark:text-blue-300">
                   <div>
-                    <strong>示例1:</strong> 时间窗口=60，请求次数=1000 → 每60分钟最多1000次请求
+                    <strong>Example 1:</strong> Time window=60, request count=1000 → Up to 1000
+                    requests per 60 minutes
                   </div>
-                  <div><strong>示例2:</strong> 时间窗口=1，费用=0.1 → 每分钟最多$0.1费用</div>
                   <div>
-                    <strong>示例3:</strong> 窗口=30，请求=50，费用=5 → 每30分钟50次请求且不超$5费用
+                    <strong>Example 2:</strong> Time window=1, cost=0.1 → At most per minute $0.1
+                    cost
+                  </div>
+                  <div>
+                    <strong>Example 3:</strong> Window=30, requests=50, cost=5 → 50 requests per 30
+                    minutes and not exceeding $5 cost
                   </div>
                 </div>
               </div>
@@ -271,7 +282,7 @@
 
           <div>
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >每日费用限制 (美元)</label
+              >Daily cost limit (USD)</label
             >
             <div class="space-y-3">
               <div class="flex gap-2">
@@ -301,26 +312,27 @@
                   type="button"
                   @click="form.dailyCostLimit = ''"
                 >
-                  自定义
+                  Custom
                 </button>
               </div>
               <input
                 v-model="form.dailyCostLimit"
                 class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                 min="0"
-                placeholder="0 表示无限制"
+                placeholder="0 means unlimited"
                 step="0.01"
                 type="number"
               />
               <p class="text-xs text-gray-500 dark:text-gray-400">
-                设置此 API Key 每日的费用限制，超过限制将拒绝请求，0 或留空表示无限制
+                Daily cost limit for this API Key; requests over the limit are rejected, 0 or blank
+                means unlimited
               </p>
             </div>
           </div>
 
           <div>
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >总费用限制 (美元)</label
+              >Total cost limit (USD)</label
             >
             <div class="space-y-3">
               <div class="flex gap-2">
@@ -350,26 +362,27 @@
                   type="button"
                   @click="form.totalCostLimit = ''"
                 >
-                  自定义
+                  Custom
                 </button>
               </div>
               <input
                 v-model="form.totalCostLimit"
                 class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                 min="0"
-                placeholder="0 表示无限制"
+                placeholder="0 means unlimited"
                 step="0.01"
                 type="number"
               />
               <p class="text-xs text-gray-500 dark:text-gray-400">
-                设置此 API Key 的累计总费用限制，达到限制后将拒绝所有后续请求，0 或留空表示无限制
+                Cumulative total cost limit for this API Key; once reached all further requests are
+                rejected, 0 or blank means unlimited
               </p>
             </div>
           </div>
 
           <div>
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >Claude 模型周费用限制 (美元)</label
+              >Claude model weekly cost limit (USD)</label
             >
             <div class="space-y-3">
               <div class="flex gap-2">
@@ -399,19 +412,20 @@
                   type="button"
                   @click="form.weeklyOpusCostLimit = ''"
                 >
-                  自定义
+                  Custom
                 </button>
               </div>
               <input
                 v-model="form.weeklyOpusCostLimit"
                 class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                 min="0"
-                placeholder="0 表示无限制"
+                placeholder="0 means unlimited"
                 step="0.01"
                 type="number"
               />
               <p class="text-xs text-gray-500 dark:text-gray-400">
-                设置 Claude 模型的周费用限制，仅对 Claude 模型请求生效，0 或留空表示无限制
+                Set the weekly cost limit for Claude models; only applies to Claude model requests,
+                0 or blank means unlimited
               </p>
               <div
                 v-if="form.weeklyOpusCostLimit && Number(form.weeklyOpusCostLimit) > 0"
@@ -419,24 +433,24 @@
               >
                 <div class="flex-1">
                   <label class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400"
-                    >重置日</label
+                    >Reset day</label
                   >
                   <select
                     v-model="form.weeklyResetDay"
                     class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200"
                   >
-                    <option :value="1">周一</option>
-                    <option :value="2">周二</option>
-                    <option :value="3">周三</option>
-                    <option :value="4">周四</option>
-                    <option :value="5">周五</option>
-                    <option :value="6">周六</option>
-                    <option :value="7">周日</option>
+                    <option :value="1">Mon</option>
+                    <option :value="2">Tue</option>
+                    <option :value="3">Wed</option>
+                    <option :value="4">Thu</option>
+                    <option :value="5">Fri</option>
+                    <option :value="6">Sat</option>
+                    <option :value="7">Sun</option>
                   </select>
                 </div>
                 <div class="flex-1">
                   <label class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400"
-                    >重置时间 (UTC+8)</label
+                    >Reset time (UTC+8)</label
                   >
                   <select
                     v-model="form.weeklyResetHour"
@@ -453,17 +467,17 @@
 
           <div>
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >并发限制</label
+              >Concurrency limit</label
             >
             <input
               v-model="form.concurrencyLimit"
               class="form-input w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
               min="0"
-              placeholder="0 表示无限制"
+              placeholder="0 means unlimited"
               type="number"
             />
             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-              设置此 API Key 可同时处理的最大请求数
+              Maximum number of requests this API Key can process concurrently
             </p>
           </div>
 
@@ -480,17 +494,18 @@
                 class="ml-2 cursor-pointer text-sm font-semibold text-gray-700 dark:text-gray-300"
                 for="editIsActive"
               >
-                激活账号
+                Activate account
               </label>
             </div>
             <p class="mb-4 text-xs text-gray-500 dark:text-gray-400">
-              取消勾选将禁用此 API Key，暂停所有请求，客户端返回 401 错误
+              Unchecking disables this API Key, pausing all requests; clients will receive a 401
+              error
             </p>
           </div>
 
           <div>
             <label class="mb-3 block text-sm font-semibold text-gray-700 dark:text-gray-300"
-              >服务权限</label
+              >Service permissions</label
             >
             <div class="flex flex-wrap gap-4">
               <label class="flex cursor-pointer items-center">
@@ -545,7 +560,7 @@
               </label>
             </div>
             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-              不选择任何服务表示允许访问全部服务
+              Selecting no services allows access to all services
             </p>
           </div>
 
@@ -559,7 +574,7 @@
                 <i class="fas fa-sliders-h text-xs text-white" />
               </div>
               <h4 class="text-sm font-semibold text-gray-800 dark:text-gray-200">
-                OpenAI Responses 请求处理
+                OpenAI Responses request handling
               </h4>
             </div>
 
@@ -573,18 +588,22 @@
                 <span class="flex-1">
                   <span class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                     <span class="inline-flex items-center gap-1">
-                      <span>非 Codex 请求兼容为 Codex 风格</span>
+                      <span>Make non-Codex requests Codex-style compatible</span>
                       <el-tooltip placement="top">
                         <template #content>
                           <div class="w-[250px] space-y-2 text-xs leading-relaxed">
-                            <div>只对 `/openai/responses` 和 `/openai/v1/responses` 生效。</div>
                             <div>
-                              关闭后不再做 Codex 风格字段改写，会保留原始 `text`、`service_tier`
-                              等字段。
+                              Only for `/openai/responses` and `/openai/v1/responses` to take
+                              effect.
                             </div>
                             <div>
-                              普通 OpenAI 账号仍会保留必要的 `gpt-5-*` 模型名兼容，
-                              方便调度和上游请求继续命中 `gpt-5`。
+                              When off, Codex-style field rewriting is skipped and the original is
+                              kept `text`,`service_tier` and other fields.
+                            </div>
+                            <div>
+                              Regular OpenAI accounts still keep the necessary `gpt-5-*` Model name
+                              compatible, so scheduling and upstream requests keep hitting it
+                              `gpt-5`.
                             </div>
                           </div>
                         </template>
@@ -608,12 +627,15 @@
                 <span class="flex-1">
                   <span class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                     <span class="inline-flex items-center gap-1">
-                      <span>启用 Payload 规则</span>
+                      <span>Enable Payload rules</span>
                       <el-tooltip placement="top">
                         <template #content>
                           <div class="w-[240px] space-y-2 text-xs leading-relaxed">
-                            <div>开启后会按顺序写入字段。</div>
-                            <div>只填字段不填值时，会把该字段写成空字符串。</div>
+                            <div>When enabled, fields are written in order.</div>
+                            <div>
+                              If you fill in a field without a value, the field is written as an
+                              empty string.
+                            </div>
                           </div>
                         </template>
                         <span class="inline-flex" @click.stop.prevent>
@@ -635,12 +657,17 @@
                   <div
                     class="flex items-center gap-1 text-sm font-medium text-gray-700 dark:text-gray-300"
                   >
-                    <span>Payload 规则</span>
+                    <span>Payload rules</span>
                     <el-tooltip placement="top">
                       <template #content>
                         <div class="w-[240px] space-y-2 text-xs leading-relaxed">
-                          <div>规则会按列表顺序依次执行，后面的规则可以覆盖前面的结果。</div>
-                          <div>两个开关都开启时，先做 Codex 风格兼容，再应用这里的规则。</div>
+                          <div>
+                            Rules run in list order; later rules can override earlier results.
+                          </div>
+                          <div>
+                            When both switches are on, Codex-style compatibility is applied first,
+                            then the rules here.
+                          </div>
                         </div>
                       </template>
                       <span class="inline-flex" @click.stop.prevent>
@@ -656,7 +683,7 @@
                     @click="addPayloadRule"
                   >
                     <i class="fas fa-plus mr-1" />
-                    新增规则
+                    Add rule
                   </button>
                 </div>
 
@@ -668,7 +695,7 @@
                   >
                     <div class="mb-3 flex items-center justify-between">
                       <span class="text-xs font-medium uppercase tracking-wide text-gray-500">
-                        规则 {{ index + 1 }}
+                        Rules {{ index + 1 }}
                       </span>
                       <button
                         class="text-sm text-red-500 transition-colors hover:text-red-600"
@@ -684,12 +711,12 @@
                         <label
                           class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400"
                         >
-                          字段路径
+                          Field path
                         </label>
                         <input
                           v-model="rule.path"
                           class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                          placeholder="例如 text.format.type"
+                          placeholder="e.g. text.format.type"
                           type="text"
                         />
                       </div>
@@ -698,7 +725,7 @@
                         <label
                           class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400"
                         >
-                          值类型
+                          Value type
                         </label>
                         <select
                           v-model="rule.valueType"
@@ -719,13 +746,13 @@
                       <label
                         class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400"
                       >
-                        值
+                        Value
                       </label>
                       <textarea
                         v-if="rule.valueType === 'json'"
                         v-model="rule.value"
                         class="form-input w-full resize-y border-gray-300 font-mono text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                        placeholder='例如 {"type":"json_schema"}'
+                        placeholder='e.g. {"type":"json_schema"}'
                         rows="4"
                       />
                       <input
@@ -734,10 +761,10 @@
                         class="form-input w-full border-gray-300 text-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
                         :placeholder="
                           rule.valueType === 'boolean'
-                            ? 'true 或 false'
+                            ? 'true or false'
                             : rule.valueType === 'number'
-                              ? '例如 123'
-                              : '留空则写入空字符串'
+                              ? 'e.g. 123'
+                              : 'Leave blank to write an empty string'
                         "
                         type="text"
                       />
@@ -748,7 +775,7 @@
                     v-if="form.openaiResponsesPayloadRules.length === 0"
                     class="rounded-lg border border-dashed border-emerald-200 px-4 py-6 text-center text-sm text-gray-500 dark:border-emerald-800 dark:text-gray-400"
                   >
-                    还没有规则，点右上角新增一条。
+                    No rules yet, click the top right to add one.
                   </div>
                 </div>
               </div>
@@ -758,12 +785,12 @@
           <div>
             <div class="mb-3 flex items-center justify-between">
               <label class="text-sm font-semibold text-gray-700 dark:text-gray-300"
-                >专属账号绑定</label
+                >Dedicated account binding</label
               >
               <button
                 class="flex items-center gap-1 text-sm text-blue-600 transition-colors hover:text-blue-800 disabled:cursor-not-allowed disabled:opacity-50 dark:text-blue-400 dark:hover:text-blue-300"
                 :disabled="accountsLoading"
-                title="刷新账号列表"
+                title="Refresh account list"
                 type="button"
                 @click="refreshAccounts"
               >
@@ -774,97 +801,97 @@
                     'text-xs'
                   ]"
                 />
-                <span>{{ accountsLoading ? '刷新中...' : '刷新账号' }}</span>
+                <span>{{ accountsLoading ? 'Refreshing...' : 'Refresh account' }}</span>
               </button>
             </div>
             <div class="grid grid-cols-1 gap-3">
               <div>
                 <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >Claude 专属账号</label
+                  >Claude dedicated account</label
                 >
                 <AccountSelector
                   v-model="form.claudeAccountId"
                   :accounts="localAccounts.claude"
-                  default-option-text="使用共享账号池"
+                  default-option-text="Use shared account pool"
                   :disabled="form.permissions.length > 0 && !form.permissions.includes('claude')"
                   :groups="localAccounts.claudeGroups"
-                  placeholder="请选择Claude账号"
+                  placeholder="Select a Claude account"
                   platform="claude"
                 />
               </div>
               <div>
                 <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >Gemini 专属账号</label
+                  >Gemini dedicated account</label
                 >
                 <AccountSelector
                   v-model="form.geminiAccountId"
                   :accounts="localAccounts.gemini"
-                  default-option-text="使用共享账号池"
+                  default-option-text="Use shared account pool"
                   :disabled="form.permissions.length > 0 && !form.permissions.includes('gemini')"
                   :groups="localAccounts.geminiGroups"
-                  placeholder="请选择Gemini账号"
+                  placeholder="Select a Gemini account"
                   platform="gemini"
                 />
               </div>
               <div>
                 <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >OpenAI 专属账号</label
+                  >OpenAI dedicated account</label
                 >
                 <AccountSelector
                   v-model="form.openaiAccountId"
                   :accounts="localAccounts.openai"
-                  default-option-text="使用共享账号池"
+                  default-option-text="Use shared account pool"
                   :disabled="form.permissions.length > 0 && !form.permissions.includes('openai')"
                   :groups="localAccounts.openaiGroups"
-                  placeholder="请选择OpenAI账号"
+                  placeholder="Select an OpenAI account"
                   platform="openai"
                 />
               </div>
               <div>
                 <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >Bedrock 专属账号</label
+                  >Bedrock dedicated account</label
                 >
                 <AccountSelector
                   v-model="form.bedrockAccountId"
                   :accounts="localAccounts.bedrock"
-                  default-option-text="使用共享账号池"
+                  default-option-text="Use shared account pool"
                   :disabled="form.permissions.length > 0 && !form.permissions.includes('claude')"
                   :groups="[]"
-                  placeholder="请选择Bedrock账号"
+                  placeholder="Select a Bedrock account"
                   platform="bedrock"
                 />
               </div>
               <div>
                 <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >Droid 专属账号</label
+                  >Droid dedicated account</label
                 >
                 <AccountSelector
                   v-model="form.droidAccountId"
                   :accounts="localAccounts.droid"
-                  default-option-text="使用共享账号池"
+                  default-option-text="Use shared account pool"
                   :disabled="form.permissions.length > 0 && !form.permissions.includes('droid')"
                   :groups="localAccounts.droidGroups"
-                  placeholder="请选择Droid账号"
+                  placeholder="Select a Droid account"
                   platform="droid"
                 />
               </div>
               <div>
                 <label class="mb-1 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >Grok 专属账号</label
+                  >Grok dedicated account</label
                 >
                 <AccountSelector
                   v-model="form.grokAccountId"
                   :accounts="localAccounts.grok"
-                  default-option-text="使用共享账号池"
+                  default-option-text="Use shared account pool"
                   :disabled="form.permissions.length > 0 && !form.permissions.includes('grok')"
                   :groups="localAccounts.grokGroups"
-                  placeholder="请选择Grok账号"
+                  placeholder="Select a Grok account"
                   platform="grok"
                 />
               </div>
             </div>
             <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-              修改绑定账号将影响此API Key的请求路由
+              Changing the bound account will affect request routing for this API Key
             </p>
           </div>
 
@@ -880,14 +907,14 @@
                 class="ml-2 cursor-pointer text-sm font-semibold text-gray-700 dark:text-gray-300"
                 for="editEnableModelRestriction"
               >
-                启用模型限制
+                Enable model restriction
               </label>
             </div>
 
             <div v-if="form.enableModelRestriction" class="space-y-3">
               <div>
                 <label class="mb-2 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >限制的模型列表</label
+                  >Restricted models list</label
                 >
                 <div
                   class="mb-3 flex min-h-[32px] flex-wrap gap-2 rounded-lg border border-gray-200 bg-gray-50 p-2 dark:border-gray-600 dark:bg-gray-700"
@@ -910,7 +937,7 @@
                     v-if="form.restrictedModels.length === 0"
                     class="text-sm text-gray-400 dark:text-gray-500"
                   >
-                    暂无限制的模型
+                    No restricted models
                   </span>
                 </div>
                 <div class="space-y-3">
@@ -929,7 +956,7 @@
                       v-if="availableQuickModels.length === 0"
                       class="text-sm italic text-gray-400 dark:text-gray-500"
                     >
-                      所有常用模型已在限制列表中
+                      All common models are already in the restriction list
                     </span>
                   </div>
 
@@ -938,7 +965,7 @@
                     <input
                       v-model="form.modelInput"
                       class="form-input flex-1 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 dark:placeholder-gray-400"
-                      placeholder="输入模型名称，按回车添加"
+                      placeholder="Enter a model name and press Enter to add"
                       type="text"
                       @keydown.enter.prevent="addRestrictedModel"
                     />
@@ -952,7 +979,7 @@
                   </div>
                 </div>
                 <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
-                  设置此API Key无法访问的模型，例如：claude-opus-4-20250514
+                  Models this API Key cannot access, e.g.: claude-opus-4-20250514
                 </p>
               </div>
             </div>
@@ -971,17 +998,17 @@
                 class="ml-2 cursor-pointer text-sm font-semibold text-gray-700 dark:text-gray-300"
                 for="editEnableClientRestriction"
               >
-                启用客户端限制
+                Enable client restriction
               </label>
             </div>
 
             <div v-if="form.enableClientRestriction" class="space-y-3">
               <div>
                 <label class="mb-2 block text-sm font-medium text-gray-600 dark:text-gray-400"
-                  >允许的客户端</label
+                  >Allowed clients</label
                 >
                 <p class="mb-3 text-xs text-gray-500 dark:text-gray-400">
-                  勾选允许使用此API Key的客户端
+                  Select the clients allowed to use this API Key
                 </p>
                 <div class="space-y-2">
                   <div v-for="client in supportedClients" :key="client.id" class="flex items-start">
@@ -1012,7 +1039,7 @@
               type="button"
               @click="$emit('close')"
             >
-              取消
+              Cancel
             </button>
             <button
               class="btn btn-primary flex-1 px-6 py-3 font-semibold"
@@ -1021,7 +1048,7 @@
             >
               <div v-if="loading" class="loading-spinner mr-2" />
               <i v-else class="fas fa-save mr-2" />
-              {{ loading ? '保存中...' : '保存修改' }}
+              {{ loading ? 'Saving...' : 'Save changes' }}
             </button>
           </div>
         </form>
@@ -1087,16 +1114,16 @@ const confirmModalConfig = ref({
   title: '',
   message: '',
   type: 'primary',
-  confirmText: '确认',
-  cancelText: '取消'
+  confirmText: 'Confirm',
+  cancelText: 'Cancel'
 })
 const confirmResolve = ref(null)
 
 const showConfirm = (
   title,
   message,
-  confirmText = '确认',
-  cancelText = '取消',
+  confirmText = 'Confirm',
+  cancelText = 'Cancel',
   type = 'primary'
 ) => {
   return new Promise((resolve) => {
@@ -1156,9 +1183,9 @@ const availableServices = [
 ]
 
 const payloadRuleValueTypeOptions = [
-  { value: 'string', label: '字符串' },
-  { value: 'number', label: '数字' },
-  { value: 'boolean', label: '布尔' },
+  { value: 'string', label: 'String' },
+  { value: 'number', label: 'Number' },
+  { value: 'boolean', label: 'Boolean' },
   { value: 'json', label: 'JSON' }
 ]
 
@@ -1286,7 +1313,7 @@ const buildPayloadRulesForSubmit = () => {
 
     if (rule.valueType === 'number') {
       if (!Number.isFinite(Number(rule.value))) {
-        showToast(`字段 ${rule.path} 的值不是合法数字`, 'error')
+        showToast(`Field ${rule.path} value is not a valid number`, 'error')
         return null
       }
       continue
@@ -1295,7 +1322,7 @@ const buildPayloadRulesForSubmit = () => {
     if (rule.valueType === 'boolean') {
       const normalized = rule.value.trim().toLowerCase()
       if (normalized !== 'true' && normalized !== 'false') {
-        showToast(`字段 ${rule.path} 的值必须是 true 或 false`, 'error')
+        showToast(`Field ${rule.path} value must be true or false`, 'error')
         return null
       }
       continue
@@ -1305,7 +1332,7 @@ const buildPayloadRulesForSubmit = () => {
       try {
         JSON.parse(rule.value)
       } catch (error) {
-        showToast(`字段 ${rule.path} 的值不是合法 JSON`, 'error')
+        showToast(`Field ${rule.path} value is not valid JSON`, 'error')
         return null
       }
     }
@@ -1328,10 +1355,10 @@ const updateApiKey = async () => {
   // 检查是否设置了时间窗口但费用限制为0
   if (form.rateLimitWindow && (!form.rateLimitCost || parseFloat(form.rateLimitCost) === 0)) {
     const confirmed = await showConfirm(
-      '费用限制提醒',
-      '您设置了时间窗口但费用限制为0，这意味着不会有费用限制。\n\n是否继续？',
-      '继续保存',
-      '返回修改',
+      'Cost limit reminder',
+      'You set a time window but the cost limit is 0, which means there is no cost limit.\n\n Continue?',
+      'Save anyway',
+      'Back to edit',
       'warning'
     )
     if (!confirmed) {
@@ -1477,10 +1504,10 @@ const updateApiKey = async () => {
       emit('success')
       emit('close')
     } else {
-      showToast(result.message || '更新失败', 'error')
+      showToast(result.message || 'Update failed', 'error')
     }
   } catch (error) {
-    showToast('更新失败', 'error')
+    showToast('Update failed', 'error')
   } finally {
     loading.value = false
   }
@@ -1622,9 +1649,9 @@ const refreshAccounts = async () => {
       localAccounts.value.grokGroups = allGroups.filter((g) => g.platform === 'grok')
     }
 
-    showToast('账号列表已刷新', 'success')
+    showToast('Account list refreshed', 'success')
   } catch (error) {
-    showToast('刷新账号列表失败', 'error')
+    showToast('Failed to refresh account list', 'error')
   } finally {
     accountsLoading.value = false
   }

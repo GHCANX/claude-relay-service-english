@@ -78,8 +78,8 @@ describe('PricingService - Long Context Pricing', () => {
     jest.clearAllMocks()
   })
 
-  describe('Claude 模型平坦计费（无 200K+ 加价）', () => {
-    it('199999 tokens - 应使用基础价格', () => {
+  describe('Claude models flat billing (no 200K+ surcharge)', () => {
+    it('199999 tokens - should use base price', () => {
       const usage = {
         input_tokens: 199999,
         output_tokens: 1000,
@@ -94,7 +94,7 @@ describe('PricingService - Long Context Pricing', () => {
       expect(result.pricing.output).toBe(0.000015) // 基础价格
     })
 
-    it('200001 tokens - Claude 模型应使用基础价格（无 200K+ 加价）', () => {
+    it('200001 tokens - Claude models should use base price (no 200K+ surcharge)', () => {
       const usage = {
         input_tokens: 200001,
         output_tokens: 1000,
@@ -110,7 +110,7 @@ describe('PricingService - Long Context Pricing', () => {
       expect(result.pricing.output).toBe(0.000015) // 基础价格
     })
 
-    it('分散在各类 token 中总计超过 200K 时 Claude 仍使用基础价格', () => {
+    it('Claude still uses base price when tokens spread across types total more than 200K', () => {
       const usage = {
         input_tokens: 150000,
         output_tokens: 10000,
@@ -128,7 +128,7 @@ describe('PricingService - Long Context Pricing', () => {
       expect(result.pricing.cacheRead).toBeCloseTo(0.0000003, 12) // 基础价格
     })
 
-    it('仅 cache tokens 超过 200K 时 Claude 也使用基础价格', () => {
+    it('Claude also uses base price when only cache tokens exceed 200K', () => {
       const usage = {
         input_tokens: 50000,
         output_tokens: 5000,
@@ -143,7 +143,7 @@ describe('PricingService - Long Context Pricing', () => {
       expect(result.pricing.input).toBe(0.000003) // 基础价格
     })
 
-    it('claude-sonnet-4-5 超过 200K 时也使用基础价格', () => {
+    it('claude-sonnet-4-5 also uses base price above 200K', () => {
       const usage = {
         input_tokens: 300000,
         output_tokens: 5000,
@@ -158,7 +158,7 @@ describe('PricingService - Long Context Pricing', () => {
       expect(result.pricing.output).toBe(0.000015) // 基础价格 $15/MTok
     })
 
-    it('claude-sonnet-4-6 超过 200K 时也使用基础价格', () => {
+    it('claude-sonnet-4-6 also uses base price above 200K', () => {
       const usage = {
         input_tokens: 500000,
         output_tokens: 10000,
@@ -174,8 +174,8 @@ describe('PricingService - Long Context Pricing', () => {
     })
   })
 
-  describe('详细缓存创建数据（ephemeral_5m / ephemeral_1h）', () => {
-    it('超过 200K 时 Claude 缓存价格仍使用基础价格', () => {
+  describe('detailed cache creation data (ephemeral_5m / ephemeral_1h)', () => {
+    it('Claude cache price still uses base price above 200K', () => {
       const usage = {
         input_tokens: 200001,
         output_tokens: 1000,
@@ -198,8 +198,8 @@ describe('PricingService - Long Context Pricing', () => {
     })
   })
 
-  describe('context-1m beta header 不影响 Claude 计费', () => {
-    it('无 [1m] 后缀但带 context-1m beta 且超过 200K，Claude 仍使用基础价格', () => {
+  describe('context-1m beta header does not affect Claude billing', () => {
+    it('None [1m] suffix but with context-1m beta and above 200K, Claude still uses base price', () => {
       const usage = {
         input_tokens: 210000,
         output_tokens: 1000,
@@ -217,8 +217,8 @@ describe('PricingService - Long Context Pricing', () => {
     })
   })
 
-  describe('Fast Mode 计费（Opus 4.6）', () => {
-    it('Opus 4.6 在 fast-mode beta + speed=fast 时应用 Fast Mode 6x', () => {
+  describe('Fast Mode billing (Opus 4.6)', () => {
+    it('Opus 4.6 with fast-mode beta + speed=applies Fast Mode 6x when fast', () => {
       const usage = {
         input_tokens: 100000,
         output_tokens: 20000,
@@ -240,7 +240,7 @@ describe('PricingService - Long Context Pricing', () => {
       expect(result.pricing.ephemeral1h).toBeCloseTo(0.00006, 12) // 0.00003 * 2
     })
 
-    it('Opus 4.6 在 fast-mode + [1m] 且超过 200K 时不叠加长上下文加价', () => {
+    it('Opus 4.6 with fast-mode + [1m] and above 200K, no long-context surcharge is stacked', () => {
       const usage = {
         input_tokens: 210000,
         output_tokens: 1000,
@@ -259,7 +259,7 @@ describe('PricingService - Long Context Pricing', () => {
       expect(result.pricing.output).toBeCloseTo(0.00015, 12)
     })
 
-    it('Opus 4.6 在 [1m] 且超过 200K、未开启 fast-mode 时保持基础价格', () => {
+    it('Opus 4.6 with [1m] and above 200K without fast-mode, keeps base price', () => {
       const usage = {
         input_tokens: 210000,
         output_tokens: 1000,
@@ -278,8 +278,8 @@ describe('PricingService - Long Context Pricing', () => {
     })
   })
 
-  describe('兼容性测试', () => {
-    it('非 [1m] 模型不受影响，始终使用基础价格', () => {
+  describe('Compatibility tests', () => {
+    it('non- [1m] model is unaffected, always uses base price', () => {
       const usage = {
         input_tokens: 250000,
         output_tokens: 1000,
@@ -297,7 +297,7 @@ describe('PricingService - Long Context Pricing', () => {
       expect(result.pricing.cacheRead).toBeCloseTo(0.0000003, 12) // 基础价格
     })
 
-    it('[1m] 模型未超过 200K 时使用基础价格', () => {
+    it('[1m] uses base price when model is under 200K', () => {
       const usage = {
         input_tokens: 100000,
         output_tokens: 1000,
@@ -312,7 +312,7 @@ describe('PricingService - Long Context Pricing', () => {
       expect(result.pricing.input).toBe(0.000003) // 基础价格
     })
 
-    it('无定价数据时返回 hasPricing=false', () => {
+    it('returns hasPricing when there is no pricing data=false', () => {
       const usage = {
         input_tokens: 250000,
         output_tokens: 1000
@@ -325,8 +325,8 @@ describe('PricingService - Long Context Pricing', () => {
     })
   })
 
-  describe('成本计算准确性（基础价格）', () => {
-    it('应正确以基础价格计算超过 200K 场景下的总成本', () => {
+  describe('Cost calculation accuracy (base price)', () => {
+    it('should correctly compute total cost at base price above 200K', () => {
       const usage = {
         input_tokens: 150000,
         output_tokens: 10000,

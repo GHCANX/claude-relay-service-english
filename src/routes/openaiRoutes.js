@@ -305,7 +305,7 @@ const handleResponses = async (req, res) => {
 
     if (!checkOpenAIPermissions(apiKeyData)) {
       logger.security(
-        `🚫 API Key ${apiKeyData.id || 'unknown'} 缺少 OpenAI 权限，拒绝访问 ${req.originalUrl}`
+        `🚫 API Key ${apiKeyData.id || 'unknown'} Missing OpenAI permission, access denied ${req.originalUrl}`
       )
       return res.status(403).json({
         error: {
@@ -471,7 +471,7 @@ const handleResponses = async (req, res) => {
       try {
         await openaiAccountService.updateCodexUsageSnapshot(accountId, codexUsageSnapshot)
       } catch (codexError) {
-        logger.error('⚠️ 更新 Codex 使用统计失败:', codexError)
+        logger.error('⚠️ Failed to update Codex usage stats:', codexError)
       }
     }
 
@@ -587,9 +587,9 @@ const handleResponses = async (req, res) => {
         logger.error(`⚠️ Failed to handle ${unauthorizedStatus} error response:`, parseError)
       }
 
-      const statusLabel = unauthorizedStatus === 401 ? '401错误' : '402错误'
-      const extraHint = unauthorizedStatus === 402 ? '，可能欠费' : ''
-      let reason = `OpenAI账号认证失败（${statusLabel}${extraHint}）`
+      const statusLabel = unauthorizedStatus === 401 ? '401 error' : '402 error'
+      const extraHint = unauthorizedStatus === 402 ? ', possibly in arrears' : ''
+      let reason = `OpenAI account authentication failed (${statusLabel}${extraHint})`
       if (errorData) {
         const messageCandidate =
           errorData.error &&
@@ -600,7 +600,7 @@ const handleResponses = async (req, res) => {
               ? errorData.message.trim()
               : null
         if (messageCandidate) {
-          reason = `OpenAI账号认证失败（${statusLabel}${extraHint}）：${messageCandidate}`
+          reason = `OpenAI account authentication failed (${statusLabel}${extraHint}): ${messageCandidate}`
         }
       }
 
@@ -914,24 +914,24 @@ const handleResponses = async (req, res) => {
     const status = error.statusCode || error.response?.status || 500
 
     if ((status === 401 || status === 402) && accountId) {
-      const statusLabel = status === 401 ? '401错误' : '402错误'
-      const extraHint = status === 402 ? '，可能欠费' : ''
-      let reason = `OpenAI账号认证失败（${statusLabel}${extraHint}）`
+      const statusLabel = status === 401 ? '401 error' : '402 error'
+      const extraHint = status === 402 ? ', possibly in arrears' : ''
+      let reason = `OpenAI account authentication failed (${statusLabel}${extraHint})`
       const errorData = error.response?.data
       if (errorData) {
         if (typeof errorData === 'string' && errorData.trim()) {
-          reason = `OpenAI账号认证失败（${statusLabel}${extraHint}）：${errorData.trim()}`
+          reason = `OpenAI account authentication failed (${statusLabel}${extraHint}): ${errorData.trim()}`
         } else if (
           errorData.error &&
           typeof errorData.error.message === 'string' &&
           errorData.error.message.trim()
         ) {
-          reason = `OpenAI账号认证失败（${statusLabel}${extraHint}）：${errorData.error.message.trim()}`
+          reason = `OpenAI account authentication failed (${statusLabel}${extraHint}): ${errorData.error.message.trim()}`
         } else if (typeof errorData.message === 'string' && errorData.message.trim()) {
-          reason = `OpenAI账号认证失败（${statusLabel}${extraHint}）：${errorData.message.trim()}`
+          reason = `OpenAI account authentication failed (${statusLabel}${extraHint}): ${errorData.message.trim()}`
         }
       } else if (error.message) {
-        reason = `OpenAI账号认证失败（${statusLabel}${extraHint}）：${error.message}`
+        reason = `OpenAI account authentication failed (${statusLabel}${extraHint}): ${error.message}`
       }
 
       try {
@@ -975,7 +975,7 @@ async function handleImages(req, res) {
   try {
     if (!checkOpenAIPermissions(apiKeyData)) {
       logger.security(
-        `🚫 API Key ${apiKeyData.id || 'unknown'} 缺少 OpenAI 权限，拒绝访问 ${req.originalUrl}`
+        `🚫 API Key ${apiKeyData.id || 'unknown'} Missing OpenAI permission, access denied ${req.originalUrl}`
       )
       return res.status(403).json({
         error: {
@@ -1130,15 +1130,15 @@ async function handleImages(req, res) {
       }
 
       if (upstream.status === 401 || upstream.status === 402) {
-        const statusLabel = upstream.status === 401 ? '401错误' : '402错误'
-        const extraHint = upstream.status === 402 ? '，可能欠费' : ''
-        let reason = `OpenAI账号认证失败（${statusLabel}${extraHint}）`
+        const statusLabel = upstream.status === 401 ? '401 error' : '402 error'
+        const extraHint = upstream.status === 402 ? ', possibly in arrears' : ''
+        let reason = `OpenAI account authentication failed (${statusLabel}${extraHint})`
         const messageCandidate =
           errorData && errorData.error && typeof errorData.error.message === 'string'
             ? errorData.error.message.trim()
             : null
         if (messageCandidate) {
-          reason = `${reason}：${messageCandidate}`
+          reason = `${reason}: ${messageCandidate}`
         }
         logger.warn(`🔐 ${statusLabel} detected for OpenAI account ${accountId} (images bridge)`)
 
@@ -1316,14 +1316,14 @@ async function handleImages(req, res) {
     const status = error.statusCode || error.response?.status || 500
 
     if ((status === 401 || status === 402) && accountId) {
-      const statusLabel = status === 401 ? '401错误' : '402错误'
-      const extraHint = status === 402 ? '，可能欠费' : ''
+      const statusLabel = status === 401 ? '401 error' : '402 error'
+      const extraHint = status === 402 ? ', possibly in arrears' : ''
       try {
         await unifiedOpenAIScheduler.markAccountUnauthorized(
           accountId,
           'openai',
           sessionHash,
-          `OpenAI账号认证失败（${statusLabel}${extraHint}）`
+          `OpenAI account authentication failed (${statusLabel}${extraHint})`
         )
       } catch (markError) {
         logger.error('❌ Failed to mark OpenAI account unauthorized (images bridge):', markError)

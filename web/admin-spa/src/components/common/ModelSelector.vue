@@ -11,7 +11,7 @@
       <option v-for="m in models" :key="m.value" :value="m.value">
         {{ m.label }}
       </option>
-      <option value="__custom__">自定义模型...</option>
+      <option value="__custom__">Custom model...</option>
     </select>
 
     <!-- 自定义输入模式 -->
@@ -27,7 +27,7 @@
       <button
         class="flex-shrink-0 rounded-lg border border-gray-200 bg-gray-50 px-2 py-1 text-xs text-gray-500 transition hover:bg-gray-100 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600"
         :disabled="disabled"
-        title="返回列表"
+        title="Back to list"
         @click="exitCustomMode"
       >
         <i class="fas fa-list text-[10px]" />
@@ -43,7 +43,7 @@ const props = defineProps({
   modelValue: { type: String, default: '' },
   models: { type: Array, default: () => [] },
   disabled: { type: Boolean, default: false },
-  placeholder: { type: String, default: '输入模型 ID...' }
+  placeholder: { type: String, default: 'Enter model ID...' }
 })
 
 const emit = defineEmits(['update:modelValue'])

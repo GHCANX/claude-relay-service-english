@@ -2960,7 +2960,7 @@ async function handleAnthropicMessagesToGemini(req, res, { vendor, baseModel }) 
     })
 
     // 2. 打印安全日志，绝对不会崩
-    logger.error(`❌ [Critical] Failed to start Gemini stream. 错误详情:\n${safeErrorDetails}`)
+    logger.error(`❌ [Critical] Failed to start Gemini stream. Error details:\n${safeErrorDetails}`)
 
     const sanitized = sanitizeUpstreamError(error)
 

@@ -163,7 +163,7 @@ check_node_version() {
 
 # 安装Node.js 18+
 install_nodejs() {
-    print_info "开始安装 Node.js 18+"
+    print_info "Starting Node.js 18+ installation"
     
     case $OS in
         "debian")
@@ -180,30 +180,30 @@ install_nodejs() {
             ;;
         "macos")
             if ! command_exists brew; then
-                print_error "请先安装 Homebrew: https://brew.sh"
+                print_error "Please install Homebrew first: https://brew.sh"
                 return 1
             fi
             brew install node@18
             ;;
         *)
-            print_error "不支持的操作系统，请手动安装 Node.js 18+"
+            print_error "Unsupported operating system, please install Node.js 18+ manually"
             return 1
             ;;
     esac
     
     # 验证安装
     if check_node_version; then
-        print_success "Node.js 安装成功: $(node -v)"
+        print_success "Node.js installed successfully: $(node -v)"
         return 0
     else
-        print_error "Node.js 安装失败或版本不符合要求"
+        print_error "Node.js installation failed or version does not meet requirements"
         return 1
     fi
 }
 
 # 安装基础依赖
 install_dependencies() {
-    print_info "检查并安装基础依赖..."
+    print_info "Checking and installing base dependencies..."
     
     local deps_to_install=()
     
@@ -229,7 +229,7 @@ install_dependencies() {
     
     # 安装缺失的依赖
     if [ ${#deps_to_install[@]} -gt 0 ]; then
-        print_info "需要安装: ${deps_to_install[*]}"
+        print_info "Requires installation: ${deps_to_install[*]}"
         case $OS in
             "debian")
                 sudo $PACKAGE_MANAGER update
@@ -249,18 +249,18 @@ install_dependencies() {
     
     # 检查 Node.js
     if ! check_node_version; then
-        print_warning "未检测到 Node.js 18+ 版本"
+        print_warning "Node.js 18+ not detected"
         install_nodejs || return 1
     else
-        print_success "Node.js 版本检查通过: $(node -v)"
+        print_success "Node.js version check passed: $(node -v)"
     fi
     
     # 检查 npm
     if ! command_exists npm; then
-        print_error "npm 未安装"
+        print_error "npm is not installed"
         return 1
     else
-        print_success "npm 版本: $(npm -v)"
+        print_success "npm version: $(npm -v)"
     fi
     
     return 0
@@ -268,25 +268,25 @@ install_dependencies() {
 
 # 检查Redis
 check_redis() {
-    print_info "检查 Redis 配置..."
+    print_info "Checking Redis configuration..."
     
     # 交互式询问Redis配置
-    echo -e "\n${BLUE}Redis 配置${NC}"
-    echo -n "Redis 地址 (默认: $DEFAULT_REDIS_HOST): "
+    echo -e "\n${BLUE} Redis configuration ${NC}"
+    echo -n "Redis host (default: $DEFAULT_REDIS_HOST): "
     read input
     REDIS_HOST=${input:-$DEFAULT_REDIS_HOST}
     
-    echo -n "Redis 端口 (默认: $DEFAULT_REDIS_PORT): "
+    echo -n "Redis port (default: $DEFAULT_REDIS_PORT): "
     read input
     REDIS_PORT=${input:-$DEFAULT_REDIS_PORT}
     
-    echo -n "Redis 密码 (默认: 无密码): "
+    echo -n "Redis password (default: none): "
     read -s input
     echo
     REDIS_PASSWORD=${input:-$DEFAULT_REDIS_PASSWORD}
     
     # 测试Redis连接
-    print_info "测试 Redis 连接..."
+    print_info "Testing Redis connection..."
     if command_exists redis-cli; then
         local redis_args=(-h "$REDIS_HOST" -p "$REDIS_PORT")
         if [ -n "$REDIS_PASSWORD" ]; then
@@ -294,20 +294,20 @@ check_redis() {
         fi
 
         if redis-cli "${redis_args[@]}" ping 2>/dev/null | grep -q "PONG"; then
-            print_success "Redis 连接成功"
+            print_success "Redis connected successfully"
             return 0
         else
-            print_error "Redis 连接失败"
+            print_error "Redis connection failed"
             return 1
         fi
     else
-        print_warning "redis-cli 未安装，跳过连接测试"
+        print_warning "redis-cli not installed, skipping connection test"
         # 仅检查端口是否开放
         if check_port $REDIS_PORT; then
-            print_info "检测到端口 $REDIS_PORT 已开放"
+            print_info "Detected port $REDIS_PORT is open"
             return 0
         else
-            print_warning "端口 $REDIS_PORT 未开放，请确保 Redis 正在运行"
+            print_warning "Port $REDIS_PORT is not open, make sure Redis is running"
             return 1
         fi
     fi
@@ -315,7 +315,7 @@ check_redis() {
 
 # 安装本地Redis（可选）
 install_local_redis() {
-    print_info "是否需要在本地安装 Redis？(y/N): "
+    print_info "Install Redis locally? (y/N): "
     read -n 1 install_redis
     echo
     
@@ -345,12 +345,12 @@ install_local_redis() {
             brew services start redis
             ;;
         *)
-            print_error "不支持的操作系统，请手动安装 Redis"
+            print_error "Unsupported operating system, please install Redis manually"
             return 1
             ;;
     esac
     
-    print_success "Redis 安装完成"
+    print_success "Redis installation complete"
     return 0
 }
 
@@ -370,7 +370,7 @@ persist_install_path() {
 
     mkdir -p "$conf_dir" 2>/dev/null || true
     if ! { echo "INSTALL_DIR=\"$INSTALL_DIR\"" > "$conf_file" && echo "APP_DIR=\"$APP_DIR\"" >> "$conf_file"; }; then
-        print_warning "无法写入 $conf_file，后续 update 可能找不到安装目录"
+        print_warning "Unable to write $conf_file, later updates may not find the install directory"
         return 1
     fi
     return 0
@@ -378,23 +378,23 @@ persist_install_path() {
 
 # 安装服务
 install_service() {
-    print_info "开始安装 Claude Relay Service..."
+    print_info "Starting Claude Relay Service installation..."
     
     # 询问安装目录
-    echo -n "安装目录 (默认: $DEFAULT_INSTALL_DIR): "
+    echo -n "Install directory (default: $DEFAULT_INSTALL_DIR): "
     read input
     INSTALL_DIR=${input:-$DEFAULT_INSTALL_DIR}
     APP_DIR="$INSTALL_DIR/app"
     
     # 询问服务端口
-    echo -n "服务端口 (默认: $DEFAULT_APP_PORT): "
+    echo -n "Service port (default: $DEFAULT_APP_PORT): "
     read input
     APP_PORT=${input:-$DEFAULT_APP_PORT}
     
     # 检查端口是否被占用
     if check_port $APP_PORT; then
-        print_warning "端口 $APP_PORT 已被占用"
-        echo -n "是否继续？(y/N): "
+        print_warning "Port $APP_PORT is already in use"
+        echo -n "Continue? (y/N): "
         read -n 1 continue_install
         echo
         if [[ ! "$continue_install" =~ ^[Yy]$ ]]; then
@@ -404,8 +404,8 @@ install_service() {
     
     # 检查是否已安装
     if check_installation; then
-        print_warning "检测到已安装的服务"
-        echo -n "是否要重新安装？(y/N): "
+        print_warning "Installed service detected"
+        echo -n "Reinstall? (y/N): "
         read -n 1 reinstall
         echo
         if [[ ! "$reinstall" =~ ^[Yy]$ ]]; then
@@ -417,13 +417,13 @@ install_service() {
     mkdir -p "$INSTALL_DIR"
     
     # 克隆项目
-    print_info "克隆项目代码..."
+    print_info "Cloning project code..."
     if [ -d "$APP_DIR" ]; then
         rm -rf "$APP_DIR"
     fi
     
     if ! git clone https://github.com/Wei-Shaw/claude-relay-service.git "$APP_DIR"; then
-        print_error "克隆项目失败"
+        print_error "Failed to clone project"
         return 1
     fi
     
@@ -431,17 +431,17 @@ install_service() {
     cd "$APP_DIR"
     
     # 安装npm依赖
-    print_info "安装项目依赖..."
+    print_info "Installing project dependencies..."
     npm install
     
     # 确保脚本有执行权限（仅在权限不正确时设置）
     if [ -f "$APP_DIR/scripts/manage.sh" ] && [ ! -x "$APP_DIR/scripts/manage.sh" ]; then
         chmod +x "$APP_DIR/scripts/manage.sh"
-        print_success "已设置脚本执行权限"
+        print_success "Script execute permission set"
     fi
     
     # 创建配置文件
-    print_info "创建配置文件..."
+    print_info "Creating config files..."
     
     # 复制示例配置
     if [ -f "config/config.example.js" ]; then
@@ -470,18 +470,18 @@ LOG_LEVEL=info
 EOF
     
     # 运行setup命令
-    print_info "运行初始化设置..."
+    print_info "Running initial setup..."
     npm run setup
     
     # 获取预构建的前端文件
-    print_info "获取预构建的前端文件..."
+    print_info "Fetching prebuilt frontend files..."
     
     # 创建目标目录
     mkdir -p web/admin-spa/dist
     
     # 从 web-dist 分支获取构建好的文件
     if git ls-remote --heads origin web-dist | grep -q web-dist; then
-        print_info "从 web-dist 分支下载前端文件..."
+        print_info "Downloading frontend files from the web-dist branch..."
         
         # 创建临时目录用于 clone
         TEMP_CLONE_DIR=$(mktemp -d)
@@ -506,36 +506,36 @@ EOF
         # 清理临时目录
         rm -rf "$TEMP_CLONE_DIR"
         
-        print_success "前端文件下载完成"
+        print_success "Frontend files downloaded"
     else
-        print_warning "web-dist 分支不存在，尝试本地构建..."
+        print_warning "web-dist branch not found, trying a local build..."
         
         # 检查是否有 Node.js 和 npm
         if command_exists npm; then
             # 回退到原始构建方式
             if [ -f "web/admin-spa/package.json" ]; then
-                print_info "开始本地构建前端..."
+                print_info "Starting local frontend build..."
                 cd web/admin-spa
                 npm install
                 npm run build
                 cd ../..
-                print_success "前端本地构建完成"
+                print_success "Frontend local build complete"
             else
-                print_error "无法找到前端项目文件"
+                print_error "Frontend project files not found"
             fi
         else
-            print_error "无法获取前端文件，且本地环境不支持构建"
-            print_info "请确保仓库已正确配置 web-dist 分支"
+            print_error "Unable to obtain frontend files, and the local environment cannot build them"
+            print_info "Make sure the repository has the web-dist branch configured correctly"
         fi
     fi
     
     # 创建软链接
     create_symlink
     
-    print_success "安装完成！"
+    print_success "Installation complete!"
     
     # 自动启动服务
-    print_info "正在启动服务..."
+    print_info "Starting service..."
     start_service
     
     # 等待服务启动
@@ -547,29 +547,29 @@ EOF
     # 获取公网IP
     local public_ip=$(get_public_ip)
     
-    echo -e "\n${GREEN}服务已成功安装并启动！${NC}"
-    echo -e "\n${YELLOW}访问地址：${NC}"
-    echo -e "  本地 Web: ${GREEN}http://localhost:$APP_PORT/web${NC}"
-    echo -e "  本地 API: ${GREEN}http://localhost:$APP_PORT/api/v1${NC}"
+    echo -e "\n${GREEN} Service installed and started successfully! ${NC}"
+    echo -e "\n${YELLOW} Address: ${NC}"
+    echo -e "  Local Web: ${GREEN}http://localhost:$APP_PORT/web${NC}"
+    echo -e "  Local API: ${GREEN}http://localhost:$APP_PORT/api/v1${NC}"
     if [ "$public_ip" != "localhost" ]; then
-        echo -e "  公网 Web: ${GREEN}http://$public_ip:$APP_PORT/web${NC}"
-        echo -e "  公网 API: ${GREEN}http://$public_ip:$APP_PORT/api/v1${NC}"
+        echo -e "  Public Web: ${GREEN}http://$public_ip:$APP_PORT/web${NC}"
+        echo -e "  Public API: ${GREEN}http://$public_ip:$APP_PORT/api/v1${NC}"
     fi
-    echo -e "\n${YELLOW}管理命令：${NC}"
-    echo "  查看状态: crs status"
-    echo "  停止服务: crs stop"
-    echo "  重启服务: crs restart"
+    echo -e "\n${YELLOW} Management commands: ${NC}"
+    echo "  View status: crs status"
+    echo "  Stop service: crs stop"
+    echo "  Restart service: crs restart"
 }
 
 
 # 更新服务
 update_service() {
     if ! check_installation; then
-        print_error "服务未安装，请先运行: $0 install"
+        print_error "Service not installed, run first: $0 install"
         return 1
     fi
     
-    print_info "更新 Claude Relay Service..."
+    print_info "Updating Claude Relay Service..."
     
     cd "$APP_DIR"
     
@@ -577,47 +577,47 @@ update_service() {
     local was_running=false
     if pgrep -f "node.*src/app.js" > /dev/null; then
         was_running=true
-        print_info "检测到服务正在运行，将在更新后自动重启..."
+        print_info "Service is running, it will restart automatically after updating..."
         stop_service
     fi
     
     # 备份配置文件（只备份.env，config.js可从example恢复）
-    print_info "备份配置文件..."
+    print_info "Backing up config files..."
     if [ -f ".env" ]; then
         cp .env .env.backup.$(date +%Y%m%d%H%M%S)
     fi
     
     # 检查本地修改
-    print_info "检查本地文件修改..."
+    print_info "Checking local file changes..."
     local has_changes=false
     if git status --porcelain | grep -v "^??" | grep -q .; then
         has_changes=true
-        print_warning "检测到本地文件已修改："
+        print_warning "Local files have been modified:"
         git status --short | grep -v "^??"
         echo ""
-        echo -e "${YELLOW}警告：更新将使用远程版本覆盖本地修改！${NC}"
+        echo -e "${YELLOW} Warning: updating will overwrite local changes with the remote version! ${NC}"
         
         # 创建本地修改的备份
         local backup_branch="backup-$(date +%Y%m%d-%H%M%S)"
-        print_info "创建本地修改备份分支: $backup_branch"
+        print_info "Creating backup branch for local changes: $backup_branch"
         git stash push -m "Backup before update $(date +%Y-%m-%d)" >/dev/null 2>&1
         git branch "$backup_branch" 2>/dev/null || true
         
-        echo -e "${GREEN}已创建备份分支: $backup_branch${NC}"
-        echo "如需恢复，可执行: git checkout $backup_branch"
+        echo -e "${GREEN} Created backup branch: $backup_branch${NC}"
+        echo "To restore, run: git checkout $backup_branch"
         echo ""
         
-        echo -n "是否继续更新？(y/N): "
+        echo -n "Continue updating? (y/N): "
         read -n 1 confirm_update
         echo
         
         if [[ ! "$confirm_update" =~ ^[Yy]$ ]]; then
-            print_info "已取消更新"
+            print_info "Update cancelled"
             # 恢复 stash 的修改
             git stash pop >/dev/null 2>&1 || true
             # 如果之前在运行，重新启动服务
             if [ "$was_running" = true ]; then
-                print_info "重新启动服务..."
+                print_info "Restarting service..."
                 start_service
             fi
             return 0
@@ -625,20 +625,20 @@ update_service() {
     fi
     
     # 获取最新代码（强制使用远程版本）
-    print_info "获取最新代码..."
+    print_info "Fetching latest code..."
     
     # 先获取远程更新
     if ! git fetch origin main; then
-        print_error "获取远程代码失败，请检查网络连接"
+        print_error "Failed to fetch remote code, check your network connection"
         return 1
     fi
     
     # 强制重置到远程版本
-    print_info "应用远程更新..."
+    print_info "Applying remote updates..."
     if ! git reset --hard origin/main; then
-        print_error "重置到远程版本失败"
+        print_error "Failed to reset to the remote version"
         # 尝试恢复
-        print_info "尝试恢复..."
+        print_info "Trying to restore..."
         git reset --hard HEAD
         return 1
     fi
@@ -646,10 +646,10 @@ update_service() {
     # 清理未跟踪的文件（可选，保留用户新建的文件）
     # git clean -fd  # 注释掉，避免删除用户的新文件
     
-    print_success "代码已更新到最新版本"
+    print_success "Code updated to the latest version"
     
     # 更新依赖
-    print_info "更新依赖..."
+    print_info "Updating dependencies..."
     npm install
     
     # 确保脚本有执行权限（仅在权限不正确时设置）
@@ -658,14 +658,14 @@ update_service() {
     fi
     
     # 获取最新的预构建前端文件
-    print_info "更新前端文件..."
+    print_info "Updating frontend files..."
     
     # 创建目标目录
     mkdir -p web/admin-spa/dist
     
     # 清理旧的前端文件（保留用户自定义文件）
     if [ -d "web/admin-spa/dist" ]; then
-        print_info "清理旧的前端文件..."
+        print_info "Cleaning up old frontend files..."
         # 只删除已知的前端文件，保留用户可能添加的自定义文件
         rm -rf web/admin-spa/dist/assets 2>/dev/null
         rm -f web/admin-spa/dist/index.html 2>/dev/null
@@ -674,21 +674,21 @@ update_service() {
     
     # 从 web-dist 分支获取构建好的文件
     if git ls-remote --heads origin web-dist | grep -q web-dist; then
-        print_info "从 web-dist 分支下载最新前端文件..."
+        print_info "Downloading the latest frontend files from the web-dist branch..."
         
         # 创建临时目录用于 clone
         TEMP_CLONE_DIR=$(mktemp -d)
         
         # 添加错误处理
         if [ ! -d "$TEMP_CLONE_DIR" ]; then
-            print_error "无法创建临时目录"
+            print_error "Unable to create temporary directory"
             return 1
         fi
         
         # 使用 sparse-checkout 来只获取需要的文件，添加重试机制
         local clone_success=false
         for attempt in 1 2 3; do
-            print_info "尝试下载前端文件 (第 $attempt 次)..."
+            print_info "Trying to download frontend files (attempt $attempt)..."
             
             if git clone --depth 1 --branch web-dist --single-branch \
                 https://github.com/Wei-Shaw/claude-relay-service.git \
@@ -705,13 +705,13 @@ update_service() {
             fi
             
             if [ $attempt -lt 3 ]; then
-                print_warning "下载失败，等待 2 秒后重试..."
+                print_warning "Download failed, retrying in 2 seconds..."
                 sleep 2
             fi
         done
         
         if [ "$clone_success" = false ]; then
-            print_error "无法下载前端文件"
+            print_error "Unable to download frontend files"
             rm -rf "$TEMP_CLONE_DIR"
             return 1
         fi
@@ -727,26 +727,26 @@ update_service() {
         # 清理临时目录
         rm -rf "$TEMP_CLONE_DIR"
         
-        print_success "前端文件更新完成"
+        print_success "Frontend files updated"
     else
-        print_warning "web-dist 分支不存在，尝试本地构建..."
+        print_warning "web-dist branch not found, trying a local build..."
         
         # 检查是否有 Node.js 和 npm
         if command_exists npm; then
             # 回退到原始构建方式
             if [ -f "web/admin-spa/package.json" ]; then
-                print_info "开始本地构建前端..."
+                print_info "Starting local frontend build..."
                 cd web/admin-spa
                 npm install
                 npm run build
                 cd ../..
-                print_success "前端本地构建完成"
+                print_success "Frontend local build complete"
             else
-                print_error "无法找到前端项目文件"
+                print_error "Frontend project files not found"
             fi
         else
-            print_error "无法获取前端文件，且本地环境不支持构建"
-            print_info "请确保仓库已正确配置 web-dist 分支"
+            print_error "Unable to obtain frontend files, and the local environment cannot build them"
+            print_info "Make sure the repository has the web-dist branch configured correctly"
         fi
     fi
     
@@ -758,36 +758,36 @@ update_service() {
     
     # 如果之前在运行，则重新启动服务
     if [ "$was_running" = true ]; then
-        print_info "重新启动服务..."
+        print_info "Restarting service..."
         start_service
     fi
     
-    print_success "更新完成！"
+    print_success "Update complete!"
     
     # 显示更新摘要
     echo ""
-    echo -e "${BLUE}=== 更新摘要 ===${NC}"
+    echo -e "${BLUE}=== Update summary ===${NC}"
     
     # 显示版本信息
     if [ -f "$APP_DIR/VERSION" ]; then
-        echo -e "当前版本: ${GREEN}$(cat "$APP_DIR/VERSION")${NC}"
+        echo -e "Current version: ${GREEN}$(cat "$APP_DIR/VERSION")${NC}"
     fi
     
     # 显示最新的提交信息
     local latest_commit=$(git log -1 --oneline 2>/dev/null)
     if [ -n "$latest_commit" ]; then
-        echo -e "最新提交: ${GREEN}$latest_commit${NC}"
+        echo -e "Latest commit: ${GREEN}$latest_commit${NC}"
     fi
     
     # 显示备份信息
-    echo -e "\n${YELLOW}配置文件备份：${NC}"
-    ls -la .env.backup.* 2>/dev/null | tail -3 || echo "  无备份文件"
+    echo -e "\n${YELLOW} Config file backup: ${NC}"
+    ls -la .env.backup.* 2>/dev/null | tail -3 || echo "  No backup file"
     
     # 提醒用户检查配置
-    echo -e "\n${YELLOW}提示：${NC}"
-    echo "  - 配置文件已自动备份"
-    echo "  - 如有本地修改已保存到备份分支"
-    echo "  - 建议检查 .env 和 config/config.js 配置"
+    echo -e "\n${YELLOW} Tip: ${NC}"
+    echo "  - config file was backed up automatically"
+    echo "  - local changes (if any) were saved to a backup branch"
+    echo "  - check your .env and config/config.js configuration"
     
     echo -e "\n${BLUE}==================${NC}"
 }
@@ -795,19 +795,19 @@ update_service() {
 # 卸载服务
 uninstall_service() {
     if [ -z "$INSTALL_DIR" ]; then
-        echo -n "请输入安装目录 (默认: $DEFAULT_INSTALL_DIR): "
+        echo -n "Enter install directory (default: $DEFAULT_INSTALL_DIR): "
         read input
         INSTALL_DIR=${input:-$DEFAULT_INSTALL_DIR}
         APP_DIR="$INSTALL_DIR/app"
     fi
     
     if [ ! -d "$INSTALL_DIR" ]; then
-        print_error "安装目录不存在"
+        print_error "Install directory does not exist"
         return 1
     fi
     
-    print_warning "即将卸载 Claude Relay Service"
-    echo -n "确定要卸载吗？(y/N): "
+    print_warning "About to uninstall Claude Relay Service"
+    echo -n "Are you sure you want to uninstall? (y/N): "
     read -n 1 confirm
     echo
     
@@ -819,7 +819,7 @@ uninstall_service() {
     stop_service
     
     # 备份数据
-    echo -n "是否备份数据？(y/N): "
+    echo -n "Back up data? (y/N): "
     read -n 1 backup
     echo
     
@@ -837,29 +837,29 @@ uninstall_service() {
             cp "$APP_DIR/config/config.js" "$backup_dir/"
         fi
         
-        print_success "数据已备份到: $backup_dir"
+        print_success "Data backed up to: $backup_dir"
     fi
     
     # 删除安装目录
     rm -rf "$INSTALL_DIR"
     
-    print_success "卸载完成！"
+    print_success "Uninstall complete!"
 }
 
 # 启动服务
 start_service() {
     if ! check_installation; then
-        print_error "服务未安装，请先运行: $0 install"
+        print_error "Service not installed, run first: $0 install"
         return 1
     fi
     
-    print_info "启动服务..."
+    print_info "Starting service..."
     
     cd "$APP_DIR"
     
     # 检查是否已运行
     if pgrep -f "node.*src/app.js" > /dev/null; then
-        print_warning "服务已在运行"
+        print_warning "Service is already running"
         return 0
     fi
     
@@ -868,17 +868,17 @@ start_service() {
     
     # 检查pm2是否可用并且不是从package.json脚本调用的
     if command_exists pm2 && [ "$1" != "--no-pm2" ]; then
-        print_info "使用 pm2 启动服务..."
+        print_info "Starting service with pm2..."
         # 直接使用pm2启动，避免循环调用
         pm2 start "$APP_DIR/src/app.js" --name "claude-relay" --log "$APP_DIR/logs/pm2.log" 2>/dev/null
         sleep 2
         
         # 检查是否启动成功
         if pm2 list 2>/dev/null | grep -q "claude-relay"; then
-            print_success "服务已通过 pm2 启动"
+            print_success "Service started via pm2"
             pm2 save 2>/dev/null || true
         else
-            print_warning "pm2 启动失败，尝试直接启动..."
+            print_warning "pm2 failed to start, trying to start directly..."
             start_service_direct
         fi
     else
@@ -891,9 +891,9 @@ start_service() {
     if pgrep -f "node.*src/app.js" > /dev/null; then
         show_status
     else
-        print_error "服务启动失败，请查看日志: $APP_DIR/logs/service.log"
+        print_error "Service failed to start, check the logs: $APP_DIR/logs/service.log"
         if [ -f "$APP_DIR/logs/service.log" ]; then
-            echo "最近的错误日志："
+            echo "Recent error logs:"
             tail -n 20 "$APP_DIR/logs/service.log"
         fi
         return 1
@@ -902,7 +902,7 @@ start_service() {
 
 # 直接启动服务（不使用pm2）
 start_service_direct() {
-    print_info "使用后台进程启动服务..."
+    print_info "Starting service as a background process..."
     
     # 使用setsid创建新会话，确保进程完全脱离终端
     if command_exists setsid; then
@@ -915,10 +915,10 @@ start_service_direct() {
         local real_pid=$(pgrep -f "node.*src/app.js" | head -1)
         if [ -n "$real_pid" ]; then
             echo $real_pid > "$APP_DIR/.pid"
-            print_success "服务已在后台启动 (PID: $real_pid)"
+            print_success "Service started in background (PID: $real_pid)"
         else
             echo $pid > "$APP_DIR/.pid"
-            print_success "服务已在后台启动 (PID: $pid)"
+            print_success "Service started in background (PID: $pid)"
         fi
     else
         # 备用方式：使用nohup和disown
@@ -926,13 +926,13 @@ start_service_direct() {
         local pid=$!
         disown $pid 2>/dev/null || true
         echo $pid > "$APP_DIR/.pid"
-        print_success "服务已在后台启动 (PID: $pid)"
+        print_success "Service started in background (PID: $pid)"
     fi
 }
 
 # 停止服务
 stop_service() {
-    print_info "停止服务..."
+    print_info "Stopping service..."
     
     # 尝试使用pm2停止
     if command_exists pm2 && [ -n "$APP_DIR" ] && [ -d "$APP_DIR" ]; then
@@ -957,7 +957,7 @@ stop_service() {
     local wait_count=0
     while pgrep -f "node.*src/app.js" > /dev/null; do
         if [ $wait_count -ge 10 ]; then
-            print_warning "进程停止超时，尝试强制终止..."
+            print_warning "Process stop timed out, trying to force-kill..."
             pkill -9 -f "node.*src/app.js" 2>/dev/null || true
             sleep 1
             break
@@ -968,20 +968,20 @@ stop_service() {
     
     # 最终确认进程已停止
     if pgrep -f "node.*src/app.js" > /dev/null; then
-        print_error "无法完全停止服务进程"
+        print_error "Unable to fully stop the service process"
         return 1
     fi
     
-    print_success "服务已停止"
+    print_success "Service stopped"
 }
 
 # 重启服务
 restart_service() {
-    print_info "重启服务..."
+    print_info "Restarting service..."
     
     # 停止服务并检查结果
     if ! stop_service; then
-        print_error "停止服务失败"
+        print_error "Failed to stop service"
         return 1
     fi
     
@@ -1001,41 +1001,41 @@ restart_service() {
         
         retry_count=$((retry_count + 1))
         if [ $retry_count -lt 3 ]; then
-            print_warning "启动失败，等待2秒后重试（第 $retry_count 次）..."
+            print_warning "Start failed, retrying in 2 seconds (attempt $retry_count)..."
             sleep 2
         fi
     done
     
-    print_error "重启服务失败"
+    print_error "Failed to restart service"
     return 1
 }
 
 # 更新模型价格
 update_model_pricing() {
     if ! check_installation; then
-        print_error "服务未安装，请先运行: $0 install"
+        print_error "Service not installed, run first: $0 install"
         return 1
     fi
     
-    print_info "更新模型价格数据..."
+    print_info "Updating model pricing data..."
     
     cd "$APP_DIR"
     
     # 运行更新脚本
     if npm run update:pricing; then
-        print_success "模型价格数据更新完成"
+        print_success "Model pricing data updated"
         
         # 显示更新后的信息
         if [ -f "data/model_pricing.json" ]; then
             local model_count=$(grep -o '"[^"]*"\s*:' data/model_pricing.json | wc -l)
             local file_size=$(du -h data/model_pricing.json | cut -f1)
-            echo -e "\n更新信息:"
-            echo -e "  模型数量: ${GREEN}$model_count${NC}"
-            echo -e "  文件大小: ${GREEN}$file_size${NC}"
-            echo -e "  文件位置: $APP_DIR/data/model_pricing.json"
+            echo -e "\n Update info:"
+            echo -e "  Model count: ${GREEN}$model_count${NC}"
+            echo -e "  File size: ${GREEN}$file_size${NC}"
+            echo -e "  File location: $APP_DIR/data/model_pricing.json"
         fi
     else
-        print_error "模型价格数据更新失败"
+        print_error "Model pricing data update failed"
         return 1
     fi
 }
@@ -1043,7 +1043,7 @@ update_model_pricing() {
 # 切换分支
 switch_branch() {
     if ! check_installation; then
-        print_error "服务未安装，请先运行: $0 install"
+        print_error "Service not installed, run first: $0 install"
         return 1
     fi
     
@@ -1052,25 +1052,25 @@ switch_branch() {
     # 获取当前分支
     local current_branch=$(git branch --show-current 2>/dev/null)
     if [ -z "$current_branch" ]; then
-        print_error "无法获取当前分支信息"
+        print_error "Unable to get current branch info"
         return 1
     fi
     
-    print_info "当前分支: ${GREEN}$current_branch${NC}"
+    print_info "Current branch: ${GREEN}$current_branch${NC}"
     
     # 获取所有远程分支
-    print_info "获取远程分支列表..."
+    print_info "Fetching remote branch list..."
     git fetch origin --prune >/dev/null 2>&1
     
     # 显示可用分支
-    echo -e "\n${YELLOW}可用分支：${NC}"
+    echo -e "\n${YELLOW} Available branches: ${NC}"
     local branches=$(git branch -r | grep -v HEAD | sed 's/origin\///' | sed 's/^ *//')
     local branch_array=()
     local i=1
     
     while IFS= read -r branch; do
         if [ "$branch" = "$current_branch" ]; then
-            echo -e "  $i) $branch ${GREEN}(当前)${NC}"
+            echo -e "  $i) $branch ${GREEN} (current) ${NC}"
         else
             echo "  $i) $branch"
         fi
@@ -1079,13 +1079,13 @@ switch_branch() {
     done <<< "$branches"
     
     echo ""
-    echo -n "请选择要切换的分支 (输入编号或分支名，0 取消): "
+    echo -n "Select the branch to switch to (enter number or branch name, 0 to cancel): "
     read branch_choice
     
     # 处理用户输入
     local target_branch=""
     if [ "$branch_choice" = "0" ]; then
-        print_info "已取消切换"
+        print_info "Switch cancelled"
         return 0
     elif [[ "$branch_choice" =~ ^[0-9]+$ ]]; then
         # 用户输入的是编号
@@ -1093,7 +1093,7 @@ switch_branch() {
         if [ $index -ge 0 ] && [ $index -lt ${#branch_array[@]} ]; then
             target_branch="${branch_array[$index]}"
         else
-            print_error "无效的编号"
+            print_error "Invalid number"
             return 1
         fi
     else
@@ -1101,29 +1101,29 @@ switch_branch() {
         target_branch="$branch_choice"
         # 验证分支是否存在
         if ! echo "$branches" | grep -q "^$target_branch$"; then
-            print_error "分支 '$target_branch' 不存在"
+            print_error "Branch '$target_branch' does not exist"
             return 1
         fi
     fi
     
     # 如果是同一个分支，无需切换
     if [ "$target_branch" = "$current_branch" ]; then
-        print_info "已经在分支 $target_branch 上"
+        print_info "Already on branch $target_branch"
         return 0
     fi
     
-    print_info "准备切换到分支: ${GREEN}$target_branch${NC}"
+    print_info "Preparing to switch to branch: ${GREEN}$target_branch${NC}"
     
     # 保存当前运行状态
     local was_running=false
     if pgrep -f "node.*src/app.js" > /dev/null; then
         was_running=true
-        print_info "检测到服务正在运行，将在切换后自动重启..."
+        print_info "Service is running, it will restart automatically after switching..."
         stop_service
     fi
     
     # 处理本地修改（主要是权限变更导致的）
-    print_info "检查本地修改..."
+    print_info "Checking local changes..."
     
     # 先重置所有权限相关的修改（特别是manage.sh的权限）
     git status --porcelain | while read -r line; do
@@ -1131,7 +1131,7 @@ switch_branch() {
         if [ -n "$file" ]; then
             # 检查是否只是权限变更
             if git diff --summary "$file" 2>/dev/null | grep -q "mode change"; then
-                print_info "重置文件权限变更: $file"
+                print_info "Reset file permission changes: $file"
                 git checkout HEAD -- "$file" 2>/dev/null || true
             fi
         fi
@@ -1139,68 +1139,68 @@ switch_branch() {
     
     # 检查是否还有其他实质性修改
     if git status --porcelain | grep -v "^??" | grep -q .; then
-        print_warning "检测到本地文件修改："
+        print_warning "Local file changes detected:"
         git status --short | grep -v "^??"
         echo ""
-        echo -n "是否要保存这些修改？(y/N): "
+        echo -n "Save these changes? (y/N): "
         read -n 1 save_changes
         echo
         
         if [[ "$save_changes" =~ ^[Yy]$ ]]; then
             # 暂存修改
-            print_info "暂存本地修改..."
+            print_info "Stashing local changes..."
             git stash push -m "Branch switch from $current_branch to $target_branch $(date +%Y-%m-%d)" >/dev/null 2>&1
         else
             # 丢弃修改
-            print_info "丢弃本地修改..."
+            print_info "Discarding local changes..."
             git reset --hard HEAD >/dev/null 2>&1
         fi
     fi
     
     # 切换分支
-    print_info "切换分支..."
+    print_info "Switching branch..."
     
     # 检查本地是否已有该分支
     if git show-ref --verify --quiet "refs/heads/$target_branch"; then
         # 本地已有分支，切换并更新
         if ! git checkout "$target_branch" 2>/dev/null; then
-            print_error "切换分支失败"
+            print_error "Failed to switch branch"
             return 1
         fi
         
         # 更新到最新
-        print_info "更新到远程最新版本..."
+        print_info "Updating to the latest remote version..."
         git pull origin "$target_branch" --rebase 2>/dev/null || {
             # 如果rebase失败，使用reset
-            print_warning "更新失败，强制同步到远程版本..."
+            print_warning "Update failed, force-syncing to the remote version..."
             git fetch origin "$target_branch"
             git reset --hard "origin/$target_branch"
         }
     else
         # 创建并切换到新分支
         if ! git checkout -b "$target_branch" "origin/$target_branch" 2>/dev/null; then
-            print_error "创建并切换分支失败"
+            print_error "Failed to create and switch branch"
             return 1
         fi
     fi
     
-    print_success "已切换到分支: $target_branch"
+    print_success "Switched to branch: $target_branch"
     
     # 确保脚本有执行权限（切换分支后必须执行）
     if [ -f "$APP_DIR/scripts/manage.sh" ]; then
         chmod +x "$APP_DIR/scripts/manage.sh"
-        print_info "已设置脚本执行权限"
+        print_info "Script execute permission set"
     fi
     
     # 更新依赖（如果package.json有变化）
     if git diff "$current_branch..$target_branch" --name-only | grep -q "package.json"; then
-        print_info "检测到 package.json 变化，更新依赖..."
+        print_info "package.json change detected, updating dependencies..."
         npm install
     fi
     
     # 更新前端文件（如果切换到不同版本）
     if [ "$target_branch" != "$current_branch" ]; then
-        print_info "更新前端文件..."
+        print_info "Updating frontend files..."
         
         # 创建目标目录
         mkdir -p web/admin-spa/dist
@@ -1212,13 +1212,13 @@ switch_branch() {
         
         # 尝试从对应的 web-dist 分支获取前端文件
         if git ls-remote --heads origin "web-dist-$target_branch" | grep -q "web-dist-$target_branch"; then
-            print_info "从 web-dist-$target_branch 分支下载前端文件..."
+            print_info "from web-dist-$target_branch branch, downloading frontend files..."
             local web_branch="web-dist-$target_branch"
         elif git ls-remote --heads origin web-dist | grep -q web-dist; then
-            print_info "从 web-dist 分支下载前端文件..."
+            print_info "Downloading frontend files from the web-dist branch..."
             local web_branch="web-dist"
         else
-            print_warning "未找到预构建的前端文件"
+            print_warning "Prebuilt frontend files not found"
             web_branch=""
         fi
         
@@ -1238,9 +1238,9 @@ switch_branch() {
                     rm -f web/admin-spa/dist/README.md 2>/dev/null
                 }
                 
-                print_success "前端文件更新完成"
+                print_success "Frontend files updated"
             else
-                print_warning "下载前端文件失败"
+                print_warning "Failed to download frontend files"
             fi
             
             # 清理临时目录
@@ -1251,45 +1251,45 @@ switch_branch() {
     # 检查是否有暂存的修改可以恢复
     if [[ "$save_changes" =~ ^[Yy]$ ]] && git stash list | grep -q "Branch switch from $current_branch to $target_branch"; then
         echo ""
-        echo -n "是否要恢复之前暂存的修改？(y/N): "
+        echo -n "Restore previously stashed changes? (y/N): "
         read -n 1 restore_stash
         echo
         
         if [[ "$restore_stash" =~ ^[Yy]$ ]]; then
-            print_info "恢复暂存的修改..."
-            git stash pop >/dev/null 2>&1 || print_warning "恢复修改时出现冲突，请手动解决"
+            print_info "Restoring stashed changes..."
+            git stash pop >/dev/null 2>&1 || print_warning "Conflicts occurred while restoring changes, please resolve manually"
         fi
     fi
     
     # 如果之前在运行，则重新启动服务
     if [ "$was_running" = true ]; then
-        print_info "重新启动服务..."
+        print_info "Restarting service..."
         start_service
     fi
     
     # 显示切换后的信息
     echo ""
-    echo -e "${GREEN}=== 分支切换完成 ===${NC}"
-    echo -e "当前分支: ${GREEN}$target_branch${NC}"
+    echo -e "${GREEN}=== Branch switch complete ===${NC}"
+    echo -e "Current branch: ${GREEN}$target_branch${NC}"
     
     # 显示版本信息
     if [ -f "$APP_DIR/VERSION" ]; then
-        echo -e "当前版本: ${GREEN}$(cat "$APP_DIR/VERSION")${NC}"
+        echo -e "Current version: ${GREEN}$(cat "$APP_DIR/VERSION")${NC}"
     fi
     
     # 显示最新提交
     local latest_commit=$(git log -1 --oneline 2>/dev/null)
     if [ -n "$latest_commit" ]; then
-        echo -e "最新提交: ${GREEN}$latest_commit${NC}"
+        echo -e "Latest commit: ${GREEN}$latest_commit${NC}"
     fi
     
     echo ""
-    print_info "提示：如遇到问题，可以运行 'crs update' 强制更新到最新版本"
+    print_info "Tip: if you run into problems, you can run 'crs update' Force update to the latest version"
 }
 
 # 显示状态
 show_status() {
-    echo -e "\n${BLUE}=== Claude Relay Service 状态 ===${NC}"
+    echo -e "\n${BLUE}=== Claude Relay Service status ===${NC}"
     
     # 获取实际端口
     local actual_port="$APP_PORT"
@@ -1301,43 +1301,43 @@ show_status() {
     # 检查进程
     local pid=$(pgrep -f "node.*src/app.js" | head -1)
     if [ -n "$pid" ]; then
-        echo -e "服务状态: ${GREEN}运行中${NC}"
-        echo "进程 PID: $pid"
+        echo -e "Service status: ${GREEN} Running ${NC}"
+        echo "Process PID: $pid"
         
         # 显示进程信息
         if command_exists ps; then
             local proc_info=$(ps -p $pid -o comm,etime,rss --no-headers 2>/dev/null)
             if [ -n "$proc_info" ]; then
-                echo "进程信息: $proc_info"
+                echo "Process info: $proc_info"
             fi
         fi
-        echo "服务端口: $actual_port"
+        echo "Service port: $actual_port"
         
         # 获取公网IP
         local public_ip=$(get_public_ip)
         
         # 显示访问地址
-        echo -e "\n访问地址:"
-        echo -e "  本地 Web: ${GREEN}http://localhost:$actual_port/web${NC}"
-        echo -e "  本地 API: ${GREEN}http://localhost:$actual_port/api/v1${NC}"
+        echo -e "\n Address:"
+        echo -e "  Local Web: ${GREEN}http://localhost:$actual_port/web${NC}"
+        echo -e "  Local API: ${GREEN}http://localhost:$actual_port/api/v1${NC}"
         if [ "$public_ip" != "localhost" ]; then
-            echo -e "  公网 Web: ${GREEN}http://$public_ip:$actual_port/web${NC}"
-            echo -e "  公网 API: ${GREEN}http://$public_ip:$actual_port/api/v1${NC}"
+            echo -e "  Public Web: ${GREEN}http://$public_ip:$actual_port/web${NC}"
+            echo -e "  Public API: ${GREEN}http://$public_ip:$actual_port/api/v1${NC}"
         fi
     else
-        echo -e "服务状态: ${RED}未运行${NC}"
+        echo -e "Service status: ${RED} Not running ${NC}"
     fi
     
     # 显示安装信息
     if [ -n "$INSTALL_DIR" ] && [ -d "$INSTALL_DIR" ]; then
-        echo -e "\n安装目录: $INSTALL_DIR"
+        echo -e "\n Install directory: $INSTALL_DIR"
     elif [ -d "$DEFAULT_INSTALL_DIR" ]; then
-        echo -e "\n安装目录: $DEFAULT_INSTALL_DIR"
+        echo -e "\n Install directory: $DEFAULT_INSTALL_DIR"
     fi
     
     # Redis状态
     if command_exists redis-cli; then
-        echo -e "\nRedis 状态:"
+        echo -e "\n Redis status:"
         local redis_cmd="redis-cli"
         if [ -n "$REDIS_HOST" ]; then
             redis_cmd="$redis_cmd -h $REDIS_HOST"
@@ -1350,9 +1350,9 @@ show_status() {
         fi
         
         if $redis_cmd ping 2>/dev/null | grep -q "PONG"; then
-            echo -e "  连接状态: ${GREEN}正常${NC}"
+            echo -e "  Connection status: ${GREEN} Normal ${NC}"
         else
-            echo -e "  连接状态: ${RED}异常${NC}"
+            echo -e "  Connection status: ${RED} Error ${NC}"
         fi
     fi
     
@@ -1361,22 +1361,22 @@ show_status() {
 
 # 显示帮助
 show_help() {
-    echo "Claude Relay Service 管理脚本"
+    echo "Claude Relay Service management script"
     echo ""
-    echo "用法: $0 [命令]"
+    echo "Usage: $0 [Command]"
     echo ""
-    echo "命令:"
-    echo "  install        - 安装服务"
-    echo "  update         - 更新服务"
-    echo "  uninstall      - 卸载服务"
-    echo "  start          - 启动服务"
-    echo "  stop           - 停止服务"
-    echo "  restart        - 重启服务"
-    echo "  status         - 查看状态"
-    echo "  switch-branch  - 切换分支"
-    echo "  update-pricing - 更新模型价格数据"
-    echo "  symlink        - 创建 crs 快捷命令"
-    echo "  help           - 显示帮助"
+    echo "Command:"
+    echo "  install        - Install service"
+    echo "  update         - Update service"
+    echo "  uninstall      - Uninstall service"
+    echo "  start          - Start service"
+    echo "  stop           - Stop service"
+    echo "  restart        - Restart service"
+    echo "  status         - View status"
+    echo "  switch-branch  - Switch branch"
+    echo "  update-pricing - Update model pricing data"
+    echo "  symlink        - Create crs shortcut command"
+    echo "  help           - Show help"
     echo ""
 }
 
@@ -1384,14 +1384,14 @@ show_help() {
 show_menu() {
     clear
     echo -e "${BOLD}======================================${NC}"
-    echo -e "${BOLD}  Claude Relay Service (CRS) 管理工具  ${NC}"
+    echo -e "${BOLD}  Claude Relay Service (CRS) management tool  ${NC}"
     echo -e "${BOLD}======================================${NC}"
     echo ""
     
     # 显示当前状态
-    echo -e "${YELLOW}当前状态：${NC}"
+    echo -e "${YELLOW} Current status: ${NC}"
     if check_installation; then
-        echo -e "  安装状态: ${GREEN}已安装${NC} (目录: $INSTALL_DIR)"
+        echo -e "  Install status: ${GREEN} Installed ${NC} (directory: $INSTALL_DIR)"
         
         # 获取实际端口
         local actual_port="$APP_PORT"
@@ -1403,22 +1403,22 @@ show_menu() {
         # 检查服务状态
         local pid=$(pgrep -f "node.*src/app.js" | head -1)
         if [ -n "$pid" ]; then
-            echo -e "  运行状态: ${GREEN}运行中${NC}"
-            echo -e "  进程 PID: $pid"
-            echo -e "  服务端口: $actual_port"
+            echo -e "  Running status: ${GREEN} Running ${NC}"
+            echo -e "  Process PID: $pid"
+            echo -e "  Service port: $actual_port"
             
             # 获取公网IP
             local public_ip=$(get_public_ip)
             if [ "$public_ip" != "localhost" ]; then
-                echo -e "  公网地址: ${GREEN}http://$public_ip:$actual_port/web${NC}"
+                echo -e "  Public address: ${GREEN}http://$public_ip:$actual_port/web${NC}"
             else
-                echo -e "  Web 界面: ${GREEN}http://localhost:$actual_port/web${NC}"
+                echo -e "  Web UI: ${GREEN}http://localhost:$actual_port/web${NC}"
             fi
         else
-            echo -e "  运行状态: ${RED}未运行${NC}"
+            echo -e "  Running status: ${RED} Not running ${NC}"
         fi
     else
-        echo -e "  安装状态: ${RED}未安装${NC}"
+        echo -e "  Install status: ${RED} Not installed ${NC}"
     fi
     
     # Redis状态
@@ -1429,34 +1429,34 @@ show_menu() {
         fi
         
         if $redis_cmd ping 2>/dev/null | grep -q "PONG"; then
-            echo -e "  Redis 状态: ${GREEN}连接正常${NC}"
+            echo -e "  Redis status: ${GREEN} Connection OK ${NC}"
         else
-            echo -e "  Redis 状态: ${RED}连接异常${NC}"
+            echo -e "  Redis status: ${RED} Connection error ${NC}"
         fi
     fi
     
     echo ""
     echo -e "${BOLD}--------------------------------------${NC}"
-    echo -e "${YELLOW}请选择操作：${NC}"
+    echo -e "${YELLOW} Select an action: ${NC}"
     echo ""
     
     if ! check_installation; then
-        echo "  1) 安装服务"
-        echo "  2) 退出"
+        echo "  1) Install service"
+        echo "  2) Exit"
         echo ""
-        echo -n "请输入选项 [1-2]: "
+        echo -n "Enter an option [1-2]: "
     else
-        echo "  1) 查看状态"
-        echo "  2) 启动服务"
-        echo "  3) 停止服务"
-        echo "  4) 重启服务"
-        echo "  5) 更新服务"
-        echo "  6) 切换分支"
-        echo "  7) 更新模型价格"
-        echo "  8) 卸载服务"
-        echo "  9) 退出"
+        echo "  1) View status"
+        echo "  2) Start service"
+        echo "  3) Stop service"
+        echo "  4) Restart service"
+        echo "  5) Update service"
+        echo "  6) Switch branch"
+        echo "  7) Update model pricing"
+        echo "  8) Uninstall service"
+        echo "  9) Exit"
         echo ""
-        echo -n "请输入选项 [1-9]: "
+        echo -n "Enter an option [1-9]: "
     fi
 }
 
@@ -1470,23 +1470,23 @@ handle_menu_choice() {
                 echo ""
                 # 检查依赖
                 if ! install_dependencies; then
-                    print_error "依赖安装失败"
-                    echo -n "按回车键继续..."
+                    print_error "Dependency installation failed"
+                    echo -n "Press Enter to continue..."
                     read
                     return 1
                 fi
                 
                 # 检查Redis
                 if ! check_redis; then
-                    print_warning "Redis 连接失败"
+                    print_warning "Redis connection failed"
                     install_local_redis
                     
                     # 重新测试连接
                     REDIS_HOST="localhost"
                     REDIS_PORT="6379"
                     if ! check_redis; then
-                        print_error "Redis 配置失败，请手动安装并配置 Redis"
-                        echo -n "按回车键继续..."
+                        print_error "Redis configuration failed, please install and configure Redis manually"
+                        echo -n "Press Enter to continue..."
                         read
                         return 1
                     fi
@@ -1498,15 +1498,15 @@ handle_menu_choice() {
                 # 创建软链接
                 create_symlink
                 
-                echo -n "按回车键继续..."
+                echo -n "Press Enter to continue..."
                 read
                 ;;
             2)
-                echo "退出管理工具"
+                echo "Exit management tool"
                 exit 0
                 ;;
             *)
-                print_error "无效选项"
+                print_error "Invalid option"
                 sleep 1
                 ;;
         esac
@@ -1515,43 +1515,43 @@ handle_menu_choice() {
             1)
                 echo ""
                 show_status
-                echo -n "按回车键继续..."
+                echo -n "Press Enter to continue..."
                 read
                 ;;
             2)
                 echo ""
                 start_service
-                echo -n "按回车键继续..."
+                echo -n "Press Enter to continue..."
                 read
                 ;;
             3)
                 echo ""
                 stop_service
-                echo -n "按回车键继续..."
+                echo -n "Press Enter to continue..."
                 read
                 ;;
             4)
                 echo ""
                 restart_service
-                echo -n "按回车键继续..."
+                echo -n "Press Enter to continue..."
                 read
                 ;;
             5)
                 echo ""
                 update_service
-                echo -n "按回车键继续..."
+                echo -n "Press Enter to continue..."
                 read
                 ;;
             6)
                 echo ""
                 switch_branch
-                echo -n "按回车键继续..."
+                echo -n "Press Enter to continue..."
                 read
                 ;;
             7)
                 echo ""
                 update_model_pricing
-                echo -n "按回车键继续..."
+                echo -n "Press Enter to continue..."
                 read
                 ;;
             8)
@@ -1562,11 +1562,11 @@ handle_menu_choice() {
                 fi
                 ;;
             9)
-                echo "退出管理工具"
+                echo "Exit management tool"
                 exit 0
                 ;;
             *)
-                print_error "无效选项"
+                print_error "Invalid option"
                 sleep 1
                 ;;
         esac
@@ -1597,20 +1597,20 @@ create_symlink() {
     
     local symlink_path="/usr/bin/crs"
     
-    print_info "创建命令行快捷方式..."
+    print_info "Creating command-line shortcut..."
     print_info "APP_DIR: $APP_DIR"
-    print_info "脚本路径: $script_path"
+    print_info "Script path: $script_path"
     
     # 检查脚本文件是否存在
     if [ ! -f "$script_path" ]; then
-        print_error "找不到脚本文件: $script_path"
-        print_info "当前目录: $(pwd)"
-        print_info "脚本参数 \$0: $0"
+        print_error "Script file not found: $script_path"
+        print_info "Current directory: $(pwd)"
+        print_info "Script parameters \$0: $0"
         if [ -n "$APP_DIR" ]; then
-            print_info "检查项目目录结构:"
+            print_info "Checking project directory structure:"
             ls -la "$APP_DIR/" 2>/dev/null | head -5
             if [ -d "$APP_DIR/scripts" ]; then
-                print_info "scripts 目录内容:"
+                print_info "scripts directory contents:"
                 ls -la "$APP_DIR/scripts/" 2>/dev/null | grep manage.sh
             fi
         fi
@@ -1619,27 +1619,27 @@ create_symlink() {
     
     # 如果已存在，直接删除并重新创建（默认使用代码中的最新版本）
     if [ -L "$symlink_path" ] || [ -f "$symlink_path" ]; then
-        print_info "更新已存在的软链接..."
+        print_info "Updating existing symlink..."
         sudo rm -f "$symlink_path" 2>/dev/null || {
-            print_error "删除旧文件失败"
+            print_error "Failed to delete old files"
             return 1
         }
     fi
     
     # 创建软链接
     if sudo ln -s "$script_path" "$symlink_path"; then
-        print_success "已创建快捷命令 'crs'"
-        echo "您现在可以在任何地方使用 'crs' 命令管理服务"
+        print_success "Shortcut command created 'crs'"
+        echo "You can now use it anywhere 'crs' command to manage the service"
         
         # 验证软链接
         if [ -L "$symlink_path" ]; then
-            print_info "软链接验证成功"
+            print_info "Symlink verified"
         else
-            print_warning "软链接验证失败"
+            print_warning "Symlink verification failed"
         fi
     else
-        print_error "创建软链接失败"
-        print_info "请手动执行以下命令："
+        print_error "Failed to create symlink"
+        print_info "Run the following command manually:"
         echo "  sudo ln -s '$script_path' '$symlink_path'"
         return 1
     fi
@@ -1737,7 +1737,7 @@ main() {
     detect_os
     
     if [ "$OS" == "unknown" ]; then
-        print_error "不支持的操作系统"
+        print_error "Unsupported operating system"
         exit 1
     fi
     
@@ -1749,20 +1749,20 @@ main() {
         install)
             # 检查依赖
             if ! install_dependencies; then
-                print_error "依赖安装失败"
+                print_error "Dependency installation failed"
                 exit 1
             fi
             
             # 检查Redis
             if ! check_redis; then
-                print_warning "Redis 连接失败"
+                print_warning "Redis connection failed"
                 install_local_redis
                 
                 # 重新测试连接
                 REDIS_HOST="localhost"
                 REDIS_PORT="6379"
                 if ! check_redis; then
-                    print_error "Redis 配置失败，请手动安装并配置 Redis"
+                    print_error "Redis configuration failed, please install and configure Redis manually"
                     exit 1
                 fi
             fi
@@ -1801,8 +1801,8 @@ main() {
             # 单独创建软链接
             # 确保 APP_DIR 已设置
             if [ -z "$APP_DIR" ]; then
-                print_error "请先安装项目后再创建软链接"
-                print_info "运行: $0 install"
+                print_error "Install the project before creating the symlink"
+                print_info "Run: $0 install"
                 exit 1
             fi
             create_symlink
@@ -1819,7 +1819,7 @@ main() {
             done
             ;;
         *)
-            print_error "未知命令: $1"
+            print_error "Unknown command: $1"
             echo ""
             show_help
             ;;

@@ -370,7 +370,7 @@ class GrokRelayService {
     // 记一条 0 token 的请求，至少请求数与调用记录是真实的。
     if (!usageData) {
       logger.warn(
-        `⚠️ Grok upstream returned no usage for ${req?.path || 'unknown path'} (model: ${model || 'unknown'}); recording a zero-token request — 该请求不会计入按 token 的费用额度`
+        `⚠️ Grok upstream returned no usage for ${req?.path || 'unknown path'} (model: ${model || 'unknown'}); recording a zero-token request - this request is not counted toward token-based cost quota`
       )
     }
     try {

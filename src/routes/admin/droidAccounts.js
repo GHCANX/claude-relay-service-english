@@ -39,7 +39,7 @@ router.post('/droid-accounts/generate-auth-url', authenticateAdmin, async (req, 
       expiresAt
     })
 
-    logger.success('🤖 生成 Droid 设备码授权信息成功', { sessionId })
+    logger.success('🤖 Droid device code authorization info generated', { sessionId })
     return res.json({
       success: true,
       data: {
@@ -50,16 +50,16 @@ router.post('/droid-accounts/generate-auth-url', authenticateAdmin, async (req, 
         expiresIn: deviceAuth.expiresIn,
         interval: deviceAuth.interval,
         instructions: [
-          '1. 使用下方验证码进入授权页面并确认访问权限。',
-          '2. 在授权页面登录 Factory / Droid 账户并点击允许。',
-          '3. 回到此处点击"完成授权"完成凭证获取。'
+          '1. Use the verification code below to open the authorization page and confirm access.',
+          '2. Sign in to your Factory / Droid account on the authorization page and click Allow.',
+          '3. Come back here and click"Complete authorization"to finish obtaining credentials.'
         ]
       }
     })
   } catch (error) {
     const message =
-      error instanceof WorkOSDeviceAuthError ? error.message : error.message || '未知错误'
-    logger.error('❌ 生成 Droid 设备码授权失败:', message)
+      error instanceof WorkOSDeviceAuthError ? error.message : error.message || 'Unknown error'
+    logger.error('❌ Failed to generate Droid device code authorization:', message)
     return res.status(500).json({ error: 'Failed to start Droid device authorization', message })
   }
 })
@@ -94,7 +94,7 @@ router.post('/droid-accounts/exchange-code', authenticateAdmin, async (req, res)
 
     await redis.deleteOAuthSession(sessionId)
 
-    logger.success('🤖 成功获取 Droid 访问令牌', { sessionId })
+    logger.success('🤖 Droid access token obtained successfully', { sessionId })
     return res.json({ success: true, data: { tokens } })
   } catch (error) {
     if (error instanceof WorkOSDeviceAuthError) {
@@ -120,11 +120,11 @@ router.post('/droid-accounts/exchange-code', authenticateAdmin, async (req, res)
         await redis.deleteOAuthSession(sessionId)
         return res.status(400).json({
           error: 'Device code expired',
-          message: '授权已过期，请重新生成设备码并再次授权'
+          message: 'Authorization expired, please regenerate the device code and authorize again'
         })
       }
 
-      logger.error('❌ Droid 授权失败:', error.message)
+      logger.error('❌ Droid authorization failed:', error.message)
       return res.status(500).json({
         error: 'Failed to exchange Droid authorization code',
         message: error.message,
@@ -132,7 +132,7 @@ router.post('/droid-accounts/exchange-code', authenticateAdmin, async (req, res)
       })
     }
 
-    logger.error('❌ 交换 Droid 授权码失败:', error)
+    logger.error('❌ Failed to exchange Droid authorization code:', error)
     return res.status(500).json({
       error: 'Failed to exchange Droid authorization code',
       message: error.message
@@ -297,7 +297,7 @@ router.post('/droid-accounts', authenticateAdmin, async (req, res) => {
     const normalizedAccountType = rawAccountType || 'shared'
 
     if (!['shared', 'dedicated', 'group'].includes(normalizedAccountType)) {
-      return res.status(400).json({ error: '账户类型必须是 shared、dedicated 或 group' })
+      return res.status(400).json({ error: 'Account type must be shared, dedicated or group' })
     }
 
     const normalizedGroupIds = Array.isArray(groupIds)
@@ -309,7 +309,9 @@ router.post('/droid-accounts', authenticateAdmin, async (req, res) => {
       normalizedGroupIds.length === 0 &&
       (!groupId || typeof groupId !== 'string' || !groupId.trim())
     ) {
-      return res.status(400).json({ error: '分组调度账户必须至少选择一个分组' })
+      return res
+        .status(400)
+        .json({ error: 'Group-scheduled accounts must select at least one group' })
     }
 
     const accountPayload = {
@@ -359,7 +361,7 @@ router.put('/droid-accounts/:id', authenticateAdmin, async (req, res) => {
     const { accountType: rawAccountType, groupId, groupIds } = mappedUpdates
 
     if (rawAccountType && !['shared', 'dedicated', 'group'].includes(rawAccountType)) {
-      return res.status(400).json({ error: '账户类型必须是 shared、dedicated 或 group' })
+      return res.status(400).json({ error: 'Account type must be shared, dedicated or group' })
     }
 
     if (
@@ -367,7 +369,9 @@ router.put('/droid-accounts/:id', authenticateAdmin, async (req, res) => {
       (!groupId || typeof groupId !== 'string' || !groupId.trim()) &&
       (!Array.isArray(groupIds) || groupIds.length === 0)
     ) {
-      return res.status(400).json({ error: '分组调度账户必须至少选择一个分组' })
+      return res
+        .status(400)
+        .json({ error: 'Group-scheduled accounts must select at least one group' })
     }
 
     const currentAccount = await droidAccountService.getAccount(id)
@@ -455,7 +459,7 @@ router.put('/droid-accounts/:id/toggle-schedulable', authenticateAdmin, async (r
         platform: 'droid',
         status: 'disabled',
         errorCode: 'DROID_MANUALLY_DISABLED',
-        reason: '账号已被管理员手动禁用调度',
+        reason: 'Account scheduling manually disabled by administrator',
         timestamp: new Date().toISOString()
       })
     }

@@ -1382,7 +1382,9 @@ class ClaudeConsoleRelayService {
       const exists = await client.exists(accountKey)
 
       if (!exists) {
-        logger.debug(`🔎 跳过更新已删除的Claude Console账号最近使用时间: ${accountId}`)
+        logger.debug(
+          `🔎 Skipping last-used time update for deleted Claude Console account: ${accountId}`
+        )
         return
       }
 
@@ -1441,7 +1443,7 @@ class ClaudeConsoleRelayService {
 
           // 处理错误事件
           if (data.type === 'error') {
-            const errorMsg = data.error?.message || data.message || '未知错误'
+            const errorMsg = data.error?.message || data.message || 'Unknown error'
             outputLines.push(`data: ${JSON.stringify({ type: 'error', error: errorMsg })}`)
             outputLines.push('')
           }

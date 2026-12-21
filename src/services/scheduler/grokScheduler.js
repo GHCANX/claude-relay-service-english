@@ -32,7 +32,7 @@ class GrokScheduler {
         try {
           return await grokAccountService.getAccount(memberId)
         } catch (error) {
-          logger.warn(`⚠️ 获取 Grok 分组成员账号失败: ${memberId}`, error)
+          logger.warn(`⚠️ Failed to get Grok group member accounts: ${memberId}`, error)
           return null
         }
       })
@@ -62,7 +62,7 @@ class GrokScheduler {
     try {
       await redis.deleteSessionAccountMapping(stickyKey)
     } catch (error) {
-      logger.warn(`⚠️ 清理 Grok 粘性会话映射失败: ${stickyKey}`, error)
+      logger.warn(`⚠️ Failed to clear Grok sticky session mapping: ${stickyKey}`, error)
     }
   }
 
@@ -76,7 +76,7 @@ class GrokScheduler {
       if (binding.startsWith('group:')) {
         const groupId = binding.substring('group:'.length)
         logger.info(
-          `🤖 API Key ${apiKeyData.name || apiKeyData.id} 绑定 Grok 分组 ${groupId}，按分组调度`
+          `🤖 API Key ${apiKeyData.name || apiKeyData.id} Bind Grok group ${groupId}, scheduled by group`
         )
         candidates = await this._loadGroupAccounts(groupId)
       } else {

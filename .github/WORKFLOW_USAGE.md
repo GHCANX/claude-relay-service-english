@@ -1,129 +1,129 @@
-# GitHub Actions 工作流使用指南
+# GitHub Actions workflow guide
 
-## 📋 概述
+## 📋 Overview
 
-本项目配置了自动化 CI/CD 流程，每次推送到 main 分支都会自动构建并发布 Docker 镜像到 Docker Hub。
+This project has an automated CI/CD pipeline: every push to main builds a Docker image and publishes it to Docker Hub.
 
-## 🚀 工作流程
+## 🚀 Workflows
 
-### 1. Docker 构建和发布 (`docker-publish.yml`)
+### 1. Docker build and publish (`docker-publish.yml`)
 
-**功能：**
-- 自动构建多平台 Docker 镜像（amd64, arm64）
-- 推送到 Docker Hub
-- 执行安全漏洞扫描
-- 更新 Docker Hub 描述
+**What it does:**
+- Builds multi-platform Docker images (amd64, arm64)
+- Pushes them to Docker Hub
+- Runs a security vulnerability scan
+- Updates the Docker Hub description
 
-**触发条件：**
-- 推送到 `main` 分支
-- 创建版本标签（如 `v1.0.0`）
-- Pull Request（仅构建，不推送）
-- 手动触发
+**Triggers:**
+- Push to `main`
+- Creating a version tag (e.g. `v1.0.0`)
+- Pull Requests (build only, no push)
+- Manual run
 
-### 2. 发布管理 (`release.yml`)
+### 2. Release management (`release.yml`)
 
-**功能：**
-- 自动创建 GitHub Release
-- 生成更新日志
-- 关联 Docker 镜像版本
+**What it does:**
+- Creates a GitHub Release automatically
+- Generates the changelog
+- Links the Docker image version
 
-**触发条件：**
-- 创建版本标签（如 `v1.0.0`）
+**Triggers:**
+- Creating a version tag (e.g. `v1.0.0`)
 
-### 3. 自动版本发布 (`auto-release.yml`)
+### 3. Automatic release (`auto-release.yml`)
 
-**功能：**
-- 自动递增版本号（patch 版本）
-- 自动创建版本标签
-- 生成 GitHub Release
-- 更新 CHANGELOG.md
+**What it does:**
+- Bumps the version number automatically (patch version)
+- Creates the version tag automatically
+- Generates a GitHub Release
+- Updates CHANGELOG.md
 
-**触发条件：**
-- 推送到 `main` 分支（自动触发）
-- 忽略纯文档更新
+**Triggers:**
+- Push to `main` (automatic)
+- Documentation-only changes are ignored
 
-## 📝 版本发布流程
+## 📝 Release flow
 
-### 1. 常规更新（推送到 main）
+### 1. Regular updates (push to main)
 
 ```bash
 git add .
-git commit -m "fix: 修复登录问题"
+git commit -m "fix: fix login issue"
 git push origin main
 ```
 
-**结果：**
-- 自动构建并推送 `latest` 标签到 Docker Hub
-- 更新 `main` 标签
-- **自动递增版本号并创建 Release**（例如：v1.0.1 → v1.0.2）
-- 生成更新日志
+**Result:**
+- Builds and pushes the `latest` tag to Docker Hub
+- Updates the `main` tag
+- **Bumps the version and creates a Release** (e.g. v1.0.1 → v1.0.2)
+- Generates the changelog
 
-### 2. 版本发布
+### 2. Versioned releases
 
 ```bash
-# 创建版本标签
+# Create a version tag
 git tag -a v1.0.0 -m "Release version 1.0.0"
 git push origin v1.0.0
 ```
 
-**结果：**
-- 构建并推送以下标签到 Docker Hub：
-  - `v1.0.0`（完整版本）
-  - `1.0`（主次版本）
-  - `1`（主版本）
-  - `latest`（最新版本）
-- 创建 GitHub Release
-- 生成更新日志
+**Result:**
+- Builds and pushes these tags to Docker Hub:
+  - `v1.0.0` (full version)
+  - `1.0` (major.minor)
+  - `1` (major)
+  - `latest` (latest version)
+- Creates a GitHub Release
+- Generates the changelog
 
-## 🔧 手动触发构建
+## 🔧 Running a build manually
 
-1. 访问仓库的 Actions 页面
-2. 选择 "Docker Build & Push" 工作流
-3. 点击 "Run workflow"
-4. 选择分支并运行
+1. Open the repository's Actions page
+2. Select the "Docker Build & Push" workflow
+3. Click "Run workflow"
+4. Choose the branch and run
 
-## 📊 查看构建状态
+## 📊 Build status
 
-- **Actions 页面**：查看所有工作流运行历史
-- **README 徽章**：实时显示构建状态
-- **Docker Hub**：查看镜像标签和拉取次数
+- **Actions page**: history of all workflow runs
+- **README badge**: live build status
+- **Docker Hub**: image tags and pull counts
 
-## 🛡️ 安全扫描
+## 🛡️ Security scanning
 
-每次构建都会运行 Trivy 安全扫描：
-- 扫描结果上传到 GitHub Security 标签页
-- 发现高危漏洞会在 Actions 日志中警告
+Every build runs a Trivy security scan:
+- Results are uploaded to the GitHub Security tab
+- High-severity findings are flagged as warnings in the Actions log
 
-## ❓ 常见问题
+## ❓ FAQ
 
-### Q: 如何回滚到之前的版本？
+### Q: How do I roll back to an earlier version?
 
 ```bash
-# 使用特定版本标签
+# Use a specific version tag
 docker pull weishaw/claude-relay-service:v1.0.0
 
-# 或在 docker-compose.yml 中指定版本
+# Or pin the version in docker-compose.yml
 image: weishaw/claude-relay-service:v1.0.0
 ```
 
-### Q: 如何跳过自动构建？
+### Q: How do I skip the automatic build?
 
-在 commit 消息中添加 `[skip ci]`：
+Add `[skip ci]` to the commit message:
 ```bash
-git commit -m "docs: 更新文档 [skip ci]"
+git commit -m "docs: update docs [skip ci]"
 ```
 
-### Q: 构建失败如何调试？
+### Q: How do I debug a failed build?
 
-1. 查看 Actions 日志详细错误信息
-2. 在本地测试 Docker 构建：
+1. Read the detailed error in the Actions log
+2. Test the Docker build locally:
    ```bash
    docker build -t test .
    ```
 
-## 📚 相关文档
+## 📚 Related docs
 
-- [自动版本发布指南](.github/AUTO_RELEASE_GUIDE.md)
-- [Docker Hub 配置指南](.github/DOCKER_HUB_SETUP.md)
-- [GitHub Actions 文档](https://docs.github.com/en/actions)
-- [Docker 官方文档](https://docs.docker.com/)
+- [Automatic release guide](.github/AUTO_RELEASE_GUIDE.md)
+- [Docker Hub setup guide](.github/DOCKER_HUB_SETUP.md)
+- [GitHub Actions docs](https://docs.github.com/en/actions)
+- [Docker docs](https://docs.docker.com/)

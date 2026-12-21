@@ -272,10 +272,10 @@ router.delete('/:accountId', authenticateAdmin, async (req, res) => {
 
     await ccrAccountService.deleteAccount(accountId)
 
-    let message = 'CCR账号已成功删除'
+    let message = 'CCR account deleted successfully'
     if (unboundCount > 0) {
       // 理论上不会发生，但保持消息格式一致
-      message += `，${unboundCount} 个 API Key 已切换为共享池模式`
+      message += `, ${unboundCount} API Keys switched to shared pool mode`
     }
 
     logger.success(`🗑️ Admin deleted CCR account: ${accountId}`)
@@ -336,7 +336,7 @@ router.put('/:accountId/toggle-schedulable', authenticateAdmin, async (req, res)
         platform: 'ccr',
         status: 'disabled',
         errorCode: 'CCR_MANUALLY_DISABLED',
-        reason: '账号已被管理员手动禁用调度',
+        reason: 'Account scheduling manually disabled by administrator',
         timestamp: new Date().toISOString()
       })
     }

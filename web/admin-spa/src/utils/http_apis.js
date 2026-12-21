@@ -368,3 +368,8 @@ export const getClaudeCodeVersionApi = () =>
   request({ url: '/admin/claude-code-version', method: 'GET' })
 export const clearClaudeCodeVersionApi = () =>
   request({ url: '/admin/claude-code-version/clear', method: 'POST' })
+
+// UI visibility settings (admin)
+export const getUiVisibilityApi = () => request({ url: '/admin/ui-visibility', method: 'GET' })
+export const updateUiVisibilityApi = (data) =>
+  request({ url: '/admin/ui-visibility', method: 'PUT', data })

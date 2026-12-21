@@ -269,6 +269,7 @@
                   <i v-else class="fas fa-sort ml-1 text-gray-400" />
                 </th>
                 <th
+                  v-if="ui.isVisible('accountColumns', 'platform')"
                   class="min-w-[220px] cursor-pointer px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"
                   @click="sortAccounts('platform')"
                 >
@@ -284,6 +285,7 @@
                   <i v-else class="fas fa-sort ml-1 text-gray-400" />
                 </th>
                 <th
+                  v-if="ui.isVisible('accountColumns', 'status')"
                   class="w-[120px] min-w-[180px] max-w-[200px] cursor-pointer px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"
                   @click="sortAccounts('status')"
                 >
@@ -299,16 +301,19 @@
                   <i v-else class="fas fa-sort ml-1 text-gray-400" />
                 </th>
                 <th
+                  v-if="ui.isVisible('accountColumns', 'todayUsage')"
                   class="min-w-[150px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                 >
                   Today usage
                 </th>
                 <th
+                  v-if="ui.isVisible('accountColumns', 'balance')"
                   class="min-w-[220px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                 >
                   Balance/Quota
                 </th>
                 <th
+                  v-if="ui.isVisible('accountColumns', 'sessionWindow')"
                   class="min-w-[210px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                 >
                   <div class="flex items-center gap-2">
@@ -476,11 +481,13 @@
                   </div>
                 </th>
                 <th
+                  v-if="ui.isVisible('accountColumns', 'lastUsed')"
                   class="min-w-[80px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                 >
                   Last used
                 </th>
                 <th
+                  v-if="ui.isVisible('accountColumns', 'priority')"
                   class="min-w-[80px] cursor-pointer px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"
                   @click="sortAccounts('priority')"
                 >
@@ -496,11 +503,13 @@
                   <i v-else class="fas fa-sort ml-1 text-gray-400" />
                 </th>
                 <th
+                  v-if="ui.isVisible('accountColumns', 'proxy')"
                   class="min-w-[150px] px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300"
                 >
                   Proxy
                 </th>
                 <th
+                  v-if="ui.isVisible('accountColumns', 'expiresAt')"
                   class="min-w-[110px] cursor-pointer px-3 py-4 text-left text-xs font-bold uppercase tracking-wider text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-600"
                   @click="sortAccounts('expiresAt')"
                 >
@@ -600,7 +609,7 @@
                     </div>
                   </div>
                 </td>
-                <td class="px-3 py-4">
+                <td v-if="ui.isVisible('accountColumns', 'platform')" class="px-3 py-4">
                   <div class="flex items-center gap-1">
                     <!-- 平台图标和名称 -->
                     <div
@@ -758,7 +767,10 @@
                     </div>
                   </div>
                 </td>
-                <td class="w-[100px] min-w-[100px] max-w-[100px] whitespace-nowrap px-3 py-4">
+                <td
+                  v-if="ui.isVisible('accountColumns', 'status')"
+                  class="w-[100px] min-w-[100px] max-w-[100px] whitespace-nowrap px-3 py-4"
+                >
                   <div class="flex flex-col gap-1">
                     <span
                       :class="[
@@ -895,7 +907,10 @@
                     </span>
                   </div>
                 </td>
-                <td class="whitespace-nowrap px-3 py-4 text-sm">
+                <td
+                  v-if="ui.isVisible('accountColumns', 'todayUsage')"
+                  class="whitespace-nowrap px-3 py-4 text-sm"
+                >
                   <div v-if="account.usage && account.usage.daily" class="space-y-1">
                     <div class="flex items-center gap-2">
                       <div class="h-2 w-2 rounded-full bg-blue-500" />
@@ -924,7 +939,10 @@
                   </div>
                   <div v-else class="text-xs text-gray-400">No data</div>
                 </td>
-                <td class="whitespace-nowrap px-3 py-4">
+                <td
+                  v-if="ui.isVisible('accountColumns', 'balance')"
+                  class="whitespace-nowrap px-3 py-4"
+                >
                   <BalanceDisplay
                     :account-id="account.id"
                     :initial-balance="account.balanceInfo"
@@ -949,7 +967,10 @@
                     </button>
                   </div>
                 </td>
-                <td class="whitespace-nowrap px-3 py-4">
+                <td
+                  v-if="ui.isVisible('accountColumns', 'sessionWindow')"
+                  class="whitespace-nowrap px-3 py-4"
+                >
                   <div v-if="account.platform === 'claude'" class="space-y-2">
                     <!-- OAuth 账户：显示三窗口 OAuth usage -->
                     <div v-if="isClaudeOAuth(account) && account.claudeUsage" class="space-y-2">
@@ -1416,10 +1437,16 @@
                     <span class="text-xs">N/A</span>
                   </div>
                 </td>
-                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-600 dark:text-gray-300">
+                <td
+                  v-if="ui.isVisible('accountColumns', 'lastUsed')"
+                  class="whitespace-nowrap px-3 py-4 text-sm text-gray-600 dark:text-gray-300"
+                >
                   {{ formatLastUsed(account.lastUsedAt) }}
                 </td>
-                <td class="whitespace-nowrap px-3 py-4">
+                <td
+                  v-if="ui.isVisible('accountColumns', 'priority')"
+                  class="whitespace-nowrap px-3 py-4"
+                >
                   <div
                     v-if="
                       account.platform === 'claude' ||
@@ -1450,7 +1477,10 @@
                     <span class="text-xs">N/A</span>
                   </div>
                 </td>
-                <td class="px-3 py-4 text-sm text-gray-600">
+                <td
+                  v-if="ui.isVisible('accountColumns', 'proxy')"
+                  class="px-3 py-4 text-sm text-gray-600"
+                >
                   <div
                     v-if="formatProxyDisplay(account.proxy)"
                     class="break-all rounded bg-blue-50 px-2 py-1 font-mono text-xs"
@@ -1460,7 +1490,10 @@
                   </div>
                   <div v-else class="text-gray-400">No proxy</div>
                 </td>
-                <td class="whitespace-nowrap px-3 py-4">
+                <td
+                  v-if="ui.isVisible('accountColumns', 'expiresAt')"
+                  class="whitespace-nowrap px-3 py-4"
+                >
                   <div class="flex flex-col gap-1">
                     <!-- 已设置过期时间 -->
                     <span v-if="account.expiresAt">
@@ -2620,7 +2653,11 @@ import CustomDropdown from '@/components/common/CustomDropdown.vue'
 import ActionDropdown from '@/components/common/ActionDropdown.vue'
 import GroupManagementModal from '@/components/accounts/GroupManagementModal.vue'
 import BalanceDisplay from '@/components/accounts/BalanceDisplay.vue'
+import { useUiVisibilityStore } from '@/stores/uiVisibility'
 import AccountBalanceScriptModal from '@/components/accounts/AccountBalanceScriptModal.vue'
+
+const ui = useUiVisibilityStore()
+ui.load()
 
 // 确认弹窗状态
 const showConfirmModal = ref(false)

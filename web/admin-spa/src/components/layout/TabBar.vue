@@ -39,6 +39,7 @@
 <script setup>
 import { computed } from 'vue'
 import { useAuthStore } from '@/stores/auth'
+import { useUiVisibilityStore } from '@/stores/uiVisibility'
 
 defineProps({
   activeTab: {
@@ -50,6 +51,8 @@ defineProps({
 defineEmits(['tab-change'])
 
 const authStore = useAuthStore()
+const uiVisibility = useUiVisibilityStore()
+uiVisibility.load()
 
 // 根据 LDAP 配置动态生成 tabs
 const tabs = computed(() => {
@@ -83,6 +86,7 @@ const tabs = computed(() => {
     icon: 'fas fa-cogs'
   })
 
-  return baseTabs
+  // Hide tabs the admin turned off in Settings → Display (settings itself always stays)
+  return baseTabs.filter((tab) => tab.key === 'settings' || uiVisibility.isVisible('tabs', tab.key))
 })
 </script>

@@ -2,9 +2,15 @@
   <div>
     <!-- 主要统计 -->
     <div
+      v-show="
+        ui.isVisible('dashboard', 'totalApiKeys') ||
+        ui.isVisible('dashboard', 'serviceAccounts') ||
+        ui.isVisible('dashboard', 'todayRequests') ||
+        ui.isVisible('dashboard', 'systemStatus')
+      "
       class="mb-4 grid grid-cols-1 gap-3 sm:mb-6 sm:grid-cols-2 sm:gap-4 md:mb-8 md:gap-6 lg:grid-cols-4"
     >
-      <div class="stat-card">
+      <div v-show="ui.isVisible('dashboard', 'totalApiKeys')" class="stat-card">
         <div class="flex items-center justify-between">
           <div>
             <p class="mb-1 text-xs font-semibold text-gray-600 dark:text-gray-400 sm:text-sm">
@@ -23,7 +29,7 @@
         </div>
       </div>
 
-      <div class="stat-card">
+      <div v-show="ui.isVisible('dashboard', 'serviceAccounts')" class="stat-card">
         <div class="flex items-center justify-between">
           <div class="flex-1">
             <p class="mb-1 text-xs font-semibold text-gray-600 dark:text-gray-400 sm:text-sm">
@@ -170,7 +176,7 @@
         </div>
       </div>
 
-      <div class="stat-card">
+      <div v-show="ui.isVisible('dashboard', 'todayRequests')" class="stat-card">
         <div class="flex items-center justify-between">
           <div>
             <p class="mb-1 text-xs font-semibold text-gray-600 dark:text-gray-400 sm:text-sm">
@@ -189,7 +195,7 @@
         </div>
       </div>
 
-      <div class="stat-card">
+      <div v-show="ui.isVisible('dashboard', 'systemStatus')" class="stat-card">
         <div class="flex items-center justify-between">
           <div>
             <p class="mb-1 text-xs font-semibold text-gray-600 dark:text-gray-400 sm:text-sm">
@@ -210,8 +216,14 @@
     </div>
 
     <!-- 账户余额/配额汇总 -->
-    <div class="mb-4 grid grid-cols-1 gap-3 sm:mb-6 sm:grid-cols-2 sm:gap-4 md:mb-8 md:gap-6">
-      <div class="stat-card">
+    <div
+      v-show="
+        ui.isVisible('dashboard', 'accountBalance') ||
+        ui.isVisible('dashboard', 'lowBalanceAccounts')
+      "
+      class="mb-4 grid grid-cols-1 gap-3 sm:mb-6 sm:grid-cols-2 sm:gap-4 md:mb-8 md:gap-6"
+    >
+      <div v-show="ui.isVisible('dashboard', 'accountBalance')" class="stat-card">
         <div class="flex items-center justify-between">
           <div>
             <p class="mb-1 text-xs font-semibold text-gray-600 dark:text-gray-400 sm:text-sm">
@@ -245,7 +257,7 @@
         </div>
       </div>
 
-      <div class="card p-4 sm:p-6">
+      <div v-show="ui.isVisible('dashboard', 'lowBalanceAccounts')" class="card p-4 sm:p-6">
         <div class="mb-3 flex items-center justify-between">
           <h3 class="text-sm font-semibold text-gray-900 dark:text-gray-100">
             Low-balance accounts
@@ -312,9 +324,15 @@
 
     <!-- Token统计和性能指标 -->
     <div
+      v-show="
+        ui.isVisible('dashboard', 'todayTokens') ||
+        ui.isVisible('dashboard', 'totalTokens') ||
+        ui.isVisible('dashboard', 'liveRpm') ||
+        ui.isVisible('dashboard', 'liveTpm')
+      "
       class="mb-4 grid grid-cols-1 gap-3 sm:mb-6 sm:grid-cols-2 sm:gap-4 md:mb-8 md:gap-6 lg:grid-cols-4"
     >
-      <div class="stat-card">
+      <div v-show="ui.isVisible('dashboard', 'todayTokens')" class="stat-card">
         <div class="flex items-center justify-between">
           <div class="mr-8 flex-1">
             <p class="mb-1 text-xs font-semibold text-gray-600 dark:text-gray-400 sm:text-sm">
@@ -370,7 +388,7 @@
         </div>
       </div>
 
-      <div class="stat-card">
+      <div v-show="ui.isVisible('dashboard', 'totalTokens')" class="stat-card">
         <div class="flex items-center justify-between">
           <div class="mr-8 flex-1">
             <p class="mb-1 text-xs font-semibold text-gray-600 dark:text-gray-400 sm:text-sm">
@@ -426,7 +444,7 @@
         </div>
       </div>
 
-      <div class="stat-card">
+      <div v-show="ui.isVisible('dashboard', 'liveRpm')" class="stat-card">
         <div class="flex items-center justify-between">
           <div>
             <p class="mb-1 text-xs font-semibold text-gray-600 dark:text-gray-400 sm:text-sm">
@@ -449,7 +467,7 @@
         </div>
       </div>
 
-      <div class="stat-card">
+      <div v-show="ui.isVisible('dashboard', 'liveTpm')" class="stat-card">
         <div class="flex items-center justify-between">
           <div>
             <p class="mb-1 text-xs font-semibold text-gray-600 dark:text-gray-400 sm:text-sm">
@@ -474,7 +492,7 @@
     </div>
 
     <!-- 模型消费统计 -->
-    <div class="mb-8">
+    <div v-show="ui.isVisible('dashboard', 'modelStats')" class="mb-8">
       <div class="mb-4 flex flex-col gap-4 sm:mb-6">
         <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100 sm:text-xl">
           Model usage distribution and token usage trend
@@ -681,7 +699,7 @@
     </div>
 
     <!-- Token使用趋势图 -->
-    <div class="mb-4 sm:mb-6 md:mb-8">
+    <div v-show="ui.isVisible('dashboard', 'tokenTrend')" class="mb-4 sm:mb-6 md:mb-8">
       <div class="card p-4 sm:p-6">
         <div class="sm:h-[300px]" style="height: 250px">
           <canvas ref="usageTrendChart" />
@@ -690,7 +708,7 @@
     </div>
 
     <!-- API Keys 使用趋势图 -->
-    <div class="mb-4 sm:mb-6 md:mb-8">
+    <div v-show="ui.isVisible('dashboard', 'apiKeysTrend')" class="mb-4 sm:mb-6 md:mb-8">
       <div class="card p-4 sm:p-6">
         <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h3 class="text-base font-semibold text-gray-900 dark:text-gray-100 sm:text-lg">
@@ -738,7 +756,7 @@
     </div>
 
     <!-- 账号使用趋势图 -->
-    <div class="mb-4 sm:mb-6 md:mb-8">
+    <div v-show="ui.isVisible('dashboard', 'accountsTrend')" class="mb-4 sm:mb-6 md:mb-8">
       <div class="card p-4 sm:p-6">
         <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
@@ -798,11 +816,14 @@ import Chart from 'chart.js/auto'
 
 import { useDashboardStore } from '@/stores/dashboard'
 import { useThemeStore } from '@/stores/theme'
+import { useUiVisibilityStore } from '@/stores/uiVisibility'
 import { formatNumber, showToast } from '@/utils/tools'
 
 import { getBalanceSummaryApi } from '@/utils/http_apis'
 
 const dashboardStore = useDashboardStore()
+const ui = useUiVisibilityStore()
+ui.load()
 const themeStore = useThemeStore()
 const { isDarkMode } = storeToRefs(themeStore)
 

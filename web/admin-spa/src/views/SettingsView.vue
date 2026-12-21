@@ -13,7 +13,7 @@
 
       <!-- 设置分类导航 -->
       <div class="mb-6">
-        <nav class="flex space-x-8">
+        <nav class="flex flex-wrap gap-x-8 gap-y-2">
           <button
             :class="[
               'border-b-2 pb-2 text-sm font-medium transition-colors',
@@ -73,6 +73,18 @@
           >
             <i class="fas fa-coins mr-2"></i>
             Model pricing
+          </button>
+          <button
+            :class="[
+              'border-b-2 pb-2 text-sm font-medium transition-colors',
+              activeSection === 'display'
+                ? 'border-blue-500 text-blue-600 dark:border-blue-400 dark:text-blue-400'
+                : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300'
+            ]"
+            @click="activeSection = 'display'"
+          >
+            <i class="fas fa-eye-slash mr-2"></i>
+            Display
           </button>
         </nav>
       </div>
@@ -1419,6 +1431,81 @@
         </div>
 
         <!-- 模型价格部分 -->
+        <!-- Display: hide UI elements -->
+        <div v-show="activeSection === 'display'">
+          <p class="mb-4 text-sm text-gray-600 dark:text-gray-400">
+            Choose which parts of the admin panel are shown. Unchecked items are hidden for every
+            admin user. Hidden pages stay reachable by URL; this only declutters the interface.
+          </p>
+          <div class="space-y-6">
+            <div
+              v-for="section in UI_VISIBILITY_CATALOG"
+              :key="section.group"
+              class="rounded-lg border border-gray-200 bg-white/60 p-4 dark:border-gray-700 dark:bg-gray-800/60"
+            >
+              <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-base font-semibold text-gray-900 dark:text-gray-100">
+                    {{ section.title }}
+                  </h4>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">{{ section.description }}</p>
+                </div>
+                <div class="flex gap-3 text-xs">
+                  <button
+                    class="text-blue-600 hover:underline dark:text-blue-400"
+                    type="button"
+                    @click="setDisplayGroup(section, true)"
+                  >
+                    Show all
+                  </button>
+                  <button
+                    class="text-blue-600 hover:underline dark:text-blue-400"
+                    type="button"
+                    @click="setDisplayGroup(section, false)"
+                  >
+                    Hide all
+                  </button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                <label
+                  v-for="item in section.items"
+                  :key="item.key"
+                  class="flex cursor-pointer items-center gap-2 rounded px-2 py-1 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-700"
+                >
+                  <input
+                    :checked="!displayHidden[section.group].includes(item.key)"
+                    class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    type="checkbox"
+                    @change="toggleDisplayItem(section.group, item.key, $event.target.checked)"
+                  />
+                  {{ item.label }}
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 flex items-center gap-3">
+            <button
+              class="btn btn-primary px-6 py-3"
+              :disabled="uiVisibilityStore.saving"
+              type="button"
+              @click="saveDisplaySettings"
+            >
+              <div v-if="uiVisibilityStore.saving" class="loading-spinner mr-2"></div>
+              <i v-else class="fas fa-save mr-2" />
+              {{ uiVisibilityStore.saving ? 'Saving...' : 'Save display settings' }}
+            </button>
+            <button
+              class="btn bg-gray-100 px-6 py-3 text-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600"
+              type="button"
+              @click="resetDisplayDraft"
+            >
+              <i class="fas fa-undo mr-2" />
+              Discard changes
+            </button>
+          </div>
+        </div>
+
         <div v-show="activeSection === 'modelPricing'">
           <ModelPricingSection />
         </div>
@@ -2028,6 +2115,7 @@ import { ref, reactive, onMounted, onBeforeUnmount, watch, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { showToast } from '@/utils/tools'
 import { useSettingsStore } from '@/stores/settings'
+import { useUiVisibilityStore, UI_VISIBILITY_CATALOG } from '@/stores/uiVisibility'
 
 import * as httpApis from '@/utils/http_apis'
 import ConfirmModal from '@/components/common/ConfirmModal.vue'
@@ -2047,6 +2135,36 @@ const iconFileInput = ref()
 
 // 当前激活的设置部分
 const activeSection = ref('branding')
+
+// Display settings (hide UI elements)
+const uiVisibilityStore = useUiVisibilityStore()
+const cloneHidden = () => ({
+  tabs: [...(uiVisibilityStore.hidden.tabs || [])],
+  dashboard: [...(uiVisibilityStore.hidden.dashboard || [])],
+  accountColumns: [...(uiVisibilityStore.hidden.accountColumns || [])]
+})
+const displayHidden = ref(cloneHidden())
+const resetDisplayDraft = () => {
+  displayHidden.value = cloneHidden()
+}
+const toggleDisplayItem = (group, key, visible) => {
+  const list = displayHidden.value[group].filter((k) => k !== key)
+  if (!visible) list.push(key)
+  displayHidden.value[group] = list
+}
+const setDisplayGroup = (section, visible) => {
+  displayHidden.value[section.group] = visible ? [] : section.items.map((item) => item.key)
+}
+const saveDisplaySettings = async () => {
+  const res = await uiVisibilityStore.save(displayHidden.value)
+  if (res?.success) {
+    resetDisplayDraft()
+    showToast('Display settings saved', 'success')
+  } else {
+    showToast(res?.message || 'Failed to save display settings', 'error')
+  }
+}
+uiVisibilityStore.load(true).then(resetDisplayDraft)
 
 // 组件挂载状态
 const isMounted = ref(true)
